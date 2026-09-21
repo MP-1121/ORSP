@@ -83,6 +83,46 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Internal Server Error' });
 });
 
+
+//schemas for ORSP and GrantWriter(schema is a blueprint for the data structure in MongoDB)
 const ORSPSchema = new mongoose.Schema({
-    
+
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    id: { type: String, required: true, unique: true },
+},
+{
+    timestamps: true,
+});
+
+const ORSP = mongoose.model('ORSP', ORSPSchema);
+
+
+
+const GrantWriterSchema = new mongoose.Schema({
+
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    phone: { type: String, required: true, unique: true },
+    organization: { type: String, required: true, unique: true },
+    status: { type : String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
+},
+{
+    reviewedAt: Date,
+    reviewedBy: mongoose.Schema.Types.ObjectId
 })
+
+const GrantWriter = mongoose.model('GrantWriter', GrantWriterSchema);
+
+//Routes for backend API to communicate with frontend
+
+app.get('/api/GrantWriter', async (req, res) => {
+    try {
+        const GrantWriters = await GrantWriter.find().sort({ name: 1 });
+        logger.info('Retrieved all Grant Writers information successfully');
+        res.json(GrantWriters);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
