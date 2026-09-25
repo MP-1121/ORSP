@@ -12,19 +12,13 @@ app.use(express.json());
 app.use(express.static('public'));
 
 mongoose
-.connect(
-    process.env.MONGODB_URI || 'mongodb://localhost:27017/ORSP',
-    {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    }
-)
+.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB', )
 .then(() => {console.log('Connected to MongoDB');})
 .catch((err) => {console.error('Error connecting to MongoDB:', err);});
 
 //WINSTON LOGGER SETUP
 const logger = winston.createLogger({
-    Level: 'info',
+    level: 'info',
     format: winston.format.combine(
         winston.format.timestamp(),
         winston.format.json()
@@ -68,20 +62,6 @@ const apiLogger = (req, res, next) => {
 app.use(apiLogger);
 
 
-//ERROR HANDLING MIDDLEWARE
-app.use((err, req, res, next) => {
-    logger.error({
-        message: err.message,
-        stack: err.stack,
-        method: req.method,
-        path: req.path,
-        params: req.params,
-        query: req.query,
-        body: req.method !== 'GET' ? req.body : undefined
-    });
-
-    res.status(500).json({ error: 'Internal Server Error' });
-});
 
 
 //schemas for ORSP and GrantWriter(schema is a blueprint for the data structure in MongoDB)
@@ -126,3 +106,55 @@ app.get('/api/GrantWriter', async (req, res) => {
     }
 });
 
+//UPDATE GRANT WRITER STATUS
+app.put('/api/GrantWriter/:id', async (req, res) => {
+    try {
+        const uptatedGrantWriter = await GrantWriter.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        logger.info('Updated Grant Writer status successfully');
+        res.json(uptatedGrantWriter);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+//DELETE A GRANT WRITER BY ID
+app.delete('/api/GrantWriter/:id', async (req, res) => {
+    try {
+        await GrantWriter.findByIdAndDelete(req.params.id);
+        logger.info('Deleted Grant Writer successfully');
+        res.json({ message: 'Grant Writer deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+//CREATE A NEW GRANT WRITER
+app.post('/api/GrantWriter', async (req, res) => {
+    try {
+        const newGrantWriter = await GrantWriter.create(req.body);
+        logger.info('Created new Grant Writer successfully');
+        res.status(201).json(newGrantWriter);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+
+//ERROR HANDLING MIDDLEWARE
+app.use((err, req, res, next) => {
+    logger.error({
+        message: err.message,
+        stack: err.stack,
+        method: req.method,
+        path: req.path,
+        params: req.params,
+        query: req.query,
+        body: req.method !== 'GET' ? req.body : undefined
+    });
+
+    res.status(500).json({ error: 'Internal Server Error' });
+});
+
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
