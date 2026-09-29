@@ -139,7 +139,6 @@ app.post('/api/GrantWriter', async (req, res) => {
     }
 });
 
-*
 //UPDATE ORSP STATUS
 app.put('/api/ORSP/:id', async (req, res) => {
     try {
@@ -172,8 +171,6 @@ app.post('/api/ORSP', async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 });
-
-*
 
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {
