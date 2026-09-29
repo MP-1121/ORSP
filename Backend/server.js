@@ -139,6 +139,41 @@ app.post('/api/GrantWriter', async (req, res) => {
     }
 });
 
+*
+//UPDATE ORSP STATUS
+app.put('/api/ORSP/:id', async (req, res) => {
+    try {
+        const uptatedORSP = await ORSP.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        logger.info('Updated ORSP Officer status successfully');
+        res.json(uptatedORSP);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+//DELETE ORSP BY ID
+app.delete('/api/ORSP/:id', async (req, res) => {
+    try {
+        await ORSP.findByIdAndDelete(req.params.id);
+        logger.info('Deleted ORSP successfully');
+        res.json({ message: 'ORSP Officer deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+//CREATE AN ORSP
+app.post('/api/ORSP', async (req, res) => {
+    try {
+        const newORSP = await ORSP.create(req.body);
+        logger.info('Created new ORSP Officer successfully');
+        res.status(201).json(newORSP);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+*
 
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {
