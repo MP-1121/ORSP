@@ -86,11 +86,12 @@ const GrantWriterSchema = new mongoose.Schema({
     phone: { type: String, required: true, unique: true },
     organization: { type: String, required: true, unique: true },
     status: { type : String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
+    reviewedAt: { type: Date},
+    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP' },
 },
 {
-    reviewedAt: Date,
-    reviewedBy: mongoose.Schema.Types.ObjectId
-})
+    timestamps: true,
+});
 
 const GrantWriter = mongoose.model('GrantWriter', GrantWriterSchema);
 
@@ -109,9 +110,9 @@ app.get('/api/GrantWriter', async (req, res) => {
 //UPDATE GRANT WRITER STATUS
 app.put('/api/GrantWriter/:id', async (req, res) => {
     try {
-        const uptatedGrantWriter = await GrantWriter.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const updatedGrantWriter = await GrantWriter.findByIdAndUpdate(req.params.id, req.body, { new: true });
         logger.info('Updated Grant Writer status successfully');
-        res.json(uptatedGrantWriter);
+        res.json(updatedGrantWriter);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -139,48 +140,6 @@ app.post('/api/GrantWriter', async (req, res) => {
     }
 });
 
-app.get('/api/ORSP', async (req, res) => {
-    try {
-        const ORSPs = await ORSP.find().sort({ name: 1 });
-        logger.info('Retrieved all ORSP Officers successfully');
-        res.json(ORSPs);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-//UPDATE ORSP STATUS
-app.put('/api/ORSP/:id', async (req, res) => {
-    try {
-        const uptatedORSP = await ORSP.findByIdAndUpdate(req.params.id, req.body, { new: true });
-        logger.info('Updated ORSP Officer status successfully');
-        res.json(uptatedORSP);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-//DELETE ORSP BY ID
-app.delete('/api/ORSP/:id', async (req, res) => {
-    try {
-        await ORSP.findByIdAndDelete(req.params.id);
-        logger.info('Deleted ORSP successfully');
-        res.json({ message: 'ORSP Officer deleted successfully' });
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-//CREATE AN ORSP
-app.post('/api/ORSP', async (req, res) => {
-    try {
-        const newORSP = await ORSP.create(req.body);
-        logger.info('Created new ORSP Officer successfully');
-        res.status(201).json(newORSP);
-    } catch (error) {
-        res.status(400).json({ error: error.message });
-    }
-});
 
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {
