@@ -108,7 +108,7 @@ app.get('/api/GrantWriter', async (req, res) => {
 });
 
 //UPDATE GRANT WRITER STATUS
-app.put('/api/GrantWriter/:id', async (req, res) => {
+app.put('/api/GrantWriter/:id', async (req, res, next) => {
     try {
        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
@@ -137,7 +137,7 @@ app.put('/api/GrantWriter/:id', async (req, res) => {
 });
 
 //DELETE A GRANT WRITER BY ID
-app.delete('/api/GrantWriter/:id', async (req, res) => {
+app.delete('/api/GrantWriter/:id', async (req, res, next) => {
     try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
@@ -156,7 +156,7 @@ app.delete('/api/GrantWriter/:id', async (req, res) => {
 });
 
 //CREATE A NEW GRANT WRITER
-app.post('/api/GrantWriter', async (req, res) => {
+app.post('/api/GrantWriter', async (req, res, next) => {
     try {
         const newGrantWriter = await GrantWriter.create(req.body);
         logger.info('Created new Grant Writer successfully');
@@ -166,7 +166,7 @@ app.post('/api/GrantWriter', async (req, res) => {
     }
 });
 
-app.patch('/api/GrantWriter/:id/status', async (req, res) => {
+app.patch('/api/GrantWriter/:id/status', async (req, res, next) => {
     try {
         const { status, reviewedBy } = req.body;
         if(!mongoose.Types.ObjectId.isValid(req.params.id)){
@@ -193,7 +193,7 @@ app.patch('/api/GrantWriter/:id/status', async (req, res) => {
     }
 });
 
-app.get('/api/ORSP', async (req, res) => {
+app.get('/api/ORSP', async (req, res, next) => {
     try {
         const ORSPs = await ORSP.find().sort({ name: 1 });
         logger.info('Retrieved all ORSP Officers successfully');
@@ -204,7 +204,7 @@ app.get('/api/ORSP', async (req, res) => {
 });
 
 //UPDATE ORSP STATUS
-app.put('/api/ORSP/:id', async (req, res) => {
+app.put('/api/ORSP/:id', async (req, res, next) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
@@ -224,12 +224,11 @@ app.put('/api/ORSP/:id', async (req, res) => {
         res.json(updatedORSP);
     } catch (error) {
         next(error);
-    }
-    
+    }  
 });
 
 //DELETE ORSP BY ID
-app.delete('/api/ORSP/:id', async (req, res) => {
+app.delete('/api/ORSP/:id', async (req, res, next) => {
     try {
        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
@@ -248,7 +247,7 @@ app.delete('/api/ORSP/:id', async (req, res) => {
 });
 
 //CREATE AN ORSP
-app.post('/api/ORSP', async (req, res) => {
+app.post('/api/ORSP', async (req, res, next) => {
     try {
         const newORSP = await ORSP.create(req.body);
         logger.info('Created new ORSP Officer successfully');
@@ -269,7 +268,7 @@ app.use((err, req, res, next) => {
         query: req.query,
         body: req.method !== 'GET' ? req.body : undefined
     });
-    if (err.name === 'ValidationError'|| err.name === 11000) {
+    if (err.name === 'ValidationError'|| err.code === 11000) {
         return res.status(400).json({ error: err.message });
     }
 
