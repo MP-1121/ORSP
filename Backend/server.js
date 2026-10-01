@@ -100,7 +100,7 @@ const GrantWriter = mongoose.model('GrantWriter', GrantWriterSchema);
 
 //Routes for backend API to communicate with frontend
 
-app.get('/api/GrantWriter', async (req, res) => {
+app.get('/api/GrantWriter', async (req, res, next) => {
     try {
         const GrantWriters = await GrantWriter.find().sort({ name: 1 });
         logger.info('Retrieved all Grant Writers information successfully');
