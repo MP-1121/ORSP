@@ -79,3 +79,13 @@ createAccountForm?.addEventListener("submit", async (event) => {
     alert(error.message);
   }
 });
+// Display the Grant Writer's name on the Pending Approval page
+const pendingAccountName = document.getElementById("pending-account-name");
+
+if (pendingAccountName) {
+  const savedName = localStorage.getItem("pendingAccountName");
+
+  if (savedName) {
+    pendingAccountName.textContent = savedName;
+  }
+}
