@@ -80,9 +80,8 @@ const ORSPSchema = new mongoose.Schema({
 });
 
 ORSPSchema.pre('save', async function(next) {
-    if (this.isModified('password')) return next();
+    if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
-    next();
 });
 
 const ORSP = mongoose.model('ORSP', ORSPSchema);
@@ -105,9 +104,8 @@ const GrantWriterSchema = new mongoose.Schema({
 });
 
 GrantWriterSchema.pre('save', async function(next) {
-    if (this.isModified('password')) return next();
+    if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
-    next();
 });
 
 const GrantWriter = mongoose.model('GrantWriter', GrantWriterSchema);
