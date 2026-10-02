@@ -89,3 +89,111 @@ if (pendingAccountName) {
     pendingAccountName.textContent = savedName;
   }
 }
+
+// Manage Account Requests
+const accountRequestList = document.getElementById("account-request-list");
+
+if (accountRequestList) {
+  loadPendingAccountRequests();
+}
+
+async function loadPendingAccountRequests() {
+  try {
+    const response = await fetch("http://localhost:3000/api/GrantWriter");
+
+    const grantWriters = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Unable to retrieve account requests.");
+    }
+
+    // Only show Grant Writers waiting for approval
+    const pendingWriters = grantWriters.filter(
+      (writer) => writer.status === "pending"
+    );
+
+    accountRequestList.innerHTML = "";
+
+    if (pendingWriters.length === 0) {
+      accountRequestList.innerHTML = "<p>No pending account requests.</p>";
+      return;
+    }
+
+    pendingWriters.forEach((writer) => {
+      const request = document.createElement("div");
+      request.classList.add("account-request");
+
+      request.innerHTML = `
+        <h3>${writer.name}</h3>
+        <p><strong>Email:</strong> ${writer.email}</p>
+        <p><strong>Phone:</strong> ${writer.phone}</p>
+        <p><strong>Organization:</strong> ${writer.organization}</p>
+
+        <button
+          type="button"
+          class="btn-primary approve-account"
+          data-id="${writer._id}">
+          Approve
+        </button>
+
+        <button
+          type="button"
+          class="back-btn deny-account"
+          data-id="${writer._id}">
+          Deny
+        </button>
+      `;
+
+      accountRequestList.appendChild(request);
+    });
+
+  } catch (error) {
+    console.error("Account request error:", error);
+    accountRequestList.innerHTML =
+      "<p>Unable to load account requests.</p>";
+  }
+}
+// Approve or deny a Grant Writer account
+accountRequestList?.addEventListener("click", async (event) => {
+  const button = event.target.closest(".approve-account, .deny-account");
+
+  if (!button) {
+    return;
+  }
+
+  const grantWriterId = button.dataset.id;
+
+  const status = button.classList.contains("approve-account")
+    ? "approved"
+    : "denied";
+
+  try {
+    const response = await fetch(
+      `http://localhost:3000/api/GrantWriter/${grantWriterId}/status`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          status: status
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to update account status.");
+    }
+
+    alert(`Grant Writer account ${status}.`);
+
+    // Refresh the list so the reviewed account disappears
+    loadPendingAccountRequests();
+
+  } catch (error) {
+    console.error("Account status update error:", error);
+    alert(error.message);
+  }
+});
