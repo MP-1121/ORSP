@@ -197,3 +197,21 @@ accountRequestList?.addEventListener("click", async (event) => {
     alert(error.message);
   }
 });
+
+// Login Form
+const loginForm = document.getElementById("login-form");
+
+loginForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+
+  if (!email || !password) {
+    alert("Please enter your email and password.");
+    return;
+  }
+
+  // The backend login endpoint will be connected here.
+  console.log("Login form ready to send credentials.");
+});

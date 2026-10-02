@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,19 +12,19 @@
   <main class="create-container">
     <h2>Login</h2>
 
-    <form class="create-form">
+    <form class="create-form" id="login-form">
 
       <label>Email Address</label>
-      <input type="email" placeholder="Enter your email" />
+      <input id="login-email" type="email" placeholder="Enter your email" required />
 
       <label>Password</label>
-      <input type="password" placeholder="Enter your password" />
+      <input id="login-password" type="password" placeholder="Enter your password" required />
 
       <p class="forgot">Forgot password?</p>
 
-      <button class="btn-primary login-btn">Login</button>
+      <button type="submit" class="btn-primary login-btn">Login</button>
 
-      <button class="back-btn">Back</button>
+      <button type="button" class="back-btn">Back</button>
 
     </form>
   </main>
@@ -31,6 +32,9 @@
   <footer>
     <p>© 2026 University Research Portal</p>
   </footer>
-</body>
-</html>
 
+
+  <script src="script.js"></script>
+</body>
+
+</html>
