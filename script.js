@@ -215,3 +215,29 @@ loginForm?.addEventListener("submit", (event) => {
   // The backend login endpoint will be connected here.
   console.log("Login form ready to send credentials.");
 });
+
+// Role Selection
+const orspRoleButton = document.getElementById("orsp-role-btn");
+const grantWriterRoleButton = document.getElementById("grant-writer-role-btn");
+
+orspRoleButton?.addEventListener("click", () => {
+  localStorage.setItem("selectedRole", "ORSP Officer");
+  window.location.href = "entering.html";
+});
+
+grantWriterRoleButton?.addEventListener("click", () => {
+  localStorage.setItem("selectedRole", "Grant Writer");
+  window.location.href = "entering.html";
+});
+
+// Entering Page Navigation
+const createAccountButton = document.getElementById("create-account-btn");
+const loginButton = document.getElementById("login-btn");
+
+createAccountButton?.addEventListener("click", () => {
+  window.location.href = "create-account.html";
+});
+
+loginButton?.addEventListener("click", () => {
+  window.location.href = "login.html";
+});
