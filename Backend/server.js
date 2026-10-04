@@ -4,6 +4,8 @@ const cors = require('cors');
 require('dotenv').config();
 const morgan = require('morgan');
 const winston = require('winston');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 const app = express();
 
@@ -77,6 +79,11 @@ const ORSPSchema = new mongoose.Schema({
     timestamps: true,
 });
 
+ORSPSchema.pre('save', async function(next) {
+    if (!this.isModified('password')) return;
+    this.password = await bcrypt.hash(this.password, 10);
+});
+
 const ORSP = mongoose.model('ORSP', ORSPSchema);
 
 
@@ -96,13 +103,55 @@ const GrantWriterSchema = new mongoose.Schema({
     timestamps: true,
 });
 
+GrantWriterSchema.pre('save', async function(next) {
+    if (!this.isModified('password')) return;
+    this.password = await bcrypt.hash(this.password, 10);
+});
+
 const GrantWriter = mongoose.model('GrantWriter', GrantWriterSchema);
 
+//authentication route for Grant Writers
+const authenticateGrantWriter = async (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) {
+        return res.status(401).json({ error: 'No token provided' });
+    }
+    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', async (err, decoded) => {
+        if (err) {
+            return res.status(403).json({ error: 'Invalid token' });
+        }
+        req.user = decoded;
+        next();
+    });
+};
+
+//authentication middleware for ORSP members
+const authenticateORSP = async (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) {
+        return res.status(401).json({ error: 'No token provided' });
+    }
+
+    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', async (err, decoded) => {
+        if (err) {
+            return res.status(403).json({ error: 'Invalid token' });
+        }
+        if (decoded.role !== 'ORSPMember') {
+            return res.status(403).json({ error: 'Access denied. Not an ORSP member' });
+        }
+        req.user = decoded;
+        next();
+    });
+};
 //Routes for backend API to communicate with frontend
 
-app.get('/api/GrantWriter', async (req, res, next) => {
+app.get('/api/GrantWriter', authenticateORSP, async (req, res, next) => {
     try {
-        const GrantWriters = await GrantWriter.find().sort({ name: 1 });
+        const GrantWriters = await GrantWriter.find().sort({ name: 1 }).select('-password');
         logger.info('Retrieved all Grant Writers information successfully');
         res.json(GrantWriters);
     } catch (error) {
@@ -110,23 +159,81 @@ app.get('/api/GrantWriter', async (req, res, next) => {
     }
 });
 
+app.post('/api/GrantWriter/login', async (req, res, next) => {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({ error: 'Email and password are required' });
+        }
+        const writer = await GrantWriter.findOne({ email });
+        if (!writer) {
+            return res.status(401).json({ error: 'Invalid email or password' });
+        }
+        const isMatch = await bcrypt.compare(password, writer.password);
+        if (!isMatch) {
+            return res.status(401).json({ error: 'Invalid email or password' });
+        }
+        if (writer.status === 'pending') {
+            return res.status(403).json({ error: 'Your account is still pending approval' });
+        }
+        if (writer.status === 'denied') {
+            return res.status(403).json({ error: 'Your account has been denied' });
+        }
+        const token = jwt.sign({ id: writer._id, role: 'GrantWriter' }, process.env.JWT_SECRET || 'default_secret', { expiresIn: '3h' });
+        res.json({
+            message: 'Login successful',
+            token,
+            user: {
+                id: writer._id,
+                name: writer.name,
+                email: writer.email,
+                phone: writer.phone,
+                organization: writer.organization,
+                status: writer.status
+        }
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.get('/api/auth/me', authenticateGrantWriter, async (req, res, next) => {
+    try {
+        const writer = await GrantWriter.findById(req.user.id).select('-password');
+        if (!writer) {
+            return res.status(404).json({ error: 'Grant Writer not found' });
+        }
+        if (writer.status !== 'approved') {
+            return res.status(403).json({ error: 'Grant Writer not approved' });
+        }
+        res.json({user: writer});
+    } catch (error) {
+        next(error);
+    }
+});
+
 //UPDATE GRANT WRITER STATUS
-app.put('/api/GrantWriter/:id', async (req, res, next) => {
+app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) => {
     try {
        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
+        }
+
+        if (req.user.id !== req.params.id) {
+            return res.status(403).json({ error: 'Unauthorized to update this profile' });
         }
 
         const updates = { ...req.body };
         delete updates.status;
         delete updates.reviewedAt;
         delete updates.reviewedBy;
+        delete updates.password;
 
         const updatedGrantWriter = await GrantWriter.findByIdAndUpdate(
             req.params.id,
             updates,
             { new: true, runValidators: true }
-        );
+        ).select('-password');
 
         if (!updatedGrantWriter) {
             return res.status(404).json({ error: 'Grant Writer not found' });
@@ -140,7 +247,7 @@ app.put('/api/GrantWriter/:id', async (req, res, next) => {
 });
 
 //DELETE A GRANT WRITER BY ID
-app.delete('/api/GrantWriter/:id', async (req, res, next) => {
+app.delete('/api/GrantWriter/:id', authenticateORSP, async (req, res, next) => {
     try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
@@ -161,44 +268,92 @@ app.delete('/api/GrantWriter/:id', async (req, res, next) => {
 //CREATE A NEW GRANT WRITER
 app.post('/api/GrantWriter', async (req, res, next) => {
     try {
-        const newGrantWriter = await GrantWriter.create(req.body);
+        const newGrantWriter = await GrantWriter.create({ ...req.body, status: 'pending', reviewedAt: null, reviewedBy: null });
         logger.info('Created new Grant Writer successfully');
-        res.status(201).json(newGrantWriter);
+        const writerObject = newGrantWriter.toObject();
+        delete writerObject.password;
+        res.status(201).json(writerObject);
     } catch (error) {
         next(error);
     }
 });
 
-app.patch('/api/GrantWriter/:id/status', async (req, res, next) => {
+app.patch('/api/GrantWriter/:id/status', authenticateORSP, async (req, res, next) => {
     try {
-        const { status, reviewedBy } = req.body;
+        const { status } = req.body;
+        const reviewerId = req.user.id;
+
         if(!mongoose.Types.ObjectId.isValid(req.params.id)){
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         }
         if(!['approved', 'denied'].includes(status)){
             return res.status(400).json({ error: 'Invalid status. Must be either "approved" or "denied"' });
         }
-        if(reviewedBy && !mongoose.Types.ObjectId.isValid(reviewedBy)){
-            return res.status(400).json({ error: 'Invalid ORSP ID' });
-        }
+
         const updatedGrantWriter = await GrantWriter.findByIdAndUpdate(
             req.params.id,
-            { status, reviewedBy, reviewedAt: new Date() },
+            { status, reviewedBy: reviewerId, reviewedAt: new Date() },
             { new: true, runValidators: true }
-        );
+        ).select('-password');
         if(!updatedGrantWriter){
             return res.status(404).json({ error: 'Grant Writer not found' });
         }
-        logger.info(`Grant Writer status updated to ${status} by ORSP ID: ${reviewedBy}`);
+        logger.info(`Grant Writer status updated to ${status} by ORSP ID: ${reviewerId}`);
         res.json(updatedGrantWriter);
     } catch (error) {
         next(error);
     }
 });
 
-app.get('/api/ORSP', async (req, res, next) => {
+//LOGIN FOR ORSP
+app.post('/api/ORSP/login', async (req, res, next) => {
     try {
-        const ORSPs = await ORSP.find().sort({ name: 1 });
+        const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({ error: 'Email and password are required' });
+        }
+        const ORSPMember = await ORSP.findOne({ email });
+        if (!ORSPMember) {
+            return res.status(401).json({ error: 'Invalid email or password' });
+        }
+        const isMatch = await bcrypt.compare(password, ORSPMember.password);
+        if (!isMatch) {
+            return res.status(401).json({ error: 'Invalid email or password' });
+        }
+        const token = jwt.sign({ id: ORSPMember._id, role: 'ORSPMember', email: ORSPMember.email }, process.env.JWT_SECRET || 'default_secret', { expiresIn: '3h' });
+        res.json({
+            message: 'Login successful',
+            token,
+            user: {
+                id: ORSPMember._id,
+                name: ORSPMember.name,
+                email: ORSPMember.email,
+                phone: ORSPMember.phone,
+                role: 'ORSPMember'
+            }
+        });
+    } catch (error) {
+        next(error);
+    }
+        });
+
+//orsp access verification route
+
+app.get('/api/auth/ORSP/me', authenticateORSP, async (req, res, next) => {
+    try {
+        const ORSPMember = await ORSP.findById(req.user.id).select('-password');
+        if (!ORSPMember) {
+            return res.status(404).json({ error: 'ORSP member not found' });
+        }
+        res.json({ user: ORSPMember });
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.get('/api/ORSP', authenticateORSP, async (req, res, next) => {
+    try {
+        const ORSPs = await ORSP.find().sort({ name: 1 }).select('-password');
         logger.info('Retrieved all ORSP Officers successfully');
         res.json(ORSPs);
     } catch (error) {
@@ -207,17 +362,25 @@ app.get('/api/ORSP', async (req, res, next) => {
 });
 
 //UPDATE ORSP STATUS
-app.put('/api/ORSP/:id', async (req, res, next) => {
+app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
         }
+        
+        if (req.user.id !== req.params.id) {
+            return res.status(403).json({ error: 'Unauthorized to update this profile' });
+        }
+
+        const updates = { ...req.body };
+        delete updates.password;
+        delete updates.id;
 
         const updatedORSP = await ORSP.findByIdAndUpdate(
             req.params.id, 
-            req.body, 
+            updates, 
             { new: true, runValidators: true }
-        );
+        ).select('-password');
 
         if (!updatedORSP) {
             return res.status(404).json({ error: 'ORSP member not found' });
@@ -231,7 +394,7 @@ app.put('/api/ORSP/:id', async (req, res, next) => {
 });
 
 //DELETE ORSP BY ID
-app.delete('/api/ORSP/:id', async (req, res, next) => {
+app.delete('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
     try {
        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
@@ -254,7 +417,9 @@ app.post('/api/ORSP', async (req, res, next) => {
     try {
         const newORSP = await ORSP.create(req.body);
         logger.info('Created new ORSP Officer successfully');
-        res.status(201).json(newORSP);
+        const orspObject = newORSP.toObject();
+        delete orspObject.password;
+        res.status(201).json(orspObject);
     } catch (error) {
         next(error);
     }
