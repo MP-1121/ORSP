@@ -296,3 +296,10 @@ createAccountButton?.addEventListener("click", () => {
 loginButton?.addEventListener("click", () => {
   window.location.href = "login.html";
 });
+
+// Manage Account Requests Navigation
+const manageAccountRequestsButton = document.getElementById("manage-account-requests-btn");
+
+manageAccountRequestsButton?.addEventListener("click", () => {
+  window.location.href = "manage-account-requests.html";
+});
