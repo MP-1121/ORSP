@@ -99,7 +99,20 @@ if (accountRequestList) {
 
 async function loadPendingAccountRequests() {
   try {
-    const response = await fetch("http://localhost:3000/api/GrantWriter");
+    const authToken = localStorage.getItem("authToken");
+
+    if (!authToken) {
+      alert("You must be logged in as an ORSP Officer.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    const response = await fetch("http://localhost:3000/api/GrantWriter", {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${authToken}`
+      }
+    });
 
     const grantWriters = await response.json();
 
@@ -173,7 +186,7 @@ accountRequestList?.addEventListener("click", async (event) => {
       {
         method: "PATCH",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("authToken")}`
         },
         body: JSON.stringify({
           status: status
@@ -201,21 +214,63 @@ accountRequestList?.addEventListener("click", async (event) => {
 // Login Form
 const loginForm = document.getElementById("login-form");
 
-loginForm?.addEventListener("submit", (event) => {
+loginForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
+  const selectedRole = localStorage.getItem("selectedRole");
 
   if (!email || !password) {
     alert("Please enter your email and password.");
     return;
   }
 
-  // The backend login endpoint will be connected here.
-  console.log("Login form ready to send credentials.");
-});
+  if (!selectedRole) {
+    alert("Please select your role before logging in.");
+    window.location.href = "index.html";
+    return;
+  }
 
+  let loginEndpoint;
+
+  if (selectedRole === "Grant Writer") {
+    loginEndpoint = "http://localhost:3000/api/GrantWriter/login";
+  } else if (selectedRole === "ORSP Officer") {
+    loginEndpoint = "http://localhost:3000/api/ORSP/login";
+  } else {
+    alert("Invalid role selected.");
+    return;
+  }
+
+  try {
+    const response = await fetch(loginEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to log in.");
+    }
+
+    localStorage.setItem("authToken", data.token);
+    localStorage.setItem("currentUser", JSON.stringify(data.user));
+
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    console.error("Login error:", error);
+    alert(error.message);
+  }
+});
 // Role Selection
 const orspRoleButton = document.getElementById("orsp-role-btn");
 const grantWriterRoleButton = document.getElementById("grant-writer-role-btn");
