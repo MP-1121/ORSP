@@ -3,7 +3,6 @@
 //THE PDF ITSELF IS SAVED IN THE BACK END/UPLOAD FOLDER
 //THIS FOLDER ONLY SOTRES INFORMATION ABOUT THE FILE
 const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
 
 const FileSchema = new mongoose.Schema({
     originalName: { type: String, required: true,}, //NAME THE USER UPLOADED 

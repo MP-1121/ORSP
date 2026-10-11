@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs');
 
-const File = require('../models/File')  // SCHEMA WE CREATED
+const File = require('../models/File');  // SCHEMA WE CREATED
 const upload = require('../middleware/upload'); //THE MULTER SETUP WE CREATED
 
 //A ROUTER IS A SAMALL GROUP OF ROUTES THAT SERRVER.JS CAN PLUG IN
@@ -19,7 +19,9 @@ const router = express.Router();
 
 //THE SAME FOLDER MULTER SAVES FIILES INOT (BACKEND/UPLOADS)
 const uploadDir = path.join(__dirname, '..', 'uploads');
-
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 //CRATE: UPLOAD A FILE
 //POST /API/FILE
@@ -46,7 +48,7 @@ router.post('/', (req, res, next) => {
                 size: req.file.size,
                 category: req.body.category,
                 description: req.body.description,
-                uploadedBy: req.body.uploadedBy,
+                uploadedBy: req.body.uploadedBy || (req.user ? req.user._id : null),
             });
             console.log(`Uploaded file: ${newFile.originalName}`);
             res.status(201).json(newFile);
@@ -111,7 +113,7 @@ router.put('/:id', async (req, res,next) => {
         //COPY ONLY THE FIELDS THAT ARE ALLOWED
         const updates = {};
         if(req.body.category !== undefined) updates.category = req.body.category;
-        if(req.body.description !== undefined) updates.description = req.body.description
+        if(req.body.description !== undefined) updates.description = req.body.description;
 
         const updatedFile = await File.findByIdAndUpdate(
             req.params.id,
@@ -142,7 +144,10 @@ router.delete('/:id', async (req, res, next) => {
             return res.status(404).json({error: 'File not found'});
         }
         //REMOVE THE FIEL FORM THE UPLOADS FOLDER TOO
-        fs.unlink(path.join(uploadDir, deletedFile.storedName), () => {});
+       const diskPath = path.join(uploadDir, deletedFile.storedName);
+        if (fs.existsSync(diskPath)) {
+        fs.unlinkSync(diskPath);
+    }
 
         console.log(`Deleted file: ${deletedFile.originalName}`);
         res.json({message: 'File deleted successfully' });

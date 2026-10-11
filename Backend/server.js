@@ -4,8 +4,10 @@ const cors = require('cors');
 require('dotenv').config();
 const morgan = require('morgan');
 const winston = require('winston');
+const fileRoutes = require('./routes/files');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const submissionRoutes = require('./routes/submission');
 
 const app = express();
 
@@ -30,12 +32,11 @@ const logger = winston.createLogger({
         new winston.transports.File({ filename: 'combined.log' }),
         new winston.transports.Console({
             format: winston.format.combine( 
-            winston.format.simple(),
-            winston.format.colorize()
-        )
-    })
-]
-
+                winston.format.simple(),
+                winston.format.colorize()
+            )
+        })
+    ]
 });
 
 
@@ -147,6 +148,8 @@ const authenticateORSP = async (req, res, next) => {
         next();
     });
 };
+
+
 //Routes for backend API to communicate with frontend
 
 app.get('/api/GrantWriter', authenticateORSP, async (req, res, next) => {
@@ -189,8 +192,7 @@ app.post('/api/GrantWriter/login', async (req, res, next) => {
                 email: writer.email,
                 phone: writer.phone,
                 organization: writer.organization,
-                status: writer.status
-        }
+                status: writer.status            }
         });
     } catch (error) {
         next(error);
@@ -215,7 +217,7 @@ app.get('/api/auth/me', authenticateGrantWriter, async (req, res, next) => {
 //UPDATE GRANT WRITER STATUS
 app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) => {
     try {
-       if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         }
 
@@ -249,7 +251,7 @@ app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) 
 //DELETE A GRANT WRITER BY ID
 app.delete('/api/GrantWriter/:id', authenticateORSP, async (req, res, next) => {
     try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         }
 
@@ -335,7 +337,7 @@ app.post('/api/ORSP/login', async (req, res, next) => {
     } catch (error) {
         next(error);
     }
-        });
+});
 
 //orsp access verification route
 
@@ -396,7 +398,7 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
 //DELETE ORSP BY ID
 app.delete('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
     try {
-       if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
         }
 
@@ -424,6 +426,9 @@ app.post('/api/ORSP', async (req, res, next) => {
         next(error);
     }
 });
+
+app.use('/api/files', fileRoutes);
+app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
 
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {

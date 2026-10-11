@@ -15,7 +15,7 @@ if(!fs.existsSync(uploadDir)) { // CREATE THE UPLOADS FOLDER THE FIRST TIME, IF 
 
 
 //THE FILE TYPE WE ACCEPT, BY EXTENSION
-const allowedExtensions = ['.pdf', '.docx'];
+const allowedExtensions = ['.pdf', '.docx', '.doc'];
 
 //DISKSTORAGE: TELL MULTER TO SAVE THE FILE ON THE COMPUTER'S DISK
 const storage = multer.diskStorage ({
