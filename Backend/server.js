@@ -4,8 +4,6 @@ const cors = require('cors');
 require('dotenv').config();
 const morgan = require('morgan');
 const winston = require('winston');
-const fileRoutes = require('./routes/files');
-
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
@@ -427,7 +425,6 @@ app.post('/api/ORSP', async (req, res, next) => {
     }
 });
 
-app.use('/api/files', fileRoutes);
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {
     logger.error({
