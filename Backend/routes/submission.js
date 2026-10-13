@@ -114,16 +114,17 @@ router.post('/submit-facilities', async (req, res, next) => {
       compression: 'DEFLATE',
     });
 
+       // CHECK WHO IS SUBMITTING FIRST, BEFORE SAVING ANYTHING TO DISK
+    const submitterId = (req.user && (req.user.id || req.user._id)) || req.body.submittedBy;
+    if (!submitterId) {
+      return res.status(400).json({ error: 'Grant Writer ID is required to submit.' });
+    }
+
     const originalName = `NSF_Facilities_${piName.replace(/\s+/g, '_')}.docx`;
     const storedName = `${Date.now()}-${Math.round(Math.random() * 1e9)}-${originalName}`;
     const destinationPath = path.join(uploadDir, storedName);
 
     fs.writeFileSync(destinationPath, buffer);
-
-    const submitterId = (req.user && (req.user.id || req.user._id)) || req.body.submittedBy;
-    if (!submitterId) {
-      return res.status(400).json({ error: 'Grant Writer ID is required to submit.' });
-    }
 
 const newSubmission = await Submission.create({
       title: `${piName} - NSF Facilities Section`,
