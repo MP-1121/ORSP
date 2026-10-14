@@ -10,6 +10,15 @@
 
 <body>
 
+  <!-- Dashboard Authentication Check -->
+  <script>
+    const dashboardToken = localStorage.getItem("authToken");
+
+    if (!dashboardToken) {
+      window.location.replace("index.html");
+    }
+  </script>
+
   <!-- TOP NAV BAR -->
   <header class="top-nav">
     <button class="nav-btn" id="menu-btn">Menu</button>
@@ -21,7 +30,8 @@
   <aside class="side-menu" id="side-menu">
     <button class="side-btn">Boilerplate Templates</button>
     <button class="side-btn">Submission Box</button>
-    <button class="side-btn" id="manage-account-requests-btn">Manage Account Requests</button>
+    <button class="side-btn" id="manage-account-requests-btn" hidden>Manage Account Requests</button>
+    <button class="side-btn" id="logout-btn">Logout</button>
     <button class="side-btn back-sidebar">Back</button>
   </aside>
 

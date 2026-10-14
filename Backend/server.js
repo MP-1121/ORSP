@@ -14,9 +14,9 @@ app.use(express.json());
 app.use(express.static('public'));
 
 mongoose
-.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB', )
-.then(() => {console.log('Connected to MongoDB');})
-.catch((err) => {console.error('Error connecting to MongoDB:', err);});
+    .connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB',)
+    .then(() => { console.log('Connected to MongoDB'); })
+    .catch((err) => { console.error('Error connecting to MongoDB:', err); });
 
 //WINSTON LOGGER SETUP
 const logger = winston.createLogger({
@@ -29,12 +29,12 @@ const logger = winston.createLogger({
         new winston.transports.File({ filename: 'error.log', level: 'error' }),
         new winston.transports.File({ filename: 'combined.log' }),
         new winston.transports.Console({
-            format: winston.format.combine( 
-            winston.format.simple(),
-            winston.format.colorize()
-        )
-    })
-]
+            format: winston.format.combine(
+                winston.format.simple(),
+                winston.format.colorize()
+            )
+        })
+    ]
 
 });
 
@@ -75,11 +75,11 @@ const ORSPSchema = new mongoose.Schema({
     phone: { type: String, required: true, unique: true },
     password: { type: String, required: true },
 },
-{
-    timestamps: true,
-});
+    {
+        timestamps: true,
+    });
 
-ORSPSchema.pre('save', async function(next) {
+ORSPSchema.pre('save', async function (next) {
     if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
 });
@@ -95,15 +95,15 @@ const GrantWriterSchema = new mongoose.Schema({
     phone: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     organization: { type: String, required: true, unique: true },
-    status: { type : String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
-    reviewedAt: { type: Date},
+    status: { type: String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
+    reviewedAt: { type: Date },
     reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP' },
 },
-{
-    timestamps: true,
-});
+    {
+        timestamps: true,
+    });
 
-GrantWriterSchema.pre('save', async function(next) {
+GrantWriterSchema.pre('save', async function (next) {
     if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
 });
@@ -189,8 +189,9 @@ app.post('/api/GrantWriter/login', async (req, res, next) => {
                 email: writer.email,
                 phone: writer.phone,
                 organization: writer.organization,
-                status: writer.status
-        }
+                status: writer.status,
+                role: 'GrantWriter'
+            }
         });
     } catch (error) {
         next(error);
@@ -206,7 +207,7 @@ app.get('/api/auth/me', authenticateGrantWriter, async (req, res, next) => {
         if (writer.status !== 'approved') {
             return res.status(403).json({ error: 'Grant Writer not approved' });
         }
-        res.json({user: writer});
+        res.json({ user: writer });
     } catch (error) {
         next(error);
     }
@@ -215,7 +216,7 @@ app.get('/api/auth/me', authenticateGrantWriter, async (req, res, next) => {
 //UPDATE GRANT WRITER STATUS
 app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) => {
     try {
-       if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         }
 
@@ -249,7 +250,7 @@ app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) 
 //DELETE A GRANT WRITER BY ID
 app.delete('/api/GrantWriter/:id', authenticateORSP, async (req, res, next) => {
     try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         }
 
@@ -283,10 +284,10 @@ app.patch('/api/GrantWriter/:id/status', authenticateORSP, async (req, res, next
         const { status } = req.body;
         const reviewerId = req.user.id;
 
-        if(!mongoose.Types.ObjectId.isValid(req.params.id)){
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         }
-        if(!['approved', 'denied'].includes(status)){
+        if (!['approved', 'denied'].includes(status)) {
             return res.status(400).json({ error: 'Invalid status. Must be either "approved" or "denied"' });
         }
 
@@ -295,7 +296,7 @@ app.patch('/api/GrantWriter/:id/status', authenticateORSP, async (req, res, next
             { status, reviewedBy: reviewerId, reviewedAt: new Date() },
             { new: true, runValidators: true }
         ).select('-password');
-        if(!updatedGrantWriter){
+        if (!updatedGrantWriter) {
             return res.status(404).json({ error: 'Grant Writer not found' });
         }
         logger.info(`Grant Writer status updated to ${status} by ORSP ID: ${reviewerId}`);
@@ -335,7 +336,7 @@ app.post('/api/ORSP/login', async (req, res, next) => {
     } catch (error) {
         next(error);
     }
-        });
+});
 
 //orsp access verification route
 
@@ -367,7 +368,7 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
         }
-        
+
         if (req.user.id !== req.params.id) {
             return res.status(403).json({ error: 'Unauthorized to update this profile' });
         }
@@ -377,8 +378,8 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
         delete updates.id;
 
         const updatedORSP = await ORSP.findByIdAndUpdate(
-            req.params.id, 
-            updates, 
+            req.params.id,
+            updates,
             { new: true, runValidators: true }
         ).select('-password');
 
@@ -390,13 +391,13 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
         res.json(updatedORSP);
     } catch (error) {
         next(error);
-    }  
+    }
 });
 
 //DELETE ORSP BY ID
 app.delete('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
     try {
-       if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
         }
 
@@ -436,7 +437,7 @@ app.use((err, req, res, next) => {
         query: req.query,
         body: req.method !== 'GET' ? req.body : undefined
     });
-    if (err.name === 'ValidationError'|| err.code === 11000) {
+    if (err.name === 'ValidationError' || err.code === 11000) {
         return res.status(400).json({ error: err.message });
     }
 

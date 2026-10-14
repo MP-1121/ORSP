@@ -1,6 +1,6 @@
 // Back button
 document.querySelector('.back-btn')?.addEventListener('click', () => {
-  window.history.back();
+  window.location.href = "dashboard.html";
 });
 
 // Dashboard menu toggle
@@ -120,44 +120,71 @@ async function loadPendingAccountRequests() {
       throw new Error("Unable to retrieve account requests.");
     }
 
-    // Only show Grant Writers waiting for approval
-    const pendingWriters = grantWriters.filter(
-      (writer) => writer.status === "pending"
-    );
-
+    // Display all Grant Writer accounts
     accountRequestList.innerHTML = "";
 
-    if (pendingWriters.length === 0) {
-      accountRequestList.innerHTML = "<p>No pending account requests.</p>";
+    if (grantWriters.length === 0) {
+      accountRequestList.textContent = "No Grant Writer accounts found.";
       return;
     }
 
-    pendingWriters.forEach((writer) => {
+    grantWriters.forEach((writer) => {
       const request = document.createElement("div");
       request.classList.add("account-request");
 
-      request.innerHTML = `
-        <h3>${writer.name}</h3>
-        <p><strong>Email:</strong> ${writer.email}</p>
-        <p><strong>Phone:</strong> ${writer.phone}</p>
-        <p><strong>Organization:</strong> ${writer.organization}</p>
+      // Safely display account information
+      const details = document.createElement("div");
 
-        <button
-          type="button"
-          class="btn-primary approve-account"
-          data-id="${writer._id}">
-          Approve
-        </button>
+      const name = document.createElement("h3");
+      name.textContent = writer.name;
 
-        <button
-          type="button"
-          class="back-btn deny-account"
-          data-id="${writer._id}">
-          Deny
-        </button>
-      `;
+      details.appendChild(name);
 
-      accountRequestList.appendChild(request);
+      for (const [label, value] of [
+        ["Email", writer.email],
+        ["Phone", writer.phone],
+        ["Organization", writer.organization],
+        ["Status", writer.status]
+      ]) {
+        const paragraph = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = `${label}: `;
+        paragraph.append(strong, document.createTextNode(value ?? ""));
+        details.appendChild(paragraph);
+      }
+
+      request.appendChild(details);
+
+      // Approve and Deny only appear for pending accounts
+      if (writer.status === "pending") {
+        const approveButton = document.createElement("button");
+        approveButton.type = "button";
+        approveButton.className = "btn-primary approve-account";
+        approveButton.dataset.id = writer._id;
+        approveButton.textContent = "Approve";
+
+        const denyButton = document.createElement("button");
+        denyButton.type = "button";
+        denyButton.className = "back-btn deny-account";
+        denyButton.dataset.id = writer._id;
+        denyButton.textContent = "Deny";
+
+        request.append(approveButton, denyButton);
+      }
+
+      // Delete is available for existing accounts
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "back-btn delete-account";
+      deleteButton.dataset.id = writer._id;
+      deleteButton.dataset.name = writer.name;
+      deleteButton.textContent = "Delete";
+
+      request.appendChild(deleteButton);
+
+      // Add the completed account card to the page
+      accountRequestList.appendChild(request)
     });
 
   } catch (error) {
@@ -208,6 +235,66 @@ accountRequestList?.addEventListener("click", async (event) => {
   } catch (error) {
     console.error("Account status update error:", error);
     alert(error.message);
+  }
+});
+
+// Delete Grant Writer Account
+accountRequestList?.addEventListener("click", async (event) => {
+  const button = event.target.closest(".delete-account");
+
+  if (!button) {
+    return;
+  }
+
+  const grantWriterId = button.dataset.id;
+  const grantWriterName = button.dataset.name;
+
+  // Confirm before deleting
+  const confirmed = confirm(
+    `Are you sure you want to permanently delete ${grantWriterName}'s account? This action cannot be undone.`
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  const authToken = localStorage.getItem("authToken");
+
+  if (!authToken) {
+    alert("Your session has ended. Please log in again.");
+    window.location.replace("index.html");
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch(
+      `http://localhost:3000/api/GrantWriter/${encodeURIComponent(grantWriterId)}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${authToken}`
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to delete account.");
+    }
+
+    alert("Grant Writer account deleted successfully.");
+
+    // Refresh the account list
+    await loadPendingAccountRequests();
+
+  } catch (error) {
+    console.error("Account deletion error:", error);
+    alert(error.message);
+  } finally {
+    button.disabled = false;
   }
 });
 
@@ -297,9 +384,41 @@ loginButton?.addEventListener("click", () => {
   window.location.href = "login.html";
 });
 
-// Manage Account Requests Navigation
-const manageAccountRequestsButton = document.getElementById("manage-account-requests-btn");
+// Role-Based Dashboard Navigation
+const manageAccountRequestsButton = document.getElementById(
+  "manage-account-requests-btn"
+);
 
-manageAccountRequestsButton?.addEventListener("click", () => {
-  window.location.href = "manage-account-requests.html";
+if (manageAccountRequestsButton) {
+  let currentUser = null;
+
+  try {
+    currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  } catch (error) {
+    console.error("Invalid user information:", error);
+  }
+
+  // Only ORSP Officers should see account management
+  if (currentUser?.role === "ORSPMember") {
+    manageAccountRequestsButton.hidden = false;
+
+    manageAccountRequestsButton.addEventListener("click", () => {
+      window.location.href = "manage-account-requests.html";
+    });
+  } else {
+    manageAccountRequestsButton.hidden = true;
+  }
+}
+
+// Logout Functionality
+const logoutButton = document.getElementById("logout-btn");
+
+logoutButton?.addEventListener("click", () => {
+  // Remove the current user's session information
+  localStorage.removeItem("authToken");
+  localStorage.removeItem("currentUser");
+  localStorage.removeItem("selectedRole");
+
+  // Redirect to the home page
+  window.location.replace("index.html");
 });
