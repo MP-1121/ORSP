@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Writer Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- TOP NAVIGATION -->
+    <header class="top-nav">
+
+    <div class="nav-top">
+
+        <div class="nav-left">
+            <button class="nav-btn" id="menu-btn">
+                ☰ Menu
+            </button>
+
+            <button class="nav-btn">
+                🔔 Notifications
+            </button>
+        </div>
+
+        <div class="nav-right">
+            <button class="nav-btn">
+                ❓ Help
+            </button>
+
+            <button class="nav-btn">
+                ➜ Logout
+            </button>
+        </div>
+
+    </div>
+
+    <div class="nav-middle">
+
+        <div class="nav-logo">
+            [ PLATFORM LOGO ]
+        </div>
+
+        <input
+            type="text"
+            class="nav-search"
+            placeholder="🔍 Search..."
+        >
+
+    </div>
+
+     <!-- SIDE MENU (hidden by default) -->
+    <aside class="side-menu" id="side-menu">
+
+    <button id="menu-btn" class="logo-placeholder">
+        ☰ Menu
+    </button>
+
+    <button
+  type="button"
+  class="side-btn boilerplate-toggle"
+  id="boilerplate-toggle"
+  aria-expanded="false"
+  aria-controls="boilerplate-submenu"
+>
+  <span class="boilerplate-title">📄 Boilerplate Templates</span>
+  <span class="submenu-arrow" aria-hidden="true">▾</span>
+</button>
+
+<div class="sidebar-submenu" id="boilerplate-submenu" hidden>
+  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
+  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
+</div>
+    <button class="side-btn">📋Submission</button>
+    <button class="side-btn">👤 Profile</button>
+    <button class="side-btn">⚙️ Settings</button>
+    <button class="side-btn back-sidebar">Back</button>
+    <script src="script.js"></script>
+
+    <div class="sidebar-footer">
+    © 2026 ORSP Grant Submission Portal
+    <br>
+    All Rights Reserved
+    </div>
+  </aside>
+
+    <main class="profile-container">
+
+        <h2>Profile</h2>
+
+        <div class="profile-card">
+
+            <p><strong>Name:</strong> Vanessa Smith</p>
+
+            <p><strong>Email:</strong> vanessa@university.edu</p>
+
+            <p><strong>Phone Number:</strong> (123) 456-7890</p>
+
+            <p><strong>Role:</strong> Grant Writer</p>
+
+            <p><strong>Department:</strong> Research & Development</p>
+
+        </div>
+        
+        <div class="profile-actions">
+
+         <button class="btn-primary">
+            Edit Profile
+        </button>
+
+        <button class="back-btn">
+            Back
+        </button>
+    </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
