@@ -303,3 +303,273 @@ const manageAccountRequestsButton = document.getElementById("manage-account-requ
 manageAccountRequestsButton?.addEventListener("click", () => {
   window.location.href = "manage-account-requests.html";
 });
+// ===== Boilerplate Files: list and download =====
+const API_URL = "http://localhost:3000";
+const fileList = document.getElementById("file-list");
+
+if (fileList) {
+  loadFiles();
+}
+
+async function loadFiles() {
+  try {
+    const response = await fetch(`${API_URL}/api/files`);
+    const files = await response.json();
+
+    if (!response.ok) {
+      throw new Error(files.error || "Unable to load files.");
+    }
+
+    fileList.innerHTML = "";
+
+    if (files.length === 0) {
+      fileList.innerHTML = '<tr><td colspan="3">No templates available yet.</td></tr>';
+      return;
+    }
+
+    files.forEach((file) => {
+      const row = document.createElement("tr");
+
+      const nameCell = document.createElement("td");
+      nameCell.textContent = file.originalName;
+
+      const descriptionCell = document.createElement("td");
+      descriptionCell.textContent = file.description || file.category;
+
+      const actionCell = document.createElement("td");
+      const link = document.createElement("a");
+      link.href = `${API_URL}/api/files/${file._id}/download`;
+      link.textContent = "Download";
+      link.classList.add("download-btn");
+      actionCell.appendChild(link);
+
+      row.append(nameCell, descriptionCell, actionCell);
+      fileList.appendChild(row);
+    });
+  } catch (error) {
+    console.error("File list error:", error);
+    fileList.innerHTML = '<tr><td colspan="3">Unable to load templates.</td></tr>';
+  }
+}
+
+// ===== Upload a file (ORSP) =====
+const uploadForm = document.getElementById("upload-form");
+
+uploadForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const formData = new FormData();
+  formData.append("file", document.getElementById("upload-file").files[0]);
+  formData.append("category", document.getElementById("upload-category").value);
+  formData.append("description", document.getElementById("upload-description").value.trim());
+
+  try {
+    const response = await fetch(`${API_URL}/api/files`, {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Upload failed.");
+    }
+
+    alert(`Uploaded: ${data.originalName}`);
+    uploadForm.reset();
+
+    if (fileList) {
+      loadFiles();
+    }
+  } catch (error) {
+    console.error("Upload error:", error);
+    alert(error.message);
+  }
+});
+
+// ===== Submit a boilerplate document to ORSP =====
+const submissionForm = document.getElementById("submission-form");
+
+submissionForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const authToken = localStorage.getItem("authToken");
+
+  if (!authToken) {
+    alert("You must be logged in as a Grant Writer.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  // Packs every input with a "name", including the file
+  const formData = new FormData(submissionForm);
+
+  try {
+    const response = await fetch(`${API_URL}/api/submissions/upload`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${authToken}`
+      },
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to submit.");
+    }
+
+    alert(data.message);
+    submissionForm.reset();
+  } catch (error) {
+    console.error("Submission error:", error);
+    alert(error.message);
+  }
+});
+
+// ===== ORSP: list submissions from Grant Writers =====
+const submissionList = document.getElementById("submission-list");
+
+if (submissionList) {
+  loadSubmissions();
+}
+
+async function loadSubmissions() {
+  const authToken = localStorage.getItem("authToken");
+
+  if (!authToken) {
+    alert("You must be logged in as an ORSP Officer.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/api/orsp/submissions`, {
+      headers: { "Authorization": `Bearer ${authToken}` }
+    });
+    const submissions = await response.json();
+
+    if (!response.ok) {
+      throw new Error(submissions.error || "Unable to load submissions.");
+    }
+
+    submissionList.innerHTML = "";
+
+    if (submissions.length === 0) {
+      submissionList.innerHTML = '<tr><td colspan="5">No submissions yet.</td></tr>'; return; }
+    submissions.forEach((submission) => {
+      const row = document.createElement("tr");
+      const date = submission.createdAt ? new Date(submission.createdAt).toLocaleDateString() : "—";
+      const values = [
+        submission.title,
+        submission.submittedBy?.name || "Grant Writer",
+        submission.fundingAgency || "—",
+        date
+      ];
+
+      values.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      const actionCell = document.createElement("td");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Download";
+      button.classList.add("download-btn", "download-submission");
+      button.dataset.id = submission._id;
+      button.dataset.name = submission.originalName;
+      actionCell.appendChild(button);
+      row.appendChild(actionCell);
+
+      submissionList.appendChild(row);
+    });
+  } catch (error) {
+    console.error("Submission list error:", error);
+    submissionList.innerHTML = '<tr><td colspan="5">Unable to load submissions.</td></tr>';
+  }
+}
+
+// ===== ORSP: download a submitted document =====
+submissionList?.addEventListener("click", async (event) => {
+  const button = event.target.closest(".download-submission");
+  if (!button) return;
+
+  try {
+    const response = await fetch(`${API_URL}/api/orsp/submissions/${button.dataset.id}/download`, {
+      headers: { "Authorization": `Bearer ${localStorage.getItem("authToken")}` }
+    });
+
+    if (!response.ok) {
+      const data = await response.json();
+      throw new Error(data.error || "Unable to download file.");
+    }
+
+    // Turn the response into a file and make the browser save it
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = button.dataset.name;
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error("Submission download error:", error);
+    alert(error.message);
+  }
+});
+
+// ===== Dashboard side menu navigation =====
+document.getElementById("boilerplates-btn")?.addEventListener("click", () => {
+  window.location.href = "boilerplatesgw.html";
+});
+
+document.getElementById("submission-box-btn")?.addEventListener("click", () => {
+  const role = localStorage.getItem("selectedRole");
+  window.location.href = role === "ORSP Officer" ? "dashboardORSP.html" : "submissiongw.html";
+});
+
+// ===== Fill out the NSF Facilities template and download it =====
+document.getElementById("fill-template-btn")?.addEventListener("click", () => {
+  window.location.href = "fill-template.html";
+});
+
+const fillTemplateForm = document.getElementById("fill-template-form");
+
+fillTemplateForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const authToken = localStorage.getItem("authToken");
+  if (!authToken) {
+    alert("You must be logged in as a Grant Writer.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  const answers = Object.fromEntries(new FormData(fillTemplateForm));
+
+  try {
+    const response = await fetch(`${API_URL}/api/submissions/generate-facilities`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${authToken}` },
+      body: JSON.stringify(answers)
+    });
+
+    if (!response.ok) {
+      const data = await response.json();
+      throw new Error(data.error || "Unable to fill the template.");
+    }
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `NSF_Facilities_${(answers.piName || "Template").replace(/\s+/g, "_")}.docx`;
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error("Fill template error:", error);
+    alert(error.message);
+  }
+});

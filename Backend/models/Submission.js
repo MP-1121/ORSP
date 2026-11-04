@@ -5,6 +5,9 @@ const mongoose = require('mongoose');
 const SubmissionSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
+    fundingAgency: { type: String },
+    description: { type: String },
+    notes: { type: String },
     templateUsed: { type: String, default: 'NSF Facilities & Other Resources' },
     originalName: { type: String, required: true },
     storedName: { type: String, required: true },

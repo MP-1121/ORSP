@@ -8,6 +8,7 @@ const fileRoutes = require('./routes/files');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const submissionRoutes = require('./routes/submission');
+const orspSubmissionRoutes = require('./routes/orspSubmissions');
 
 const app = express();
 
@@ -132,6 +133,9 @@ const authenticateGrantWriter = async (req, res, next) => {
     jwt.verify(token, process.env.JWT_SECRET || 'default_secret', async (err, decoded) => {
         if (err) {
             return res.status(403).json({ error: 'Invalid token' });
+        }
+        if (decoded.role !== 'GrantWriter') {
+            return res.status(403).json({ error: 'Access denied. Not a Grant Writer' });
         }
         req.user = decoded;
         next();
@@ -460,6 +464,7 @@ app.post('/api/ORSP', async (req, res, next) => {
 
 app.use('/api/files', fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
+   app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
 
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {

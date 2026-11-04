@@ -79,7 +79,6 @@
     <button class="side-btn">👤 Profile</button>
     <button class="side-btn">⚙️ Settings</button>
     <button class="side-btn back-sidebar">Back</button>
-    <script src="script.js"></script>
 
     <div class="sidebar-footer">
     © 2026 ORSP Grant Submission Portal
@@ -92,47 +91,29 @@
 
     <h2>📤 Submission</h2>
 
-    <form class="submission-form">
+    <form class="submission-form" id="submission-form">
 
-        <label>Proposal Title</label>
-        <input type="text" placeholder="Enter proposal title">
+        <label for="proposal-title">Proposal Title</label>
+        <input type="text" id="proposal-title" name="title" placeholder="Enter proposal title" required>
 
-        <label>Funding Agency</label>
-        <input type="text" placeholder="Enter funding agency">
+        <label for="funding-agency">Funding Agency</label>
+        <input type="text" id="funding-agency" name="fundingAgency" placeholder="Enter funding agency">
 
-        <label>Project Description</label>
-        <textarea
-            rows="5"
-            placeholder="Enter a brief project description">
-        </textarea>
+        <label for="project-description">Project Description</label>
+        <textarea id="project-description" name="description" rows="5" placeholder="Enter a brief project description"></textarea>
 
-        <label>Upload Boilerplate Document</label>
-        <input type="file">
+        <label for="submission-file">Upload Boilerplate Document</label>
+        <input type="file" id="submission-file" name="file" accept=".pdf,.doc,.docx" required>
 
-        <p>
-            Accepted Formats: .doc, .docx, .pdf
-        </p>
+        <p>Accepted Formats: .doc, .docx, .pdf</p>
+        <p>Maximum File Size: 10 MB</p>
 
-        <p>
-            Maximum File Size: 10 MB
-        </p>
-
-        <label>Additional Notes</label>
-        <textarea
-            rows="4"
-            placeholder="Add any additional notes">
-        </textarea>
+        <label for="additional-notes">Additional Notes</label>
+        <textarea id="additional-notes" name="notes" rows="4" placeholder="Add any additional notes"></textarea>
 
         <div class="submission-actions">
-
-            <button class="btn-primary">
-                Submit
-            </button>
-
-            <button class="back-btn">
-                Back
-            </button>
-
+            <button type="submit" class="btn-primary">Submit</button>
+            <button type="button" class="back-btn">Back</button>
         </div>
 
     </form>
