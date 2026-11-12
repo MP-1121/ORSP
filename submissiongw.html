@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Boilerplate</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+    <header class="top-nav">
+
+        <div class="nav-top">
+
+            <div class="nav-left">
+                <button class="nav-btn" id="menu-btn">
+                    ☰ Menu
+                </button>
+
+                <button class="nav-btn">
+                    🔔 Notifications
+                </button>
+            </div>
+
+            <div class="nav-right">
+                <button class="nav-btn">
+                    ❓ Help
+                </button>
+
+                <button class="nav-btn">
+                    ➜ Logout
+                </button>
+            </div>
+
+        </div>
+
+        <div class="nav-middle">
+
+            <div class="nav-logo">
+                [ PLATFORM LOGO ]
+            </div>
+
+            <input
+                type="text"
+                class="nav-search"
+                placeholder="🔍 Search..."
+            >
+
+        </div>
+
+    </header>
+
+    <!-- SIDE MENU (hidden by default) -->
+    <aside class="side-menu" id="side-menu">
+
+    <button id="menu-btn" class="logo-placeholder">
+        ☰ Menu
+    </button>
+
+    <button
+  type="button"
+  class="side-btn boilerplate-toggle"
+  id="boilerplate-toggle"
+  aria-expanded="false"
+  aria-controls="boilerplate-submenu"
+>
+  <span class="boilerplate-title">📄 Boilerplate Templates</span>
+  <span class="submenu-arrow" aria-hidden="true">▾</span>
+</button>
+
+<div class="sidebar-submenu" id="boilerplate-submenu" hidden>
+  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
+  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
+</div>
+    <button class="side-btn">📋Submission</button>
+    <button class="side-btn">👤 Profile</button>
+    <button class="side-btn">⚙️ Settings</button>
+    <button class="side-btn back-sidebar">Back</button>
+
+    <div class="sidebar-footer">
+    © 2026 ORSP Grant Submission Portal
+    <br>
+    All Rights Reserved
+    </div>
+  </aside>
+
+<main class="submission-container">
+
+    <h2>📤 Submission</h2>
+
+    <form class="submission-form" id="submission-form">
+
+        <label for="proposal-title">Proposal Title</label>
+        <input type="text" id="proposal-title" name="title" placeholder="Enter proposal title" required>
+
+        <label for="funding-agency">Funding Agency</label>
+        <input type="text" id="funding-agency" name="fundingAgency" placeholder="Enter funding agency">
+
+        <label for="project-description">Project Description</label>
+        <textarea id="project-description" name="description" rows="5" placeholder="Enter a brief project description"></textarea>
+
+        <label for="submission-file">Upload Boilerplate Document</label>
+        <input type="file" id="submission-file" name="file" accept=".pdf,.doc,.docx" required>
+
+        <p>Accepted Formats: .doc, .docx, .pdf</p>
+        <p>Maximum File Size: 10 MB</p>
+
+        <label for="additional-notes">Additional Notes</label>
+        <textarea id="additional-notes" name="notes" rows="4" placeholder="Add any additional notes"></textarea>
+
+        <div class="submission-actions">
+            <button type="submit" class="btn-primary">Submit</button>
+            <button type="button" class="back-btn">Back</button>
+        </div>
+
+    </form>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

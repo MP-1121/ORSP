@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORSP Officer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- TOP NAVIGATION -->
+    <header class="top-nav">
+        <div class="nav-top">
+            <div class="nav-left">
+                <button class="nav-btn" id="menu-btn">☰ Menu</button>
+                <button class="nav-btn">🔔 Notifications</button>
+            </div>
+            <div class="nav-right">
+                <button class="nav-btn">❓ Help</button>
+                <button class="nav-btn">➜ Logout</button>
+            </div>
+        </div>
+        <div class="nav-middle">
+            <div class="nav-logo">[ PLATFORM LOGO ]</div>
+            <input type="text" class="nav-search" placeholder="🔍 Search...">
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <aside class="side-menu" id="side-menu">
+        <button id="menu-btn" class="logo-placeholder">☰ Menu</button>
+        <button class="side-btn">📄 Manage Boilerplates</button>
+        <button class="side-btn">👥 Review Accounts</button>
+        <button class="side-btn">📋 Review Submissions</button>
+        <button class="side-btn">👤 Profile</button>
+        <button class="side-btn">⚙️ Settings</button>
+        <button class="side-btn back-sidebar">Back</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+        <h2>Welcome, [Officer Name]</h2>
+        <p>Here are your pending tasks for review:</p>
+
+        <!-- UPLOAD A TEMPLATE -->
+        <section class="boilerplates-section">
+            <h2>Upload a Boilerplate Template</h2>
+            <form id="upload-form" class="submission-form">
+                <label for="upload-file">Template File</label>
+                <input type="file" id="upload-file" accept=".pdf,.doc,.docx" required>
+                <label for="upload-category">Category</label>
+                <select id="upload-category" required>
+                    <option value="">Select a category</option>
+                    <option value="Facilities">Facilities</option>
+                    <option value="Equipment">Equipment</option>
+                    <option value="Other Resources">Other Resources</option>
+                </select>
+                <label for="upload-description">Description</label>
+                <input type="text" id="upload-description" placeholder="Description (optional)">
+                <button type="submit" class="btn-primary">Upload</button>
+            </form>
+        </section>
+
+        <!-- SUBMISSIONS FROM GRANT WRITERS -->
+        <section class="boilerplates-section">
+            <h2>Grant Writer Submissions</h2>
+            <div class="boilerplates-table-wrapper">
+                <table class="boilerplates-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Submitted By</th>
+                            <th>Funding Agency</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submission-list">
+                        <tr><td colspan="5">Loading submissions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

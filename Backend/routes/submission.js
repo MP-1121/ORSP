@@ -6,8 +6,9 @@ const path = require('path');
 const PizZip = require('pizzip');
 const Docxtemplater = require('docxtemplater');
 
-const Submission = require('../models/Submission');
 
+const Submission = require('../models/Submission');
+const upload = require('../middleware/upload'); // same Multer setup as the file routes
 // Paths to templates and uploads directories
 const templatePath = path.resolve(__dirname, '..', 'templates', 'NSF_Facilities_Template.docx');
 const uploadDir = path.resolve(__dirname, '..', 'uploads');
@@ -144,5 +145,49 @@ const newSubmission = await Submission.create({
     next(error);
   }
 });
+
+// 3. UPLOAD A FILLED BOILERPLATE DOCUMENT (Grant Writer)
+// POST /api/submissions/upload
+router.post('/upload', (req, res, next) => {
+  upload.single('file')(req, res, async (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message }); // wrong type or too big
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+
+    // authenticateGrantWriter (in server.js) puts the logged-in user in req.user
+    const submitterId = req.user && (req.user.id || req.user._id);
+    if (!submitterId) {
+      fs.unlink(req.file.path, () => {});
+      return res.status(400).json({ error: 'Grant Writer ID is required to submit.' });
+    }
+
+    try {
+      const newSubmission = await Submission.create({
+        title: req.body.title || req.file.originalname,
+        templateUsed: 'Uploaded document',
+        originalName: req.file.originalname,
+        storedName: req.file.filename,
+        filePath: req.file.path,
+        submittedBy: submitterId,
+        reviewStatus: 'submitted',
+        fundingAgency: req.body.fundingAgency,
+        description: req.body.description,
+        notes: req.body.notes,
+      });
+
+      res.status(201).json({
+        message: 'Document submitted to ORSP for review!',
+        submission: newSubmission,
+      });
+    } catch (error) {
+      fs.unlink(req.file.path, () => {}); // don't keep the file if saving failed
+      next(error);
+    }
+  });
+});
+
 
 module.exports = router;
