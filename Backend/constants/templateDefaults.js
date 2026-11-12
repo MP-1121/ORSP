@@ -2,7 +2,7 @@
 
 const NSF_FACILITIES_DEFAULTS = {
   department: "School of Engineering",
-  piName: "Jane Doe",
+  piName: "Dr.Jane Doe",
   buildingName: "Lamar Bruni Vergara Science Center (LBVSC)",
   majorLabEquipment: "custom-instrumented electronics and sensor workstation",
   fieldOfStudy: "embedded sensor systems and computational telemetry",
@@ -30,6 +30,11 @@ const NSF_FACILITIES_DEFAULTS = {
 };
 
 const EQUIPMENT_BOILERPLATE_DEFAULTS = {
+  projectTitle: "Research Infrastructure & STEM Innovation Project",
+  piName: "Dr. Jane Doe",
+  department: "School of Engineering",
+  includeCustomPiLab: false,
+  customPiLabEquipment: "Dedicated PI research instrumentation and specialized testing workstations.",
   includeMicrobiology: true,
   includeBiologyCore: true,
   includeTissueCulture: true,
@@ -57,6 +62,9 @@ const EQUIPMENT_BOILERPLATE_DEFAULTS = {
   includeCounselingCenter: false,
   includeCatiLab: false,
   includeKlrnStudio: false,
+  includeSharedFacilities: true,
+  includeInstitutionalSupport: true,
+  includeKillamLibrary: true,
   postAwardExperienceYears: "19",
   annualAwardVolume: "19",
   libraryTitlesCount: "1,106,440",
@@ -117,6 +125,15 @@ const INSTITUTIONAL_BOILERPLATE_DEFAULTS = {
   enrollmentYear: "2025",
   globalPartnerCountriesCount: "29",
   pellEligiblePct: "68",
+  firstGenUndergradPct: "61.4",
+  firstTimeFreshmenCount: "981",
+  transferStudentsCount: "502",
+  domicileStatesCount: "26",
+  texasStudentsPct: "97.4",
+  otherStatesPct: "0.7",
+  foreignStudentsPct: "1.9",
+  foreignCountriesCount: "37",
+  earlyCollegeCount: "479",
   facultyDemographicsYear: "2025",
   enrollmentIncreasePct: "2.2",
   priorEnrollmentYear: "2024",
@@ -182,6 +199,8 @@ const DEMOGRAPHICS_WEBB_COUNTY_DEFAULTS = {
   laredoHispanicPct: "95.5",
   laredoUnder18Pct: "30.3",
   laredoPovertyRate: "21.0",
+  laredoPerCapitaIncome: "24,408",
+  natPerCapitaIncome: "43,289",
   limitedEnglishPct: "26.8",
 
   // Educational Attainment Table (Webb County Population 25+ - 2023 ACS Table S1501)
@@ -202,7 +221,6 @@ const DEMOGRAPHICS_WEBB_COUNTY_DEFAULTS = {
   gradDegreePct: "5.7",
 
   // Table 1: Regional K-12 & Higher Ed Demographics (TEA TAPR 2023-24, IPEDS & IR)
-  teaReportYear: "2023-2024 ",
   stateEconDis: "62.3%",
   stateAtRisk: "53.2%",
   stateBilingual: "24.4%",
@@ -250,11 +268,13 @@ const DEMOGRAPHICS_WEBB_COUNTY_DEFAULTS = {
   actCompNationHisp: "17.3",
 
   // Section IV: National STEM Underrepresented Minority Statistics (NCES IPEDS)
+  teaReportYear: "2023-2024",
   postsecEnrollYear: "2022",
   postsecHispPct: "21.1",
   postbacMinorityPct: "28.4",
   postbacYear: "2022",
   stemDegreeYear: "2021-2022",
+  stemDegreeYearRange: "2012-2023",
   stemDegreeMinorityPct: "25.8",
 
   // Race/Ethnicity Table Loop (NCES Digest Table 318.45)

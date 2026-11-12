@@ -76,7 +76,12 @@ router.post('/generate/demographics-webb-county', (req, res) => {
 // POST /api/documents/generate/nasa-biosketch
 router.post('/generate/nasa-biosketch', (req, res) => {
   try {
-    const mergedData = { ...NASA_BIOSKETCH_DEFAULTS, ...(req.body || {}) };
+    const body = req.body || {};
+    const mergedData = {
+      ...NASA_BIOSKETCH_DEFAULTS,
+      ...body,
+      signatureName: body.signatureName || body.piName || NASA_BIOSKETCH_DEFAULTS.signatureName
+    };
     const docBuffer = generateDocument('NASA_Biosketch_Template.docx', mergedData);
 
     const filename = `NASA_Biosketch_${Date.now()}.docx`;

@@ -12,6 +12,7 @@ const orspSubmissionRoutes = require('./routes/orspSubmissions');
 
 const app = express();
 
+
 const nodemailer = require('nodemailer');   // Import nodemailer for sending emails
 
 const transporter = nodemailer.createTransport({
@@ -461,7 +462,8 @@ app.post('/api/ORSP', async (req, res, next) => {
         next(error);
     }
 });
-
+const documentRoutes = require('./routes/documents');
+app.use('/api/documents', documentRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
    app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
