@@ -6,6 +6,8 @@ const path = require('path');
 const PizZip = require('pizzip');
 const Docxtemplater = require('docxtemplater');
 
+const mongoose = require('mongoose'); 
+const nodemailer = require('nodemailer');
 
 const Submission = require('../models/Submission');
 const upload = require('../middleware/upload'); // same Multer setup as the file routes
@@ -16,6 +18,7 @@ const uploadDir = path.resolve(__dirname, '..', 'uploads');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
+
 
 // 1. GENERATE & DOWNLOAD DOCX (Grant Writer)
 // POST /api/submissions/generate-facilities
@@ -188,6 +191,54 @@ router.post('/upload', (req, res, next) => {
     }
   });
 });
+
+// Email configuration for submission confirmations
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+});
+
+// Send confirmation email after a successful submission
+const sendSubmissionConfirmation = async (submitterId, submission) => {
+  try {
+    const GrantWriter = mongoose.model('GrantWriter');
+
+    const writer = await GrantWriter.findById(submitterId);
+
+    if (!writer || !writer.email) {
+      console.error('Grant Writer email not found.');
+      return false;
+    }
+
+    await transporter.sendMail({
+      from: process.env.SMTP_USER,
+      to: writer.email,
+      subject: 'Your Grant Form Has Been Successfully Submitted',
+      text: `Hello ${writer.name},
+
+Your grant form has been successfully submitted to the Office of Research and Sponsored Projects (ORSP).
+
+Submission Details:
+Form: ${submission.title}
+Submission Date: ${new Date(submission.createdAt).toLocaleString()}
+
+Your submission has been received and is awaiting review.
+
+Thank you,
+ORSP Team`
+    });
+
+    console.log(`Submission confirmation sent to ${writer.email}`);
+    return true;
+
+  } catch (error) {
+    console.error('Failed to send submission confirmation:', error.message);
+    return false;
+  }
+};
 
 
 module.exports = router;
