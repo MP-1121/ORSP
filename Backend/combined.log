@@ -1,0 +1,1 @@
+{"level":"info","message":{"body":{"email":"your_grantwriter_email@tamiu.edu","password":"yourpassword","role":"GrantWriter"},"duration":"2ms","method":"POST","path":"/api/auth/login","query":{},"status":404},"timestamp":"2026-10-11T05:26:03.984Z"}
