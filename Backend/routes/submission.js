@@ -140,9 +140,16 @@ const newSubmission = await Submission.create({
       reviewStatus: 'submitted',
     });
 
+    // Send confirmation email (Added by Nat)
+const notificationSent = await sendSubmissionConfirmation(
+  submitterId,
+  newSubmission
+);
+
     res.status(201).json({
       message: 'Template submitted successfully to ORSP for review!',
       submission: newSubmission,
+       notificationSent,
     });
   } catch (error) {
     next(error);
@@ -180,10 +187,17 @@ router.post('/upload', (req, res, next) => {
         description: req.body.description,
         notes: req.body.notes,
       });
-
+      
+      // Send confirmation email (Added by Nat)
+const notificationSent = await sendSubmissionConfirmation(
+  submitterId,
+  newSubmission
+);
+      
       res.status(201).json({
         message: 'Document submitted to ORSP for review!',
         submission: newSubmission,
+        notificationSent,
       });
     } catch (error) {
       fs.unlink(req.file.path, () => {}); // don't keep the file if saving failed
