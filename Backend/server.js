@@ -23,6 +23,14 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+transporter.verify((error, success) => {
+    if (error) {
+        console.error('Nodemailer SMTP Configuration Error:', error.message);
+    } else {
+        console.log('Nodemailer SMTP is ready to send emails');
+    }
+});
+
 app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
