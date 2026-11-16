@@ -43,11 +43,6 @@
                 [ PLATFORM LOGO ]
             </div>
 
-            <input
-                type="text"
-                class="nav-search"
-                placeholder="🔍 Search..."
-            >
 
         </div>
 
@@ -60,26 +55,12 @@
         ☰ Menu
     </button>
 
-    <button
-  type="button"
-  class="side-btn boilerplate-toggle"
-  id="boilerplate-toggle"
-  aria-expanded="false"
-  aria-controls="boilerplate-submenu"
->
-  <span class="boilerplate-title">📄 Boilerplate Templates</span>
-  <span class="submenu-arrow" aria-hidden="true">▾</span>
-</button>
-
-<div class="sidebar-submenu" id="boilerplate-submenu" hidden>
-  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
-  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
-</div>
-    <button class="side-btn">📋Submission</button>
+    <button class="side-btn">📄 Boilerplate Templates</button>
+    <button class="side-btn">🕘 History</button>
+    <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
     <button class="side-btn">👤 Profile</button>
     <button class="side-btn">⚙️ Settings</button>
     <button class="side-btn back-sidebar">Back</button>
-    <script src="script.js"></script>
 
     <div class="sidebar-footer">
     © 2026 ORSP Grant Submission Portal
@@ -89,89 +70,78 @@
   </aside>
 
     <!-- Main Content -->
-    <main class="settings-container">
+    <main class="boilerplates-container">
 
-        <h2>Settings</h2>
+        <!-- PAGE HEADER -->
+        <section class="boilerplates-header">
+            <h1>⚙️ Settings</h1>
+            <p>Manage your account, notifications and how the site looks.</p>
+        </section>
 
-        <p>Manage your account preferences and notification settings.</p>
+        <!-- ACCOUNT SETTINGS -->
+        <section class="boilerplates-section">
+            <div class="section-title">
+                <h2>🔒 Account Settings</h2>
+                <p>Change your password, email address or phone number.</p>
+            </div>
 
-        <br>
+            <div class="page-actions">
+                <button type="button" class="action-btn" id="change-password-btn">Change Password</button>
+                <button type="button" class="action-btn" id="change-email-btn">Change Email Address</button>
+                <button type="button" class="action-btn" id="change-phone-btn">Update Phone Number</button>
+            </div>
 
-        <h3>🔒 Account Settings</h3>
+            <!-- Change password form (hidden until the button is clicked) -->
+            <form class="settings-form" id="change-password-form" hidden>
+                <div class="field-grid">
+                    <div class="field wide">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" required>
+                    </div>
+                    <div class="field">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" minlength="6" placeholder="At least 6 characters" required>
+                    </div>
+                    <div class="field">
+                        <label for="confirm-new-password">Confirm New Password</label>
+                        <input type="password" id="confirm-new-password" minlength="6" required>
+                    </div>
+                </div>
+                <div class="page-actions">
+                    <button type="submit" class="action-btn primary">Save New Password</button>
+                </div>
+            </form>
+        </section>
 
-        <button class="btn-primary">
-            Change Password
-        </button>
+        <!-- NOTIFICATIONS -->
+        <section class="boilerplates-section">
+            <div class="section-title">
+                <h2>🔔 Notification Settings</h2>
+                <p>Choose which updates you want to receive.</p>
+            </div>
+            <div class="checkbox-grid">
+                <label class="checkbox-field"><input type="checkbox" data-setting="emailNotifications" checked> Email Notifications</label>
+                <label class="checkbox-field"><input type="checkbox" data-setting="submissionUpdates" checked> Submission Updates</label>
+                <label class="checkbox-field"><input type="checkbox" data-setting="boilerplateUpdates"> Boilerplate Updates</label>
+            </div>
+        </section>
 
-        <button class="btn-primary">
-            Change Email Address
-        </button>
+        <!-- DISPLAY -->
+        <section class="boilerplates-section">
+            <div class="section-title">
+                <h2>🎨 Display Preferences</h2>
+                <p>These are saved in this browser.</p>
+            </div>
+            <div class="checkbox-grid">
+                <label class="checkbox-field"><input type="checkbox" data-setting="darkMode"> Dark Mode</label>
+                <label class="checkbox-field"><input type="checkbox" data-setting="compactView"> Compact View</label>
+                <label class="checkbox-field"><input type="checkbox" data-setting="largeText"> Larger Text Size</label>
+            </div>
+        </section>
 
-        <button class="btn-primary">
-            Update Phone Number
-        </button>
-
-        <br><br>
-
-        <h3>🔔 Notification Settings</h3>
-
-        <label>
-            <input type="checkbox" checked>
-            Email Notifications
-        </label>
-
-        <br>
-
-        <label>
-            <input type="checkbox" checked>
-            Submission Updates
-        </label>
-
-        <br>
-
-        <label>
-            <input type="checkbox">
-            Boilerplate Updates
-        </label>
-
-        <br><br>
-
-        <h3>🎨 Display Preferences</h3>
-
-        <label>
-            <input type="checkbox">
-            Dark Mode
-        </label>
-
-        <label>
-            <input type="checkbox">
-            Compact View 
-        </label>
-
-        <label>
-            <input type="checkbox">
-            Larger Text Size
-        </label>
-
-        <br><br>
-
-        <h3>🌐 Language</h3>
-
-        <label>
-            <input type="checkbox">
-            English 
-        </label>
-
-            <input type="checkbox">
-            Spanish
-        </label>
-
-            <button class="back-btn">
-                Back
-            </button>
-
+        <div class="page-actions">
+            <button type="button" class="action-btn back-btn">← Back</button>
         </div>
-
     </main>
 
     <script src="script.js"></script>

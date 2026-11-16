@@ -22,8 +22,16 @@
       <label>Phone Number</label>
       <input id="phone" type="tel" placeholder="Enter your phone number" required />
 
-      <label>Organization</label>
-      <input id="organization" type="text" placeholder="Enter your organization" required />
+      <div id="organization-field">
+        <label>Organization</label>
+        <input id="organization" type="text" placeholder="Enter your organization" required />
+      </div>
+
+      <!-- Only for ORSP Officers -->
+      <div id="orsp-id-field" hidden>
+        <label>ORSP Officer ID</label>
+        <input id="orsp-id" type="text" placeholder="Enter your ORSP employee ID" />
+      </div>
 
       <label>Role</label>
       <select id="role">

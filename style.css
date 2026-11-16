@@ -279,3 +279,1124 @@ body {
 
 
 
+
+/* ===== Template preview ===== */
+.template-preview-section {
+  margin-top: 30px;
+}
+
+.preview-legend {
+  font-size: 14px;
+  color: #555;
+}
+
+.template-preview {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 30px 40px;
+  max-height: 600px;
+  overflow-y: auto;
+  line-height: 1.6;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.template-preview mark,
+.preview-legend mark {
+  background: #fff176;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* ===== Quick action cards (dashboards) ===== */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-dark);
+  font-size: 28px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-card span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.quick-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  border-color: var(--color-primary);
+}
+
+/* ===== Fill Out Template page ===== */
+#template-select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 20px;
+  font-size: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.checkbox-field {
+  display: block;
+  margin: 6px 0;
+  font-weight: normal;
+}
+
+.table-field {
+  margin: 16px 0;
+}
+
+.table-field input {
+  width: 100%;
+  min-width: 90px;
+  padding: 4px 6px;
+}
+
+.add-row-btn,
+.remove-row-btn {
+  border: 1px solid #bbb;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.remove-row-btn:hover,
+.delete-btn:hover {
+  background: #fde8e8;
+  border-color: #c62828;
+}
+
+/* ===== ORSP template table ===== */
+.delete-btn {
+  border: 1px solid #c62828;
+  color: #c62828;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+/* ===== Login / Profile / Settings ===== */
+.forgot {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.profile-input {
+  padding: 4px 8px;
+  margin-left: 6px;
+  min-width: 220px;
+}
+
+.settings-form {
+  max-width: 400px;
+  margin-top: 16px;
+}
+
+/* ===== Display preferences (Settings page) ===== */
+body.dark-mode {
+  background: #1e1e1e;
+  color: #eee;
+}
+
+body.dark-mode .quick-card,
+body.dark-mode .profile-card,
+body.dark-mode .boilerplates-table,
+body.dark-mode .account-request {
+  background: #2b2b2b;
+  color: #eee;
+  border-color: #444;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #2b2b2b;
+  color: #eee;
+  border: 1px solid #555;
+}
+
+body.dark-mode .template-preview {
+  background: #fff;   /* keep the document itself white, like paper */
+  color: #222;
+}
+
+body.large-text {
+  font-size: 118%;
+}
+
+body.compact-view p,
+body.compact-view label {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+body.compact-view .quick-card {
+  padding: 10px;
+}
+
+/* Header and footer text of the Word document in the preview */
+.template-preview .doc-header,
+.template-preview .doc-footer {
+  color: #666;
+  font-size: 13px;
+  border-color: #ddd;
+}
+
+.template-preview .doc-header {
+  border-bottom: 1px dashed #ccc;
+  margin-bottom: 16px;
+}
+
+.template-preview .doc-footer {
+  border-top: 1px dashed #ccc;
+  margin-top: 16px;
+}
+
+.template-preview .doc-header p,
+.template-preview .doc-footer p {
+  margin: 2px 0;
+}
+
+/* ===== Submission review ===== */
+.review-cell select,
+.review-cell textarea {
+  display: block;
+  width: 100%;
+  min-width: 160px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.my-submissions {
+  margin-top: 30px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #e0e0e0;
+  color: #333;
+}
+
+.status-in_review { background: #fff3cd; color: #7a5d00; }
+.status-approved { background: #d4edda; color: #155724; }
+.status-revisions_requested { background: #f8d7da; color: #721c24; }
+
+/* ===================================================================
+   Layout for the dashboard pages (top bar, sections, tables)
+   =================================================================== */
+.top-nav {
+  flex-direction: column;
+  border-radius: var(--radius-sm);
+}
+
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.nav-logo {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-search {
+  flex: 1;
+  max-width: 420px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.boilerplates-container {
+  max-width: 1100px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.boilerplates-header {
+  background: #fff;
+  border-left: 6px solid #800000;
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.boilerplates-header h1 {
+  margin: 0 0 8px;
+  color: #800000;
+}
+
+.boilerplates-header p {
+  margin: 0;
+  color: #555;
+}
+
+.boilerplates-section {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  border-bottom: 2px solid #f0e0e0;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.section-title h2 {
+  margin: 0;
+  color: #800000;
+}
+
+.section-title p {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Fillable template cards */
+.template-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.template-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #e3e3e3;
+  border-top: 4px solid #800000;
+  border-radius: var(--radius-sm);
+  background: #fafafa;
+}
+
+.template-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.template-card p {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+/* Downloadable files, one card per category */
+.file-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.file-group {
+  border: 1px solid #e3e3e3;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+}
+
+.file-group h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #800000;
+}
+
+.empty-note {
+  color: #777;
+  font-style: italic;
+  margin: 4px 0;
+}
+
+/* Tables */
+.boilerplates-table-wrapper {
+  overflow-x: auto;
+}
+
+.boilerplates-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.boilerplates-table th {
+  text-align: left;
+  background: #f6eeee;
+  color: #800000;
+  padding: 10px 12px;
+  border-bottom: 2px solid #e6d3d3;
+}
+
+.boilerplates-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.boilerplates-table tbody tr:hover {
+  background: #fcf8f8;
+}
+
+/* Small maroon button used for Download / Preview / links */
+.download-btn {
+  display: inline-block;
+  background: #800000;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.download-btn:hover {
+  background: #6a0000;
+}
+
+body.dark-mode .boilerplates-header,
+body.dark-mode .boilerplates-section,
+body.dark-mode .template-card,
+body.dark-mode .file-group {
+  background: #2b2b2b;
+  color: #eee;
+  border-color: #444;
+}
+
+body.dark-mode .boilerplates-table th {
+  background: #3a2a2a;
+  color: #f3dede;
+}
+
+body.dark-mode .boilerplates-table tbody tr:hover {
+  background: #333;
+}
+
+/* ===== Review panel (ORSP) ===== */
+.action-cell {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  background: #fff;
+  color: #800000;
+  border: 1px solid #800000;
+}
+
+.secondary-btn:hover {
+  background: #f6eeee;
+  color: #800000;
+}
+
+.review-panel {
+  border-top: 5px solid #800000;
+}
+
+.review-panel textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  font-family: inherit;
+  border-radius: var(--radius-sm);
+  border: 1px solid #ccc;
+}
+
+.review-panel .template-preview {
+  margin-bottom: 18px;
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.review-actions button {
+  width: auto;
+  flex: 1;
+  margin-top: 0;
+}
+
+.accept-btn { background: #2e7d32; }
+.accept-btn:hover { background: #1b5e20; }
+.reject-btn { background: #c62828; }
+.reject-btn:hover { background: #8e0000; }
+
+.status-submitted { background: #e3ecf8; color: #1f4e8c; }
+.status-rejected { background: #f8d7da; color: #721c24; }
+
+/* ===== Send to ORSP (Fill Out Template page) ===== */
+.send-section {
+  margin-top: 30px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-top: 4px solid #800000;
+  border-radius: var(--radius-md);
+}
+
+.send-section h3 {
+  margin-top: 0;
+  color: #800000;
+}
+
+.send-section input,
+.send-section textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  font-family: inherit;
+}
+
+/* ===== Notifications ===== */
+.nav-btn {
+  position: relative;
+}
+
+.notif-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #e53935;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.notification-panel {
+  position: fixed;
+  top: 70px;
+  left: 20px;
+  width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  color: #222;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  padding: 14px 16px;
+  z-index: 1000;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+}
+
+.notification-header h3 {
+  margin: 6px 0;
+  color: #800000;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.notification-item {
+  border-left: 4px solid #999;
+  background: #fafafa;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.notification-item.unread {
+  background: #fffbea;
+}
+
+.notification-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.notification-detail {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #444;
+  white-space: pre-wrap;
+}
+
+.notification-approved { border-left-color: #2e7d32; }
+.notification-rejected,
+.notification-revisions_requested { border-left-color: #c62828; }
+.notification-in_review { border-left-color: #f9a825; }
+.notification-submitted { border-left-color: #1f4e8c; }
+
+.notification-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 340px;
+  background: #fff;
+  color: #222;
+  border-left: 6px solid #999;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 14px 16px;
+  z-index: 1001;
+  animation: toast-in 0.3s ease;
+}
+
+.toast-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@keyframes toast-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===================================================================
+   Fill Out Template page
+   =================================================================== */
+.fill-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 30px;
+}
+
+.fill-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.fill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-left: 6px solid #800000;
+}
+
+.fill-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  color: #800000;
+}
+
+.fill-header p {
+  margin: 0;
+  color: #555;
+  max-width: 560px;
+}
+
+.template-picker {
+  min-width: 280px;
+}
+
+.template-picker label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #800000;
+  margin-bottom: 4px;
+}
+
+#template-select {
+  margin: 0;
+  border: 2px solid #800000;
+  font-weight: 600;
+  background: #fff;
+}
+
+.fill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+#template-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.fill-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid #f0e0e0;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.fill-card-title h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #800000;
+}
+
+.fill-card-title p {
+  margin: 0;
+}
+
+.group-count {
+  font-size: 0.8rem;
+  color: #888;
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 2px 10px;
+}
+
+/* Two-column grid of text boxes */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.field input,
+.field textarea,
+.table-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #d4d4d4;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #fcfcfc;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9a9a9a;
+}
+
+.field input:focus,
+.field textarea:focus,
+.table-field input:focus {
+  outline: none;
+  border-color: #800000;
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+  background: #fff;
+}
+
+/* Edited boxes get a soft yellow color so you can see your changes */
+.field input:not(:placeholder-shown),
+.field textarea:not(:placeholder-shown) {
+  background: #fffbe6;
+  border-color: #e0c060;
+}
+
+/* Grid of yes/no options */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px 16px;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checkbox-field:hover {
+  background: #fcf8f8;
+}
+
+.checkbox-field input {
+  accent-color: #800000;
+  width: 16px;
+  height: 16px;
+}
+
+/* Tables inside the form */
+.table-field {
+  margin: 0;
+}
+
+.table-field .boilerplates-table td {
+  padding: 4px;
+}
+
+.table-field input {
+  padding: 6px 8px;
+  min-width: 90px;
+}
+
+/* Buttons */
+.fill-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #eee;
+  border-radius: var(--radius-md);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+.fill-actions.inline {
+  position: static;
+  box-shadow: none;
+  border: none;
+  padding: 16px 0 0;
+  background: none;
+}
+
+.fill-page .action-btn {
+  width: auto;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #800000;
+  background: #fff;
+  color: #800000;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.fill-page .action-btn:hover {
+  background: #f6eeee;
+}
+
+.fill-page .action-btn.primary {
+  background: #800000;
+  color: #fff;
+}
+
+.fill-page .action-btn.primary:hover {
+  background: #6a0000;
+}
+
+.fill-page .action-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.fill-page .send-btn {
+  margin-top: 16px;
+}
+
+.fill-page .send-section {
+  margin-top: 0;
+  border: none;
+  border-top: 4px solid #800000;
+}
+
+.fill-page .template-preview-section {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.dark-mode .fill-card,
+body.dark-mode .fill-actions {
+  background: #2b2b2b;
+  color: #eee;
+}
+
+body.dark-mode .field label,
+body.dark-mode .checkbox-field {
+  color: #ddd;
+  border-color: #444;
+}
+
+/* Anything with the hidden attribute stays hidden, even if a class sets display */
+[hidden] {
+  display: none !important;
+}
+
+/* ===== History page ===== */
+.history-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.history-search {
+  flex: 1;
+  min-width: 240px;
+  padding: 10px 14px;
+  border: 1px solid #d4d4d4;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.history-filter {
+  padding: 10px 12px;
+  border: 1px solid #d4d4d4;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.history-search:focus,
+.history-filter:focus {
+  outline: none;
+  border-color: #800000;
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+}
+
+/* ===== Account Management ===== */
+.accounts-page {
+  max-width: 1300px;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-tab {
+  padding: 8px 16px;
+  border: 1px solid #d4d4d4;
+  border-radius: 20px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.status-tab:hover {
+  border-color: #800000;
+}
+
+.status-tab.active {
+  background: #800000;
+  border-color: #800000;
+  color: #fff;
+}
+
+.accounts-table {
+  font-size: 0.85rem;
+}
+
+.accounts-table td,
+.accounts-table th {
+  white-space: nowrap;
+}
+
+.accounts-table .date-cell {
+  color: #555;
+}
+
+.account-pending { background: #fff3cd; color: #7a5d00; }
+.account-approved { background: #d4edda; color: #155724; }
+.account-denied { background: #f8d7da; color: #721c24; }
+
+.accounts-page .accounts-back {
+  width: auto;
+  align-self: flex-start;
+  padding: 10px 22px;
+}
+
+/* ===================================================================
+   Shared buttons for page sections (Profile, Settings, ...)
+   =================================================================== */
+.page-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.page-actions .action-btn {
+  width: auto;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #800000;
+  background: #fff;
+  color: #800000;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.page-actions .action-btn:hover {
+  background: #f6eeee;
+}
+
+.page-actions .action-btn.primary {
+  background: #800000;
+  color: #fff;
+}
+
+.page-actions .action-btn.primary:hover {
+  background: #6a0000;
+}
+
+/* ===== Profile ===== */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eee;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row:nth-child(odd) {
+  background: #fcf8f8;
+}
+
+.profile-label {
+  font-weight: 600;
+  color: #800000;
+  font-size: 0.9rem;
+}
+
+.profile-value {
+  color: #222;
+}
+
+.profile-card .profile-input {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #d4d4d4;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+}
+
+.profile-card .profile-input:focus {
+  outline: none;
+  border-color: #800000;
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+}
+
+/* ===== Settings ===== */
+.settings-form {
+  max-width: none;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #e0d0d0;
+}
+
+body.dark-mode .profile-row:nth-child(odd) {
+  background: #333;
+}
+
+body.dark-mode .profile-value {
+  color: #eee;
+}

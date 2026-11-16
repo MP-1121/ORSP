@@ -94,4 +94,6 @@ router.post('/generate/nasa-biosketch', (req, res) => {
   }
 });
 
+router.use(require('./preview'));
+
 module.exports = router;

@@ -4,22 +4,61 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manage Account Requests</title>
+    <title>Account Management</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-    <main class="create-container">
-        <h2>Manage Account Requests</h2>
+    <main class="boilerplates-container accounts-page">
 
-        <p>Review pending Grant Writer account requests.</p>
+        <!-- PAGE HEADER -->
+        <section class="boilerplates-header">
+            <h1>👥 Account Management</h1>
+            <p>All Grant Writer and ORSP Officer accounts. Approve or deny new requests, or change an account's status.</p>
+        </section>
 
-        <div id="account-request-list">
-            <p>Loading account requests...</p>
-        </div>
+        <!-- ACCOUNT LIST -->
+        <section class="boilerplates-section">
+            <div class="history-toolbar">
+                <div class="status-tabs" id="account-status-tabs">
+                    <button type="button" class="status-tab active" data-status="pending">Pending</button>
+                    <button type="button" class="status-tab" data-status="approved">Approved</button>
+                    <button type="button" class="status-tab" data-status="denied">Denied</button>
+                    <button type="button" class="status-tab" data-status="">All</button>
+                </div>
+                <select id="account-role-filter" class="history-filter">
+                    <option value="">All roles</option>
+                    <option value="Grant Writer">Grant Writers</option>
+                    <option value="ORSP Officer">ORSP Officers</option>
+                </select>
+            </div>
 
-        <button type="button" class="back-btn">Back</button>
+            <div class="boilerplates-table-wrapper">
+                <table class="boilerplates-table accounts-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Organization / ORSP ID</th>
+                            <th>Status</th>
+                            <th>Reviewed By</th>
+                            <th>Reviewed At</th>
+                            <th>Created</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="account-request-list">
+                        <tr><td colspan="11">Loading accounts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <button type="button" class="back-btn accounts-back">← Back</button>
     </main>
 
     <script src="script.js"></script>

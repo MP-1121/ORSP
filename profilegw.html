@@ -41,11 +41,6 @@
             [ PLATFORM LOGO ]
         </div>
 
-        <input
-            type="text"
-            class="nav-search"
-            placeholder="🔍 Search..."
-        >
 
     </div>
 
@@ -56,26 +51,12 @@
         ☰ Menu
     </button>
 
-    <button
-  type="button"
-  class="side-btn boilerplate-toggle"
-  id="boilerplate-toggle"
-  aria-expanded="false"
-  aria-controls="boilerplate-submenu"
->
-  <span class="boilerplate-title">📄 Boilerplate Templates</span>
-  <span class="submenu-arrow" aria-hidden="true">▾</span>
-</button>
-
-<div class="sidebar-submenu" id="boilerplate-submenu" hidden>
-  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
-  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
-</div>
-    <button class="side-btn">📋Submission</button>
+    <button class="side-btn">📄 Boilerplate Templates</button>
+    <button class="side-btn">🕘 History</button>
+    <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
     <button class="side-btn">👤 Profile</button>
     <button class="side-btn">⚙️ Settings</button>
     <button class="side-btn back-sidebar">Back</button>
-    <script src="script.js"></script>
 
     <div class="sidebar-footer">
     © 2026 ORSP Grant Submission Portal
@@ -84,35 +65,29 @@
     </div>
   </aside>
 
-    <main class="profile-container">
+    <main class="boilerplates-container">
 
-        <h2>Profile</h2>
+        <!-- PAGE HEADER -->
+        <section class="boilerplates-header">
+            <h1>👤 Profile</h1>
+            <p>Your account information. Click Edit Profile to change it.</p>
+        </section>
 
-        <div class="profile-card">
+        <!-- ACCOUNT INFORMATION -->
+        <section class="boilerplates-section">
+            <div class="section-title">
+                <h2>Account Information</h2>
+            </div>
 
-            <p><strong>Name:</strong> Vanessa Smith</p>
+            <div class="profile-card" id="profile-card">
+                <p class="empty-note">Loading your profile...</p>
+            </div>
 
-            <p><strong>Email:</strong> vanessa@university.edu</p>
-
-            <p><strong>Phone Number:</strong> (123) 456-7890</p>
-
-            <p><strong>Role:</strong> Grant Writer</p>
-
-            <p><strong>Department:</strong> Research & Development</p>
-
-        </div>
-        
-        <div class="profile-actions">
-
-         <button class="btn-primary">
-            Edit Profile
-        </button>
-
-        <button class="back-btn">
-            Back
-        </button>
-    </div>
-
+            <div class="page-actions">
+                <button type="button" class="action-btn primary" id="edit-profile-btn">Edit Profile</button>
+                <button type="button" class="action-btn back-btn">← Back</button>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>

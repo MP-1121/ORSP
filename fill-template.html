@@ -7,70 +7,73 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="submission-container">
-    <h2>📝 Fill Out the NSF Facilities Template</h2>
-    <p>Fill in your information. Empty fields use the standard ORSP wording.</p>
+<main class="fill-page">
 
-    <form class="submission-form" id="fill-template-form">
-        <label for="piName">PI Name</label>
-        <input type="text" id="piName" name="piName" placeholder="e.g., Dr. Jane Smith">
+    <!-- HEADER: title + template picker -->
+    <section class="fill-card fill-header">
+        <div>
+            <h1>📝 Fill Out a Boilerplate Template</h1>
+            <p>Pick a template and type only what you want to change. Any box you leave empty keeps the standard ORSP wording (shown in gray).</p>
+        </div>
+        <div class="template-picker">
+            <label for="template-select">Template</label>
+            <select id="template-select">
+                <option value="">Loading templates...</option>
+            </select>
+        </div>
+    </section>
 
-        <label for="department">Department</label>
-        <input type="text" id="department" name="department" placeholder="Department of Biology and Chemistry">
+    <!-- THE FORM: built by script.js for the selected template -->
+    <form id="fill-template-form" class="fill-form">
+        <div id="template-fields"></div>
 
-        <label for="buildingName">Building</label>
-        <input type="text" id="buildingName" name="buildingName" placeholder="Lamar Bruni Vergara Science Center (LBV)">
-
-        <label for="fieldOfStudy">Field of Study</label>
-        <input type="text" id="fieldOfStudy" name="fieldOfStudy" placeholder="cellular and molecular biology">
-
-        <label for="majorLabEquipment">Major Lab Equipment</label>
-        <input type="text" id="majorLabEquipment" name="majorLabEquipment">
-
-        <label for="smallerEquipment">Smaller Equipment</label>
-        <input type="text" id="smallerEquipment" name="smallerEquipment">
-
-        <label for="videoBehavioralEquipment">Video / Behavioral Equipment</label>
-        <input type="text" id="videoBehavioralEquipment" name="videoBehavioralEquipment">
-
-        <label for="commonUseResources">Common-Use Resources</label>
-        <input type="text" id="commonUseResources" name="commonUseResources">
-
-        <label for="clinicalStatus">Clinical Facilities</label>
-        <input type="text" id="clinicalStatus" name="clinicalStatus" placeholder="Not applicable.">
-
-        <label for="animalStatus">Animal Facilities</label>
-        <input type="text" id="animalStatus" name="animalStatus" placeholder="Not applicable.">
-
-        <label for="officeLocation">Office Location</label>
-        <input type="text" id="officeLocation" name="officeLocation">
-
-        <label for="officeComputerInfo">Office Computers and Software</label>
-        <input type="text" id="officeComputerInfo" name="officeComputerInfo">
-
-        <label for="piMajorEquipment">PI's Major Equipment</label>
-        <input type="text" id="piMajorEquipment" name="piMajorEquipment">
-
-        <label for="collaboratingFaculty">Collaborating Faculty</label>
-        <input type="text" id="collaboratingFaculty" name="collaboratingFaculty">
-
-        <label for="numHighSchoolStudents">High School Students</label>
-        <input type="number" id="numHighSchoolStudents" name="numHighSchoolStudents" min="0">
-
-        <label for="numUndergraduateStudents">Undergraduate Students</label>
-        <input type="number" id="numUndergraduateStudents" name="numUndergraduateStudents" min="0">
-
-        <label for="numGraduateStudents">Graduate Students</label>
-        <input type="number" id="numGraduateStudents" name="numGraduateStudents" min="0">
-
-        <label for="primaryConference">Primary Conference</label>
-        <input type="text" id="primaryConference" name="primaryConference">
-
-        <div class="submission-actions">
-            <button type="submit" class="btn-primary">Download Filled Template</button>
-            <button type="button" class="back-btn">Back</button>
+        <!-- Buttons stay visible at the bottom of the screen -->
+        <div class="fill-actions">
+            <button type="button" class="action-btn primary" id="preview-template-btn">👁 Preview</button>
+            <button type="submit" class="action-btn">⬇ Download Word File</button>
+            <button type="button" class="action-btn" id="reset-template-btn">↺ Clear Fields</button>
+            <button type="button" class="action-btn back-btn">← Back</button>
         </div>
     </form>
+
+    <!-- PREVIEW -->
+    <section id="template-preview-section" class="fill-card template-preview-section" hidden>
+        <div class="fill-card-title">
+            <h2>Preview</h2>
+            <p class="preview-legend"><mark>Highlighted text</mark> = what you edited. Everything else is the standard ORSP wording.</p>
+        </div>
+        <div id="template-preview" class="template-preview"></div>
+        <div class="fill-actions inline">
+            <button type="button" class="action-btn primary" id="preview-send-btn">📤 Send to ORSP</button>
+            <button type="button" class="action-btn" id="preview-download-btn">⬇ Download Word File</button>
+            <button type="button" class="action-btn" id="preview-close-btn">✕ Close Preview</button>
+        </div>
+    </section>
+
+    <!-- SEND THE FILLED TEMPLATE TO ORSP -->
+    <section class="fill-card send-section" id="send-section">
+        <div class="fill-card-title">
+            <h2>📤 Send to ORSP for Review</h2>
+            <p>When your template looks good, send it to ORSP. You will get a notification when it is accepted or rejected.</p>
+        </div>
+
+        <div class="field-grid">
+            <div class="field">
+                <label for="send-title">Submission Title *</label>
+                <input type="text" id="send-title" placeholder="e.g., NSF Proposal - Smart Sensors Lab">
+            </div>
+            <div class="field">
+                <label for="send-agency">Funding Agency</label>
+                <input type="text" id="send-agency" placeholder="e.g., NSF">
+            </div>
+            <div class="field wide">
+                <label for="send-notes">Notes for ORSP</label>
+                <textarea id="send-notes" rows="3" placeholder="Anything ORSP should know (optional)"></textarea>
+            </div>
+        </div>
+
+        <button type="button" class="action-btn primary send-btn" id="send-to-orsp-btn">Send to ORSP</button>
+    </section>
 </main>
 <script src="script.js"></script>
 </body>

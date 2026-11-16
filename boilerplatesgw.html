@@ -43,11 +43,6 @@
                 [ PLATFORM LOGO ]
             </div>
 
-            <input
-                type="text"
-                class="nav-search"
-                placeholder="🔍 Search..."
-            >
 
         </div>
 
@@ -60,22 +55,9 @@
         ☰ Menu
     </button>
 
-    <button
-  type="button"
-  class="side-btn boilerplate-toggle"
-  id="boilerplate-toggle"
-  aria-expanded="false"
-  aria-controls="boilerplate-submenu"
->
-  <span class="boilerplate-title">📄 Boilerplate Templates</span>
-  <span class="submenu-arrow" aria-hidden="true">▾</span>
-</button>
-
-<div class="sidebar-submenu" id="boilerplate-submenu" hidden>
-  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
-  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
-</div>
-    <button class="side-btn">📋Submission</button>
+    <button class="side-btn">📄 Boilerplate Templates</button>
+    <button class="side-btn">🕘 History</button>
+    <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
     <button class="side-btn">👤 Profile</button>
     <button class="side-btn">⚙️ Settings</button>
     <button class="side-btn back-sidebar">Back</button>
@@ -92,42 +74,33 @@
         <!-- PAGE HEADER -->
         <section class="boilerplates-header">
             <h1>Boilerplate Templates</h1>
-
             <p>
-                Access and download the latest approved
-                boilerplate templates for grant applications.
-                Please use the most recent version when
-                preparing your grant documents.
+                Fill out a template online, or download the latest approved files
+                for your grant application. Please always use the most recent version.
             </p>
         </section>
 
-        <!-- TEMPLATE LIST -->
+        <!-- PART 1: TEMPLATES YOU CAN FILL OUT ONLINE -->
         <section class="boilerplates-section">
-
-            <h2>Available Templates</h2>
-
-            <div class="boilerplates-table-wrapper">
-                <table class="boilerplates-table">
-
-                    <thead>
-                        <tr>
-                            <th>Document Name</th>
-                            <th>Description</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="file-list">
-                        <tr>
-                            <td colspan="3">Loading templates...</td>
-                        </tr>
-                    </tbody>
-
-                </table>
+            <div class="section-title">
+                <h2>📝 Fill Out Online</h2>
+                <p>Type your information, preview your changes, and send it to ORSP for review.</p>
             </div>
-
+            <div class="template-card-grid" id="fillable-template-list">
+                <p class="empty-note">Loading templates...</p>
+            </div>
         </section>
 
+        <!-- PART 2: FILES UPLOADED BY ORSP, GROUPED BY CATEGORY -->
+        <section class="boilerplates-section">
+            <div class="section-title">
+                <h2>📄 Download Files</h2>
+                <p>Approved boilerplate files uploaded by the ORSP office.</p>
+            </div>
+            <div class="file-groups" id="file-list">
+                <p class="empty-note">Loading files...</p>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>

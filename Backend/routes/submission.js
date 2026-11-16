@@ -9,6 +9,7 @@ const Docxtemplater = require('docxtemplater');
 
 const Submission = require('../models/Submission');
 const upload = require('../middleware/upload'); // same Multer setup as the file routes
+const { TEMPLATES, buildDocx, cleanAnswers } = require('../services/templateService');
 // Paths to templates and uploads directories
 const templatePath = path.resolve(__dirname, '..', 'templates', 'NSF_Facilities_Template.docx');
 const uploadDir = path.resolve(__dirname, '..', 'uploads');
@@ -189,5 +190,71 @@ router.post('/upload', (req, res, next) => {
   });
 });
 
+
+// POST /api/submissions/template -> send a template filled out on the website to ORSP
+router.post('/template', async (req, res, next) => {
+  try {
+    const submitterId = req.user && (req.user.id || req.user._id);
+    const { templateType, title, fundingAgency, notes } = req.body;
+    const template = TEMPLATES[templateType];
+
+    if (!template) {
+      return res.status(400).json({ error: 'Unknown template type' });
+    }
+    if (!title || !title.trim()) {
+      return res.status(400).json({ error: 'Please give your submission a title' });
+    }
+
+    const answers = cleanAnswers(req.body.answers);
+
+    // Save the filled Word file so ORSP can also download it
+    const buffer = buildDocx(templateType, answers);
+    const storedName = `${Date.now()}-${templateType}.docx`;
+    const filePath = path.join(uploadDir, storedName);
+    fs.writeFileSync(filePath, buffer);
+
+    const submission = await Submission.create({
+      title: title.trim(),
+      fundingAgency,
+      notes,
+      templateUsed: template.name,
+      templateType,
+      answers,
+      originalName: `${template.name.replace(/[^A-Za-z0-9]+/g, '_')}.docx`,
+      storedName,
+      filePath,
+      submittedBy: submitterId,
+      reviewStatus: 'submitted'
+    });
+
+    res.status(201).json({ message: 'Your template was sent to ORSP for review!', submission });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/submissions/mine -> the logged-in Grant Writer's submissions and their review status
+router.get('/mine', async (req, res, next) => {
+  try {
+    const submitterId = req.user && (req.user.id || req.user._id);
+    const submissions = await Submission.find({ submittedBy: submitterId })
+      .sort({ _id: -1 })
+      .select('title fundingAgency originalName templateUsed reviewStatus feedback seenByWriter createdAt reviewedAt');
+    res.json(submissions);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PATCH /api/submissions/mine/seen -> mark all notifications as read
+router.patch('/mine/seen', async (req, res, next) => {
+  try {
+    const submitterId = req.user && (req.user.id || req.user._id);
+    await Submission.updateMany({ submittedBy: submitterId, seenByWriter: false }, { seenByWriter: true });
+    res.json({ message: 'Notifications marked as read' });
+  } catch (error) {
+    next(error);
+  }
+});
 
 module.exports = router;

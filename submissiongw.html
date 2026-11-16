@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submit Boilerplate</title>
+    <title>History</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -43,11 +43,6 @@
                 [ PLATFORM LOGO ]
             </div>
 
-            <input
-                type="text"
-                class="nav-search"
-                placeholder="🔍 Search..."
-            >
 
         </div>
 
@@ -60,22 +55,9 @@
         ☰ Menu
     </button>
 
-    <button
-  type="button"
-  class="side-btn boilerplate-toggle"
-  id="boilerplate-toggle"
-  aria-expanded="false"
-  aria-controls="boilerplate-submenu"
->
-  <span class="boilerplate-title">📄 Boilerplate Templates</span>
-  <span class="submenu-arrow" aria-hidden="true">▾</span>
-</button>
-
-<div class="sidebar-submenu" id="boilerplate-submenu" hidden>
-  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
-  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
-</div>
-    <button class="side-btn">📋Submission</button>
+    <button class="side-btn">📄 Boilerplate Templates</button>
+    <button class="side-btn">🕘 History</button>
+    <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
     <button class="side-btn">👤 Profile</button>
     <button class="side-btn">⚙️ Settings</button>
     <button class="side-btn back-sidebar">Back</button>
@@ -87,37 +69,44 @@
     </div>
   </aside>
 
-<main class="submission-container">
+<main class="boilerplates-container">
 
-    <h2>📤 Submission</h2>
+    <!-- PAGE HEADER -->
+    <section class="boilerplates-header">
+        <h1>🕘 History</h1>
+        <p>Everything you sent to ORSP, with its review status and feedback.</p>
+    </section>
 
-    <form class="submission-form" id="submission-form">
-
-        <label for="proposal-title">Proposal Title</label>
-        <input type="text" id="proposal-title" name="title" placeholder="Enter proposal title" required>
-
-        <label for="funding-agency">Funding Agency</label>
-        <input type="text" id="funding-agency" name="fundingAgency" placeholder="Enter funding agency">
-
-        <label for="project-description">Project Description</label>
-        <textarea id="project-description" name="description" rows="5" placeholder="Enter a brief project description"></textarea>
-
-        <label for="submission-file">Upload Boilerplate Document</label>
-        <input type="file" id="submission-file" name="file" accept=".pdf,.doc,.docx" required>
-
-        <p>Accepted Formats: .doc, .docx, .pdf</p>
-        <p>Maximum File Size: 10 MB</p>
-
-        <label for="additional-notes">Additional Notes</label>
-        <textarea id="additional-notes" name="notes" rows="4" placeholder="Add any additional notes"></textarea>
-
-        <div class="submission-actions">
-            <button type="submit" class="btn-primary">Submit</button>
-            <button type="button" class="back-btn">Back</button>
+    <!-- HISTORY LIST -->
+    <section class="boilerplates-section">
+        <div class="history-toolbar">
+            <input type="search" id="history-search" class="history-search" placeholder="🔍 Search by title, template or feedback...">
+            <select id="history-filter" class="history-filter">
+                <option value="">All statuses</option>
+                <option value="submitted">Waiting for Review</option>
+                <option value="approved">Accepted</option>
+                <option value="rejected">Rejected</option>
+            </select>
         </div>
 
-    </form>
-
+        <div class="boilerplates-table-wrapper">
+            <table class="boilerplates-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Template</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>ORSP Feedback</th>
+                    </tr>
+                </thead>
+                <tbody id="my-submission-list">
+                    <tr><td colspan="5">Loading your history...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty-note" id="history-no-results" hidden>No results match your search.</p>
+    </section>
 </main>
 
 <script src="script.js"></script>

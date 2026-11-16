@@ -22,7 +22,6 @@
         </div>
         <div class="nav-middle">
             <div class="nav-logo">[ PLATFORM LOGO ]</div>
-            <input type="text" class="nav-search" placeholder="🔍 Search...">
         </div>
     </header>
 
@@ -39,11 +38,19 @@
 
     <!-- MAIN CONTENT -->
     <main class="dashboard-main">
-        <h2>Welcome, [Officer Name]</h2>
+        <h2 id="welcome-name">Welcome, [Officer Name]</h2>
         <p>Here are your pending tasks for review:</p>
 
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+            <a class="quick-card" href="#upload-section">⬆️<span>Upload Template</span></a>
+            <a class="quick-card" href="#templates-section">📄<span>Manage Templates</span></a>
+            <a class="quick-card" href="#submissions-section">📋<span>Review Submissions</span></a>
+            <a class="quick-card" href="manage-account-requests.html">👥<span>Review Accounts</span></a>
+        </div>
+
         <!-- UPLOAD A TEMPLATE -->
-        <section class="boilerplates-section">
+        <section class="boilerplates-section" id="upload-section">
             <h2>Upload a Boilerplate Template</h2>
             <form id="upload-form" class="submission-form">
                 <label for="upload-file">Template File</label>
@@ -61,8 +68,28 @@
             </form>
         </section>
 
+        <!-- UPLOADED TEMPLATES (download / delete) -->
+        <section class="boilerplates-section" id="templates-section">
+            <h2>Current Boilerplate Templates</h2>
+            <div class="boilerplates-table-wrapper">
+                <table class="boilerplates-table">
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orsp-file-list">
+                        <tr><td colspan="4">Loading templates...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
         <!-- SUBMISSIONS FROM GRANT WRITERS -->
-        <section class="boilerplates-section">
+        <section class="boilerplates-section" id="submissions-section">
             <h2>Grant Writer Submissions</h2>
             <div class="boilerplates-table-wrapper">
                 <table class="boilerplates-table">
@@ -70,15 +97,38 @@
                         <tr>
                             <th>Title</th>
                             <th>Submitted By</th>
-                            <th>Funding Agency</th>
+                            <th>Template</th>
                             <th>Date</th>
+                            <th>Status</th>
                             <th>Action</th>
                         </tr>
                     </thead>
                     <tbody id="submission-list">
-                        <tr><td colspan="5">Loading submissions...</td></tr>
+                        <tr><td colspan="6">Loading submissions...</td></tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- REVIEW PANEL: opens when you click "Review" -->
+        <section class="boilerplates-section review-panel" id="review-panel" hidden>
+            <div class="section-title">
+                <h2 id="review-title">Review</h2>
+                <p id="review-meta"></p>
+                <p id="review-notes"></p>
+                <p id="review-current-status"></p>
+            </div>
+
+            <p class="preview-legend" id="review-legend"><mark>Highlighted text</mark> = what the Grant Writer changed. Everything else is the standard ORSP wording.</p>
+            <div class="template-preview" id="review-preview"></div>
+
+            <label for="review-feedback"><strong>Feedback for the Grant Writer</strong> (required if you reject)</label>
+            <textarea id="review-feedback" rows="4" placeholder="Explain what is correct or what needs to be fixed"></textarea>
+
+            <div class="review-actions">
+                <button type="button" class="btn-primary accept-btn" id="accept-submission-btn">✔ Accept</button>
+                <button type="button" class="btn-primary reject-btn" id="reject-submission-btn">✖ Reject</button>
+                <button type="button" class="back-btn" id="close-review-btn">Close</button>
             </div>
         </section>
     </main>
