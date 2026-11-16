@@ -125,7 +125,7 @@ async function main() {
   form.append('file', new Blob([pdfContent], { type: 'application/pdf' }), 'test.pdf');
   form.append('category', 'Equipment');
   form.append('description', 'Automatic test upload');
-  const upRes = await fetch(`${BASE}/files`, { method: 'POST', body: form });
+  const upRes = await fetch(`${BASE}/files`, { method: 'POST', headers: { Authorization: `Bearer ${orspToken}` }, body: form });
   const uploaded = await upRes.json();
   const fileId = uploaded._id;
   check('Upload PDF (201)', upRes.status === 201 && !!fileId, uploaded);
@@ -134,46 +134,67 @@ async function main() {
   const badForm = new FormData();
   badForm.append('file', new Blob(['hello'], { type: 'text/plain' }), 'test.txt');
   badForm.append('category', 'Equipment');
-  const badRes = await fetch(`${BASE}/files`, { method: 'POST', body: badForm });
+  const badRes = await fetch(`${BASE}/files`, { method: 'POST', headers: { Authorization: `Bearer ${orspToken}` }, body: badForm });
   check('Upload .txt is rejected (400)', badRes.status === 400, await badRes.json());
 
   // Upload without category (required field, should fail)
   const noCatForm = new FormData();
   noCatForm.append('file', new Blob([pdfContent], { type: 'application/pdf' }), 'nocat.pdf');
-  const noCatRes = await fetch(`${BASE}/files`, { method: 'POST', body: noCatForm });
+  const noCatRes = await fetch(`${BASE}/files`, { method: 'POST', headers: { Authorization: `Bearer ${orspToken}` }, body: noCatForm });
   check('Upload without category is rejected', noCatRes.status >= 400, noCatRes.status);
 
+  // Who may do what (Grant Writers: list/download only; no login: nothing)
+  const noLoginList = await json('GET', `${BASE}/files`);
+  check('List files without login is rejected (401)', noLoginList.status === 401, noLoginList.status);
+
+  const gwForm = new FormData();
+  gwForm.append('file', new Blob([pdfContent], { type: 'application/pdf' }), 'gw.pdf');
+  gwForm.append('category', 'Equipment');
+  const gwUp = await fetch(`${BASE}/files`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: gwForm });
+  check('Grant Writer cannot upload (403)', gwUp.status === 403, gwUp.status);
+
+  const gwDel = await json('DELETE', `${BASE}/files/${fileId}`, null, token);
+  check('Grant Writer cannot delete (403)', gwDel.status === 403, gwDel.data);
+
+  const gwList = await json('GET', `${BASE}/files`, null, token);
+  check('Grant Writer can list files', Array.isArray(gwList.data) && gwList.data.some((f) => f._id === fileId));
+
+  const gwDl = await fetch(`${BASE}/files/${fileId}/download`, { headers: { Authorization: `Bearer ${token}` } });
+  check('Grant Writer can download', gwDl.status === 200 && (await gwDl.text()) === pdfContent, gwDl.status);
+
+  check('Upload records the ORSP officer as uploader', !!uploaded.uploadedBy, uploaded);
+
   // List files
-  const list = await json('GET', `${BASE}/files`);
+  const list = await json('GET', `${BASE}/files`, null, orspToken);
   check('List files includes the upload', Array.isArray(list.data) && list.data.some((f) => f._id === fileId));
 
   // Filter by category
-  const filtered = await json('GET', `${BASE}/files?category=Equipment`);
+  const filtered = await json('GET', `${BASE}/files?category=Equipment`, null, orspToken);
   check('Filter by category works', Array.isArray(filtered.data) && filtered.data.every((f) => f.category === 'Equipment'));
 
   // Download and compare with the original
-  const dlRes = await fetch(`${BASE}/files/${fileId}/download`);
+  const dlRes = await fetch(`${BASE}/files/${fileId}/download`, { headers: { Authorization: `Bearer ${orspToken}` } });
   const dlText = await dlRes.text();
   check('Download returns the same file', dlRes.status === 200 && dlText === pdfContent, dlText.slice(0, 80));
 
   // Update the description
-  const upd = await json('PUT', `${BASE}/files/${fileId}`, { description: 'Updated by test' });
+  const upd = await json('PUT', `${BASE}/files/${fileId}`, { description: 'Updated by test' }, orspToken);
   check('Update description', upd.data && upd.data.description === 'Updated by test', upd.data);
 
   // Update with a category that is not allowed (enum check)
-  const badUpd = await json('PUT', `${BASE}/files/${fileId}`, { category: 'Food' });
+  const badUpd = await json('PUT', `${BASE}/files/${fileId}`, { category: 'Food' }, orspToken);
   check('Update with invalid category is rejected', badUpd.status >= 400, badUpd.data);
 
   // Delete
-  const del = await json('DELETE', `${BASE}/files/${fileId}`);
+  const del = await json('DELETE', `${BASE}/files/${fileId}`, null, orspToken);
   check('Delete file', del.data && del.data.message === 'File deleted successfully', del.data);
 
   // Download after delete (should be 404)
-  const gone = await fetch(`${BASE}/files/${fileId}/download`);
+  const gone = await fetch(`${BASE}/files/${fileId}/download`, { headers: { Authorization: `Bearer ${orspToken}` } });
   check('Download after delete gives 404', gone.status === 404, gone.status);
 
   // Invalid ID
-  const badId = await json('GET', `${BASE}/files/not-a-real-id/download`);
+  const badId = await json('GET', `${BASE}/files/not-a-real-id/download`, null, orspToken);
   check('Invalid file ID gives 400', badId.status === 400, badId.data);
 
   // ============================================================
@@ -247,6 +268,13 @@ async function main() {
   // ============================================================
   const delWriter = await json('DELETE', `${BASE}/GrantWriter/${writerId}`, null, orspToken);
   console.log(`  Test writer deleted: ${delWriter.status < 400 ? 'yes' : 'no (' + delWriter.status + ')'}`);
+
+  // Delete the test officer too, so test accounts don't pile up in the database
+  const officerId = officer.data && officer.data._id;
+  const delOfficer = officerId
+    ? await json('DELETE', `${BASE}/ORSP/${officerId}`, null, orspToken)
+    : { status: 'no id' };
+  console.log(`  Test officer deleted: ${delOfficer.status < 400 ? 'yes' : 'no (' + delOfficer.status + ')'}`);
 
   // ------------------------------------------------------------
   console.log(`\n=== RESULT: ${passed} passed, ${failed} failed ===\n`);

@@ -1,7 +1,96 @@
-// Back button
+// ===== Session helpers =====
+// Returns the logged-in user saved at login, or null
+function getCurrentUser() {
+  try {
+    return JSON.parse(localStorage.getItem("currentUser"));
+  } catch (error) {
+    return null;
+  }
+}
+
+// Each role has its own dashboard
+function getHomeDashboard(role) {
+  if (role === "ORSPMember") return "dashboardORSP.html";
+  if (role === "GrantWriter") return "dashboardgw.html";
+  return "index.html";
+}
+
+// Reads the expiry time inside the JWT (the server still checks the signature)
+function isTokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return !payload.exp || payload.exp * 1000 <= Date.now();
+  } catch (error) {
+    return true;
+  }
+}
+
+function clearSession() {
+  localStorage.removeItem("authToken");
+  localStorage.removeItem("currentUser");
+  localStorage.removeItem("selectedRole");
+}
+
+// ===== Page access check =====
+// Pages mark who may open them with <body data-role="GrantWriter"> or <body data-role="ORSPMember">
+const requiredRole = document.body?.dataset.role;
+
+if (requiredRole) {
+  const token = localStorage.getItem("authToken");
+  const user = getCurrentUser();
+
+  let redirectTo = null;
+
+  if (!token || !user || isTokenExpired(token)) {
+    // Not logged in, or the login has expired
+    clearSession();
+    redirectTo = "index.html";
+  } else if (user.role !== requiredRole) {
+    // Logged in with the other role: go to the user's own dashboard
+    redirectTo = getHomeDashboard(user.role);
+  }
+
+  if (redirectTo) {
+    window.location.replace(redirectTo);
+    // Stop the rest of this file so page code (data loading, alerts) doesn't run
+    throw new Error(`Access check: redirecting to ${redirectTo}`);
+  }
+}
+
+// Back button: return to the user's own dashboard (or the welcome page when logged out)
 document.querySelector('.back-btn')?.addEventListener('click', () => {
-  window.location.href = "dashboard.html";
+  window.location.href = getHomeDashboard(getCurrentUser()?.role);
 });
+
+// Sidebar and menu links: <button data-nav="page.html"> or data-nav="#section-id"
+document.querySelectorAll("[data-nav]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.nav;
+
+    if (target.startsWith("#")) {
+      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("side-menu")?.style.setProperty("left", "-250px");
+    } else {
+      window.location.href = target;
+    }
+  });
+});
+
+// Grant Writer sidebar: open/close the Boilerplate Templates submenu
+const boilerplateToggle = document.getElementById("boilerplate-toggle");
+const boilerplateSubmenu = document.getElementById("boilerplate-submenu");
+
+boilerplateToggle?.addEventListener("click", () => {
+  const opening = boilerplateSubmenu.hidden;
+  boilerplateSubmenu.hidden = !opening;
+  boilerplateToggle.setAttribute("aria-expanded", String(opening));
+});
+
+// Show the logged-in user's name where a page has <span id="welcome-name">
+const welcomeName = document.getElementById("welcome-name");
+if (welcomeName && getCurrentUser()?.name) {
+  welcomeName.textContent = getCurrentUser().name;
+}
 
 // Dashboard menu toggle
 const menuBtn = document.getElementById("menu-btn");
@@ -18,6 +107,11 @@ const backSidebar = document.querySelector(".back-sidebar");
 
 backSidebar?.addEventListener("click", () => {
   sideMenu.style.left = "-250px"; // hide sidebar
+});
+
+// The "☰ Menu" button inside the sidebar also closes it
+document.querySelector(".side-menu .logo-placeholder")?.addEventListener("click", () => {
+  sideMenu.style.left = "-250px";
 });
 // Create Account form
 const createAccountForm = document.getElementById("create-account-form");
@@ -351,7 +445,8 @@ loginForm?.addEventListener("submit", async (event) => {
     localStorage.setItem("authToken", data.token);
     localStorage.setItem("currentUser", JSON.stringify(data.user));
 
-    window.location.href = "dashboard.html";
+    // Send each role to its own dashboard
+    window.location.href = getHomeDashboard(data.user.role);
 
   } catch (error) {
     console.error("Login error:", error);
@@ -415,9 +510,7 @@ const logoutButton = document.getElementById("logout-btn");
 
 logoutButton?.addEventListener("click", () => {
   // Remove the current user's session information
-  localStorage.removeItem("authToken");
-  localStorage.removeItem("currentUser");
-  localStorage.removeItem("selectedRole");
+  clearSession();
 
   // Redirect to the home page
   window.location.replace("index.html");
@@ -426,13 +519,45 @@ logoutButton?.addEventListener("click", () => {
 const API_URL = "http://localhost:3000";
 const fileList = document.getElementById("file-list");
 
+// Header that proves who is logged in (the backend requires it)
+function authHeaders() {
+  return { "Authorization": `Bearer ${localStorage.getItem("authToken")}` };
+}
+
+// Downloads a protected file: fetch it with the login token, then save it
+async function downloadWithAuth(url, filename) {
+  const response = await fetch(url, { headers: authHeaders() });
+
+  if (!response.ok) {
+    let message = "Unable to download file.";
+    try {
+      message = (await response.json()).error || message;
+    } catch (error) {
+      // response was not JSON
+    }
+    throw new Error(message);
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(objectUrl);
+}
+
 if (fileList) {
   loadFiles();
 }
 
 async function loadFiles() {
   try {
-    const response = await fetch(`${API_URL}/api/files`);
+    // The Facility / Equipment menu links add ?category=... to the page address
+    const category = new URLSearchParams(window.location.search).get("category");
+    const query = category ? `?category=${encodeURIComponent(category)}` : "";
+
+    const response = await fetch(`${API_URL}/api/files${query}`, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -456,11 +581,24 @@ async function loadFiles() {
       descriptionCell.textContent = file.description || file.category;
 
       const actionCell = document.createElement("td");
-      const link = document.createElement("a");
-      link.href = `${API_URL}/api/files/${file._id}/download`;
-      link.textContent = "Download";
-      link.classList.add("download-btn");
-      actionCell.appendChild(link);
+      const downloadButton = document.createElement("button");
+      downloadButton.type = "button";
+      downloadButton.className = "download-btn download-file";
+      downloadButton.dataset.id = file._id;
+      downloadButton.dataset.name = file.originalName;
+      downloadButton.textContent = "Download";
+      actionCell.appendChild(downloadButton);
+
+      // ORSP's list (<tbody id="file-list" data-manage="true">) also gets Delete
+      if (fileList.dataset.manage === "true") {
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "back-btn delete-file";
+        deleteButton.dataset.id = file._id;
+        deleteButton.dataset.name = file.originalName;
+        deleteButton.textContent = "Delete";
+        actionCell.appendChild(deleteButton);
+      }
 
       row.append(nameCell, descriptionCell, actionCell);
       fileList.appendChild(row);
@@ -470,6 +608,41 @@ async function loadFiles() {
     fileList.innerHTML = '<tr><td colspan="3">Unable to load templates.</td></tr>';
   }
 }
+
+// Download or delete a boilerplate file from the list
+fileList?.addEventListener("click", async (event) => {
+  const downloadButton = event.target.closest(".download-file");
+  const deleteButton = event.target.closest(".delete-file");
+
+  try {
+    if (downloadButton) {
+      await downloadWithAuth(
+        `${API_URL}/api/files/${encodeURIComponent(downloadButton.dataset.id)}/download`,
+        downloadButton.dataset.name
+      );
+    } else if (deleteButton) {
+      const confirmed = confirm(
+        `Delete "${deleteButton.dataset.name}"? Grant Writers will no longer be able to download it. This cannot be undone.`
+      );
+      if (!confirmed) return;
+
+      const response = await fetch(`${API_URL}/api/files/${encodeURIComponent(deleteButton.dataset.id)}`, {
+        method: "DELETE",
+        headers: authHeaders()
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to delete file.");
+      }
+
+      loadFiles();
+    }
+  } catch (error) {
+    console.error("Boilerplate file error:", error);
+    alert(error.message);
+  }
+});
 
 // ===== Upload a file (ORSP) =====
 const uploadForm = document.getElementById("upload-form");
@@ -485,6 +658,7 @@ uploadForm?.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(`${API_URL}/api/files`, {
       method: "POST",
+      headers: authHeaders(), // no Content-Type: the browser sets it for FormData
       body: formData
     });
 

@@ -16,6 +16,15 @@ const upload = require('../middleware/upload'); //THE MULTER SETUP WE CREATED
 //IT WORKS LIKE "APP". BUT ONLY FO THIS FILE'S ROUTES
 const router = express.Router();
 
+//ONLY ORSP OFFICERS CAN UPLOAD, EDIT, OR DELETE BOILERPLATE FILES
+//(SERVER.JS ALREADY CHECKED THE LOGIN AND PUT THE USER IN REQ.USER)
+const requireORSP = (req, res, next) => {
+    if (!req.user || req.user.role !== 'ORSPMember') {
+        return res.status(403).json({ error: 'Only ORSP Officers can change boilerplate files' });
+    }
+    next();
+};
+
 
 //THE SAME FOLDER MULTER SAVES FIILES INOT (BACKEND/UPLOADS)
 const uploadDir = path.join(__dirname, '..', 'uploads');
@@ -28,17 +37,13 @@ if (!fs.existsSync(uploadDir)) {
 //THE FILE GOES IN A FORM FILE NAMED "FILE"
 //EXTRA TEXT FIELD: CATEGORY() RQUIRED), DECRIPTION UPLOADBY
 
-router.post('/', (req, res, next) => {
+router.post('/', requireORSP, (req, res, next) => {
     upload.single('file')(req, res, async (err) => {
         if(err){
             return res.status(400).json({error: err.message}); //WRONG TYPE OR TO BIG
         }
         if(!req.file){
             return res.status(400).json({error: 'No file uploaded' });
-        }
-        if(req.body.uploadedBy && !mongoose.Types.ObjectId.isValid(req.body.uploadedBy)){
-            fs.unlink(req.file.path, () => {});
-            return res.status(400).json({error: 'Invalid ORSP ID'});
         }
         try {
             const newFile = await File.create({
@@ -48,7 +53,7 @@ router.post('/', (req, res, next) => {
                 size: req.file.size,
                 category: req.body.category,
                 description: req.body.description,
-                uploadedBy: req.body.uploadedBy || (req.user ? req.user._id : null),
+                uploadedBy: req.user.id, //THE LOGGED-IN ORSP OFFICER (FROM THE TOKEN)
             });
             console.log(`Uploaded file: ${newFile.originalName}`);
             res.status(201).json(newFile);
@@ -105,7 +110,7 @@ router.get('/:id/download', async(req, res, next) => {
 //(TO REPALCE THE FILLE ITSELF, UPLOAS A NEW ONE AN DELETE THE OLD ONE)
 
 
-router.put('/:id', async (req, res,next) => {
+router.put('/:id', requireORSP, async (req, res,next) => {
     try{
         if(!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({error: 'Invalid file ID'});
@@ -134,7 +139,7 @@ router.put('/:id', async (req, res,next) => {
 //DELETE /api/files/:id
 //DELETE BOTH THE RECORD IN MONGODB AND THE FILE ON DISK
 
-router.delete('/:id', async (req, res, next) => {
+router.delete('/:id', requireORSP, async (req, res, next) => {
     try{
         if(!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({error: 'Invalid file ID'});

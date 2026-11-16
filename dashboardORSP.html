@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-role="ORSPMember">
     <!-- TOP NAVIGATION -->
     <header class="top-nav">
         <div class="nav-top">
@@ -17,7 +17,7 @@
             </div>
             <div class="nav-right">
                 <button class="nav-btn">❓ Help</button>
-                <button class="nav-btn">➜ Logout</button>
+                <button class="nav-btn" id="logout-btn">➜ Logout</button>
             </div>
         </div>
         <div class="nav-middle">
@@ -29,9 +29,9 @@
     <!-- SIDEBAR MENU -->
     <aside class="side-menu" id="side-menu">
         <button id="menu-btn" class="logo-placeholder">☰ Menu</button>
-        <button class="side-btn">📄 Manage Boilerplates</button>
-        <button class="side-btn">👥 Review Accounts</button>
-        <button class="side-btn">📋 Review Submissions</button>
+        <button class="side-btn" data-nav="#upload-section">📄 Manage Boilerplates</button>
+        <button class="side-btn" data-nav="manage-account-requests.html">👥 Review Accounts</button>
+        <button class="side-btn" data-nav="#submissions-section">📋 Review Submissions</button>
         <button class="side-btn">👤 Profile</button>
         <button class="side-btn">⚙️ Settings</button>
         <button class="side-btn back-sidebar">Back</button>
@@ -39,11 +39,11 @@
 
     <!-- MAIN CONTENT -->
     <main class="dashboard-main">
-        <h2>Welcome, [Officer Name]</h2>
+        <h2>Welcome, <span id="welcome-name">ORSP Officer</span></h2>
         <p>Here are your pending tasks for review:</p>
 
         <!-- UPLOAD A TEMPLATE -->
-        <section class="boilerplates-section">
+        <section class="boilerplates-section" id="upload-section">
             <h2>Upload a Boilerplate Template</h2>
             <form id="upload-form" class="submission-form">
                 <label for="upload-file">Template File</label>
@@ -59,10 +59,26 @@
                 <input type="text" id="upload-description" placeholder="Description (optional)">
                 <button type="submit" class="btn-primary">Upload</button>
             </form>
+
+            <h2>Current Boilerplate Templates</h2>
+            <div class="boilerplates-table-wrapper">
+                <table class="boilerplates-table">
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="file-list" data-manage="true">
+                        <tr><td colspan="3">Loading templates...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- SUBMISSIONS FROM GRANT WRITERS -->
-        <section class="boilerplates-section">
+        <section class="boilerplates-section" id="submissions-section">
             <h2>Grant Writer Submissions</h2>
             <div class="boilerplates-table-wrapper">
                 <table class="boilerplates-table">

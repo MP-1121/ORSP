@@ -163,6 +163,28 @@ const authenticateORSP = async (req, res, next) => {
     });
 };
 
+//authentication middleware for ANY logged-in user (Grant Writer or ORSP member)
+//routes that need a specific role check req.user.role themselves
+const authenticateAnyUser = (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) {
+        return res.status(401).json({ error: 'No token provided' });
+    }
+
+    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', (err, decoded) => {
+        if (err) {
+            return res.status(403).json({ error: 'Invalid token' });
+        }
+        if (decoded.role !== 'GrantWriter' && decoded.role !== 'ORSPMember') {
+            return res.status(403).json({ error: 'Access denied' });
+        }
+        req.user = decoded;
+        next();
+    });
+};
+
 
 //Routes for backend API to communicate with frontend
 
@@ -464,7 +486,8 @@ app.post('/api/ORSP', async (req, res, next) => {
     }
 });
 
-app.use('/api/files', fileRoutes);
+// any logged-in user can list/download; files.js limits upload/edit/delete to ORSP
+app.use('/api/files', authenticateAnyUser, fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
 app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
 

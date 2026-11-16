@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-role="GrantWriter">
 
     <!-- Navigation Bar -->
     <header class="top-nav">
@@ -30,7 +30,7 @@
                     ❓ Help
                 </button>
 
-                <button class="nav-btn">
+                <button class="nav-btn" id="logout-btn">
                     ➜ Logout
                 </button>
             </div>
@@ -72,14 +72,14 @@
 </button>
 
 <div class="sidebar-submenu" id="boilerplate-submenu" hidden>
-  <button type="button" class="side-btn submenu-btn">🏭 Facility</button>
-  <button type="button" class="side-btn submenu-btn"> 🛠️ Equipment</button>
+  <button type="button" class="side-btn submenu-btn" data-nav="boilerplatesgw.html?category=Facilities">🏭 Facility</button>
+  <button type="button" class="side-btn submenu-btn" data-nav="boilerplatesgw.html?category=Equipment">🛠️ Equipment</button>
 </div>
-    <button class="side-btn">📋Submission</button>
-    <button class="side-btn">👤 Profile</button>
-    <button class="side-btn">⚙️ Settings</button>
+    <button class="side-btn" data-nav="submissiongw.html">📋 Submission</button>
+    <button class="side-btn" data-nav="fill-template.html">📝 Fill Out Template</button>
+    <button class="side-btn" data-nav="profilegw.html">👤 Profile</button>
+    <button class="side-btn" data-nav="settingsgw.html">⚙️ Settings</button>
     <button class="side-btn back-sidebar">Back</button>
-    <script src="script.js"></script>
 
     <div class="sidebar-footer">
     © 2026 ORSP Grant Submission Portal
@@ -174,7 +174,7 @@
 
     </main>
 
-    <script src="script.js"></script>
 
+    <script src="script.js"></script>
 </body>
 </html>
