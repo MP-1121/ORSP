@@ -4,19 +4,32 @@ const cors = require('cors');
 require('dotenv').config();
 const morgan = require('morgan');
 const winston = require('winston');
+const fileRoutes = require('./routes/files');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const submissionRoutes = require('./routes/submission');
+const orspSubmissionRoutes = require('./routes/orspSubmissions');
 
 const app = express();
+
+const nodemailer = require('nodemailer');   // Import nodemailer for sending emails
+
+const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+    }
+});
 
 app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
 mongoose
-    .connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB',)
-    .then(() => { console.log('Connected to MongoDB'); })
-    .catch((err) => { console.error('Error connecting to MongoDB:', err); });
+.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB', )
+.then(() => {console.log('Connected to MongoDB');})
+.catch((err) => {console.error('Error connecting to MongoDB:', err);});
 
 //WINSTON LOGGER SETUP
 const logger = winston.createLogger({
@@ -29,13 +42,12 @@ const logger = winston.createLogger({
         new winston.transports.File({ filename: 'error.log', level: 'error' }),
         new winston.transports.File({ filename: 'combined.log' }),
         new winston.transports.Console({
-            format: winston.format.combine(
+            format: winston.format.combine( 
                 winston.format.simple(),
                 winston.format.colorize()
             )
         })
     ]
-
 });
 
 
@@ -75,11 +87,11 @@ const ORSPSchema = new mongoose.Schema({
     phone: { type: String, required: true, unique: true },
     password: { type: String, required: true },
 },
-    {
-        timestamps: true,
-    });
+{
+    timestamps: true,
+});
 
-ORSPSchema.pre('save', async function (next) {
+ORSPSchema.pre('save', async function(next) {
     if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
 });
@@ -95,15 +107,15 @@ const GrantWriterSchema = new mongoose.Schema({
     phone: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     organization: { type: String, required: true, unique: true },
-    status: { type: String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
-    reviewedAt: { type: Date },
+    status: { type : String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
+    reviewedAt: { type: Date},
     reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP' },
 },
-    {
-        timestamps: true,
-    });
+{
+    timestamps: true,
+});
 
-GrantWriterSchema.pre('save', async function (next) {
+GrantWriterSchema.pre('save', async function(next) {
     if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
 });
@@ -121,6 +133,9 @@ const authenticateGrantWriter = async (req, res, next) => {
     jwt.verify(token, process.env.JWT_SECRET || 'default_secret', async (err, decoded) => {
         if (err) {
             return res.status(403).json({ error: 'Invalid token' });
+        }
+        if (decoded.role !== 'GrantWriter') {
+            return res.status(403).json({ error: 'Access denied. Not a Grant Writer' });
         }
         req.user = decoded;
         next();
@@ -147,6 +162,8 @@ const authenticateORSP = async (req, res, next) => {
         next();
     });
 };
+
+
 //Routes for backend API to communicate with frontend
 
 app.get('/api/GrantWriter', authenticateORSP, async (req, res, next) => {
@@ -207,7 +224,7 @@ app.get('/api/auth/me', authenticateGrantWriter, async (req, res, next) => {
         if (writer.status !== 'approved') {
             return res.status(403).json({ error: 'Grant Writer not approved' });
         }
-        res.json({ user: writer });
+        res.json({user: writer});
     } catch (error) {
         next(error);
     }
@@ -279,28 +296,49 @@ app.post('/api/GrantWriter', async (req, res, next) => {
     }
 });
 
+
 app.patch('/api/GrantWriter/:id/status', authenticateORSP, async (req, res, next) => {
     try {
         const { status } = req.body;
         const reviewerId = req.user.id;
-
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ error: 'Invalid Grant Writer ID' });
+            return res.status(400).json({error: 'Invalid Grant Writer ID'});
         }
         if (!['approved', 'denied'].includes(status)) {
-            return res.status(400).json({ error: 'Invalid status. Must be either "approved" or "denied"' });
+            return res.status(400).json({error: 'Invalid status. Must be either "approved" or "denied"'});
         }
-
         const updatedGrantWriter = await GrantWriter.findByIdAndUpdate(
             req.params.id,
-            { status, reviewedBy: reviewerId, reviewedAt: new Date() },
+            {status, reviewedBy: reviewerId, reviewedAt: new Date()},
             { new: true, runValidators: true }
         ).select('-password');
         if (!updatedGrantWriter) {
-            return res.status(404).json({ error: 'Grant Writer not found' });
+            return res.status(404).json({error: 'Grant Writer not found'});
         }
         logger.info(`Grant Writer status updated to ${status} by ORSP ID: ${reviewerId}`);
-        res.json(updatedGrantWriter);
+
+        let notificationSent = false;
+        try {
+            const approved = status === 'approved';
+
+            await transporter.sendMail({
+                from: process.env.SMTP_USER,
+                to: updatedGrantWriter.email,
+
+                subject: approved
+                    ? 'Your Grant Writer Account Has Been Approved'
+                    : 'Update on Your Grant Writer Account',
+
+                text: approved
+                    ? `Hello ${updatedGrantWriter.name}, Your Grant Writer account has been approved by the Office of Research and Sponsored Projects (ORSP). You can now log in to the platform. Thank you.`
+                    : `Hello ${updatedGrantWriter.name}, Your Grant Writer account has not been approved by the Office of Research and Sponsored Projects (ORSP). Please contact the ORSP office if you have questions. Thank you.`
+            });
+            notificationSent = true;
+            logger.info(`Status notification email sent to ${updatedGrantWriter.email}`);
+        } catch (emailError) {
+            logger.error(`Failed to send status notification email: ${emailError.message}`);
+        }
+        return res.json({message: `Grant Writer account ${status}`, grantWriter: updatedGrantWriter, notificationSent});
     } catch (error) {
         next(error);
     }
@@ -368,7 +406,7 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid ORSP ID' });
         }
-
+        
         if (req.user.id !== req.params.id) {
             return res.status(403).json({ error: 'Unauthorized to update this profile' });
         }
@@ -378,8 +416,8 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
         delete updates.id;
 
         const updatedORSP = await ORSP.findByIdAndUpdate(
-            req.params.id,
-            updates,
+            req.params.id, 
+            updates, 
             { new: true, runValidators: true }
         ).select('-password');
 
@@ -391,7 +429,7 @@ app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
         res.json(updatedORSP);
     } catch (error) {
         next(error);
-    }
+    }  
 });
 
 //DELETE ORSP BY ID
@@ -426,6 +464,10 @@ app.post('/api/ORSP', async (req, res, next) => {
     }
 });
 
+app.use('/api/files', fileRoutes);
+app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
+app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
+
 //ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {
     logger.error({
@@ -437,7 +479,7 @@ app.use((err, req, res, next) => {
         query: req.query,
         body: req.method !== 'GET' ? req.body : undefined
     });
-    if (err.name === 'ValidationError' || err.code === 11000) {
+    if (err.name === 'ValidationError'|| err.code === 11000) {
         return res.status(400).json({ error: err.message });
     }
 
