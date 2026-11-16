@@ -25,3 +25,665 @@
 {"level":"info","message":{"body":{"customResearchSubspecialties":"autonomous systems, wireless sensors, and digital signals","includeDeiStatement":false,"includeDemographicTablesAppendix":true},"duration":"132ms","method":"POST","params":{},"path":"/generate/institutional-boilerplate","query":{},"status":200},"timestamp":"2026-11-12T06:17:58.269Z"}
 {"level":"error","message":"Unterminated string in JSON at position 161 (line 1 column 162)","method":"POST","params":{},"path":"/api/documents/generate/nasa-biosketch","query":{},"stack":"SyntaxError: Unterminated string in JSON at position 161 (line 1 column 162)\n    at JSON.parse (<anonymous>)\n    at parse (C:\\Users\\Andre\\OneDrive\\Desktop\\ORSP\\Backend\\node_modules\\body-parser\\lib\\types\\json.js:91:21)\n    at C:\\Users\\Andre\\OneDrive\\Desktop\\ORSP\\Backend\\node_modules\\body-parser\\lib\\read.js:162:18\n    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)\n    at invokeCallback (C:\\Users\\Andre\\OneDrive\\Desktop\\ORSP\\Backend\\node_modules\\raw-body\\index.js:238:16)\n    at done (C:\\Users\\Andre\\OneDrive\\Desktop\\ORSP\\Backend\\node_modules\\raw-body\\index.js:227:7)\n    at IncomingMessage.onEnd (C:\\Users\\Andre\\OneDrive\\Desktop\\ORSP\\Backend\\node_modules\\raw-body\\index.js:287:7)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1764:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","timestamp":"2026-11-12T06:24:36.754Z"}
 {"level":"info","message":{"body":{"appointments":[{"endYear":"Present","location":"Laredo, TX","organization":"TAMIU","startYear":"2020","title":"Professor and Chair, School of Engineering"}],"degrees":[{"degreeReceived":"Ph.D.","endYear":"2014","fieldOfStudy":"Systems Science and Industrial Engineering","location":"Binghamton, NY","orgName":"State University of New York at Binghamton","startYear":"2010"}],"orcidId":"0000-0001-2345-6789","organizationLocation":"Laredo, TX, USA","organizationName":"TAMIU","piName":"Dr. Mahmoud Khasawneh","positionTitle":"Professor and Chair, School of Engineering","products":[{"authors":"Khasawneh, M., et al.","pubYear":"2025","source":"IEEE Systems Journal","title":"Autonomous Systems Engineering in Border Infrastructure","url":"https://doi.org/10.1109/JSYST.2025.0001"}]},"duration":"45ms","method":"POST","params":{},"path":"/generate/nasa-biosketch","query":{},"status":200},"timestamp":"2026-11-12T06:27:23.392Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"92ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T00:42:50.496Z"}
+{"level":"info","message":{"duration":"9ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T00:42:54.825Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T00:43:06.348Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"4ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":401},"timestamp":"2026-11-16T02:12:23.608Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"3ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":401},"timestamp":"2026-11-16T02:12:30.583Z"}
+{"level":"info","message":{"body":{"animalStatus":"","buildingName":"","clinicalStatus":"","collaboratingFaculty":"","commonUseResources":"","department":"","fieldOfStudy":"","majorLabEquipment":"","numGraduateStudents":"","numHighSchoolStudents":"","numUndergraduateStudents":"","officeComputerInfo":"","officeLocation":"","piMajorEquipment":"","piName":"","primaryConference":"","smallerEquipment":"","videoBehavioralEquipment":""},"duration":"60ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T02:53:30.299Z"}
+{"level":"info","message":{"body":{"animalStatus":"-","buildingName":"Lamar Bruni Vergara","clinicalStatus":"-","collaboratingFaculty":"-","commonUseResources":"-","department":"Engineenering","fieldOfStudy":"Cellular ","majorLabEquipment":"-","numGraduateStudents":"","numHighSchoolStudents":"","numUndergraduateStudents":"","officeComputerInfo":"-","officeLocation":"-","piMajorEquipment":"-","piName":"Omar","primaryConference":"-","smallerEquipment":"-","videoBehavioralEquipment":"-"},"duration":"49ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T02:54:57.806Z"}
+{"level":"info","message":{"body":{"animalStatus":"","buildingName":"","clinicalStatus":"","collaboratingFaculty":"","commonUseResources":"","department":"","fieldOfStudy":"","majorLabEquipment":"","numGraduateStudents":"","numHighSchoolStudents":"","numUndergraduateStudents":"","officeComputerInfo":"","officeLocation":"","piMajorEquipment":"","piName":"","primaryConference":"","smallerEquipment":"","videoBehavioralEquipment":""},"duration":"49ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T02:55:57.618Z"}
+{"level":"info","message":{"body":{"animalStatus":"","buildingName":"","clinicalStatus":"","collaboratingFaculty":"","commonUseResources":"","department":"","fieldOfStudy":"","majorLabEquipment":"","numGraduateStudents":"","numHighSchoolStudents":"","numUndergraduateStudents":"","officeComputerInfo":"","officeLocation":"","piMajorEquipment":"","piName":"","primaryConference":"","smallerEquipment":"","videoBehavioralEquipment":""},"duration":"38ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T02:55:59.800Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","path":"/api/documents/templates","query":{},"status":404},"timestamp":"2026-11-16T03:00:46.574Z"}
+{"level":"info","message":{"duration":"17ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:07:11.752Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{"category":"Facilities"},"status":200},"timestamp":"2026-11-16T03:07:15.170Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T03:07:27.578Z"}
+{"level":"info","message":{"body":{"includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeCustomPiLab":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true},"duration":"110ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:08:31.726Z"}
+{"level":"info","message":{"body":{"customPiLabEquipment":"test","department":"Engineering","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeCustomPiLab":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"piName":"Test","projectTitle":"Test"},"duration":"78ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:09:05.059Z"}
+{"level":"info","message":{"body":{"customPiLabEquipment":"test","department":"Engineering","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeCustomPiLab":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"piName":"Test","projectTitle":"Test"},"duration":"67ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:09:21.344Z"}
+{"level":"info","message":{"body":{"customPiLabEquipment":"test","department":"Engineering","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeCustomPiLab":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"piName":"Test","projectTitle":"Test"},"duration":"65ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:09:54.868Z"}
+{"level":"info","message":{"body":{"customPiLabEquipment":"test","department":"Engineering","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeCustomPiLab":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"piName":"Test","projectTitle":"Test"},"duration":"67ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:09:55.616Z"}
+{"level":"info","message":{"body":{},"duration":"21ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T03:10:01.993Z"}
+{"level":"info","message":{"body":{"animalStatus":"-","buildingName":"Lamar Bruni","clinicalStatus":"-","collaboratingFaculty":"-","commonUseResources":"-","department":"Engineering","fieldOfStudy":"- -","majorLabEquipment":"TEst - -","numGraduateStudents":"-","numHighSchoolStudents":"-","numUndergraduateStudents":"-","officeComputerInfo":"-","officeLocation":"-","piMajorEquipment":"-","piName":"Dr. omar","smallerEquipment":"-","videoBehavioralEquipment":"-"},"duration":"22ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T03:10:31.571Z"}
+{"level":"info","message":{"body":{},"duration":"25ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T03:10:38.471Z"}
+{"level":"info","message":{"body":{"annualAwardVolume":"-","customPiLabEquipment":"-","databaseCount":"-","department":"-","electronicPeriodicalsCount":"-","libraryTitlesCount":"-","piName":"-","postAwardExperienceYears":"-"},"duration":"42ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:10:47.790Z"}
+{"level":"info","message":{"body":{"annualAwardVolume":"-","customPiLabEquipment":"-","databaseCount":"-","department":"-","electronicPeriodicalsCount":"-","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeKlrnStudio":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"libraryTitlesCount":"-","piName":"-","postAwardExperienceYears":"-"},"duration":"59ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:11:12.444Z"}
+{"level":"info","message":{"body":{"annualAwardVolume":"-","customPiLabEquipment":"-","databaseCount":"-","department":"-","electronicPeriodicalsCount":"-","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeKlrnStudio":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"libraryTitlesCount":"-","piName":"-","postAwardExperienceYears":"-"},"duration":"58ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T03:11:14.765Z"}
+{"level":"info","message":{"body":{"bioCohortRows":[{"cohortYear":"","contYr2":"","contYr3":"","contYr4":"","gradYr4":"","gradYr5":"","gradYr6":"","headCount":""}]},"duration":"121ms","method":"POST","params":{"type":"institutional-boilerplate"},"path":"/preview/institutional-boilerplate","query":{},"status":200},"timestamp":"2026-11-16T03:11:36.160Z"}
+{"level":"info","message":{"body":{"actOnIdeasStudentsSupported":"TEST","adjunctProfPct":"TEST","annualAwardVolume":"TEST","assocLibrarianPct":"V","bioCohortRows":[{"cohortYear":"","contYr2":"","contYr3":"","contYr4":"","gradYr4":"","gradYr5":"","gradYr6":"","headCount":""}],"bioMajorCount":"TEST","bioMajorPct":"V","chemMajorCount":"=TEST","chemMajorPct":"TEST","compEngMajorCount":"TEST","compEngMajorPct":"TEST","customResearchSubspecialties":"TEST","domicileStatesCount":"TEST","dvmPharmDTotal":"TEST","earlyCollegeCount":"TEST","engGradDataAvailabilityNote":"TEST","enrollmentDataYear":"TEST","enrollmentIncreasePct":"TEST","enrollmentYear":"TEST","facultyDemographicsYear":"TEST","facultyStudentRatio":"TEST","firstGenUndergradPct":"TEST","firstTimeFreshmenCount":"TEST","foreignCountriesCount":"TEST","foreignStudentsPct":"TEST","fticProfileUpdateDate":"TEST","fticProfileYear":"TEST","globalPartnerCountriesCount":"TEST","gradAssistantsPct":"TEST","gradEnrollmentEndYear":"TEST","instructorFacultyPct":"TEST","irReportFallYear":"TEST","mathMajorCount":"TEST","mathMajorPct":"TEST","mdDdsTotal":"TEST","nonTenureLibrarianPct":"V","otherStatesPct":"TEST","pellEligiblePct":"TEST","petEngMajorCount":"TEST","petEngMajorPct":"TEST","phdCount":"TEST","phdMdTotal":"TEST","phdPct":"TEST","postAwardExperienceYears":"TEST","preEngMajorCount":"TEST","preEngMajorPct":"TEST","presidentialAwardTotal":"TEST","priorEnrollmentYear":"TEST","researchAwardsFY":"VVTEST","restrictedAwardsFY":"TEST","restrictedExternalAwards":"TEST","sysEngMajorCount":"TEST","sysEngMajorPct":"TEST","templateUpdatedDate":"TEST","tenuredProfPct":"TEST","texasStudentsPct":"TEST","totalBioBehavioralCount":"TEST","totalBioBehavioralPct":"TEST","totalEnrollmentCount":"TEST","totalFacultyResearchAwarded":"TEST","totalGradBioBehavioralCount":"TEST","totalGradBioBehavioralPct":"TEST","totalMastersCount":"TEST","totalMastersPct":"TEST","totalStartupAwards":"TEST","totalStudentsApprox":"TEST","totalUndergradCount":"TEST","totalUndergradPct":"TEST","transferStudentsCount":"TEST","urgUrdaAwarded":"TEST","urgUrdaExternalGenerated":"TEST"},"duration":"163ms","method":"POST","params":{"type":"institutional-boilerplate"},"path":"/preview/institutional-boilerplate","query":{},"status":200},"timestamp":"2026-11-16T03:13:15.231Z"}
+{"level":"info","message":{"body":{},"duration":"50ms","method":"POST","params":{"type":"nasa-biosketch"},"path":"/preview/nasa-biosketch","query":{},"status":200},"timestamp":"2026-11-16T03:13:51.467Z"}
+{"level":"info","message":{"body":{},"duration":"27ms","method":"POST","params":{},"path":"/generate/nasa-biosketch","query":{},"status":200},"timestamp":"2026-11-16T03:13:59.644Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{"category":"Other Resources"},"status":200},"timestamp":"2026-11-16T03:14:36.890Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T03:15:10.525Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T03:15:34.793Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{"category":"Equipment"},"status":200},"timestamp":"2026-11-16T03:15:47.141Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T03:16:13.657Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{"id":"6ace53f6b7e3c741d180b296"},"path":"/6ace53f6b7e3c741d180b296/download","query":{},"status":200},"timestamp":"2026-11-16T03:19:15.403Z"}
+{"level":"info","message":{"duration":"51ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T03:26:39.481Z"}
+{"level":"info","message":{"body":{"email":"a@b.c","role":"Nope"},"duration":"1ms","method":"POST","params":{},"path":"/api/auth/forgot-password","query":{},"status":400},"timestamp":"2026-11-16T03:26:39.491Z"}
+{"level":"info","message":{"body":{"newPassword":"123","role":"Grant Writer","token":"x"},"duration":"0ms","method":"POST","params":{},"path":"/api/auth/reset-password","query":{},"status":400},"timestamp":"2026-11-16T03:26:39.494Z"}
+{"level":"info","message":{"body":{},"duration":"0ms","method":"PATCH","params":{"id":"abc"},"path":"/api/ORSP/abc/status","query":{},"status":401},"timestamp":"2026-11-16T03:26:39.496Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":401},"timestamp":"2026-11-16T03:26:39.499Z"}
+{"level":"info","message":{"duration":"0ms","method":"PATCH","params":{},"path":"/x/review","query":{},"status":401},"timestamp":"2026-11-16T03:26:39.501Z"}
+{"level":"info","message":{"duration":"0ms","method":"PUT","params":{"id":"abc"},"path":"/api/GrantWriter/abc/password","query":{},"status":401},"timestamp":"2026-11-16T03:26:39.503Z"}
+{"level":"info","message":{"body":{"reviewStatus":"approved"},"duration":"1ms","method":"PATCH","params":{"id":"bad"},"path":"/bad/review","query":{},"status":400},"timestamp":"2026-11-16T03:26:39.561Z"}
+{"level":"info","message":{"body":{"status":"approved"},"duration":"1ms","method":"PATCH","params":{"id":"507f1f77bcf86cd799439011"},"path":"/api/ORSP/507f1f77bcf86cd799439011/status","query":{},"status":403},"timestamp":"2026-11-16T03:26:39.564Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edue","role":"Grant Writer"},"duration":"3ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:44:39.658Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edue","role":"Grant Writer"},"duration":"0ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:44:45.314Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"Grant Writer"},"duration":"3ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:44:59.183Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"ORSP Officer"},"duration":"0ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:45:16.290Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"Grant Writer"},"duration":"1ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:45:19.894Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"Grant Writer"},"duration":"1ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:45:27.914Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"Grant Writer"},"duration":"1ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:46:53.080Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"ORSP Officer"},"duration":"0ms","method":"POST","path":"/api/auth/forgot-password","query":{},"status":404},"timestamp":"2026-11-16T03:47:07.771Z"}
+{"level":"error","message":"Failed to send password reset email: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials 5614622812f47-56e70c56e44sm7851984b6e.14 - gsmtp","timestamp":"2026-11-16T03:49:51.557Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","role":"Grant Writer"},"duration":"546ms","method":"POST","params":{},"path":"/api/auth/forgot-password","query":{},"status":200},"timestamp":"2026-11-16T03:49:51.562Z"}
+{"level":"info","message":"Created new ORSP Officer successfully","timestamp":"2026-11-16T03:57:18.904Z"}
+{"level":"info","message":{"body":{"email":"test.test@tamiu.edu","id":"123","name":"Test","password":"Test123456","phone":"9560000000"},"duration":"125ms","method":"POST","params":{},"path":"/api/ORSP","query":{},"status":201},"timestamp":"2026-11-16T03:57:18.905Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"88ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T03:57:38.120Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T03:57:38.535Z"}
+{"level":"info","message":{"duration":"11ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:57:38.542Z"}
+{"level":"info","message":{"duration":"10ms","method":"DELETE","params":{"id":"6ae7c827ef87cdee470b0e81"},"path":"/6ae7c827ef87cdee470b0e81","query":{},"status":200},"timestamp":"2026-11-16T03:58:19.052Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:19.058Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:19.435Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:19.438Z"}
+{"level":"info","message":{"duration":"2ms","method":"DELETE","params":{"id":"6ae7c769ef87cdee470b0e80"},"path":"/6ae7c769ef87cdee470b0e80","query":{},"status":200},"timestamp":"2026-11-16T03:58:31.662Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:31.666Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:31.868Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:31.871Z"}
+{"level":"info","message":{"duration":"5ms","method":"DELETE","params":{"id":"6acb05d5b78f6ec5cc8dd351"},"path":"/6acb05d5b78f6ec5cc8dd351","query":{},"status":200},"timestamp":"2026-11-16T03:58:41.723Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:41.727Z"}
+{"level":"info","message":{"duration":"5ms","method":"DELETE","params":{"id":"6acb05dcb78f6ec5cc8dd352"},"path":"/6acb05dcb78f6ec5cc8dd352","query":{},"status":200},"timestamp":"2026-11-16T03:58:45.212Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:45.216Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:45.392Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:45.394Z"}
+{"level":"info","message":{"duration":"3ms","method":"DELETE","params":{"id":"6ace541db7e3c741d180b297"},"path":"/6ace541db7e3c741d180b297","query":{},"status":200},"timestamp":"2026-11-16T03:58:51.721Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:51.726Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:51.993Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:51.994Z"}
+{"level":"info","message":{"duration":"6ms","method":"DELETE","params":{"id":"6ace53f6b7e3c741d180b296"},"path":"/6ace53f6b7e3c741d180b296","query":{},"status":200},"timestamp":"2026-11-16T03:58:53.473Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:53.491Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:53.753Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:53.753Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{"id":"6ace53b0ddbb7aea08e4f2da"},"path":"/6ace53b0ddbb7aea08e4f2da/download","query":{},"status":200},"timestamp":"2026-11-16T03:58:54.041Z"}
+{"level":"info","message":{"duration":"2ms","method":"DELETE","params":{"id":"6ace53b0ddbb7aea08e4f2da"},"path":"/6ace53b0ddbb7aea08e4f2da","query":{},"status":200},"timestamp":"2026-11-16T03:58:57.526Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:57.530Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:57.769Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:57.771Z"}
+{"level":"info","message":{"duration":"2ms","method":"DELETE","params":{"id":"6ace536eddbb7aea08e4f2d9"},"path":"/6ace536eddbb7aea08e4f2d9","query":{},"status":200},"timestamp":"2026-11-16T03:58:59.935Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:58:59.943Z"}
+{"level":"info","message":{"duration":"2ms","method":"DELETE","params":{"id":"6acb064edae9003371f7e36a"},"path":"/6acb064edae9003371f7e36a","query":{},"status":200},"timestamp":"2026-11-16T03:59:01.868Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:59:01.871Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:59:02.105Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:59:02.106Z"}
+{"level":"info","message":{"duration":"2ms","method":"DELETE","params":{"id":"6acb062adae9003371f7e369"},"path":"/6acb062adae9003371f7e369","query":{},"status":200},"timestamp":"2026-11-16T03:59:03.943Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:59:03.947Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:59:04.168Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T03:59:04.171Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T03:59:43.580Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T03:59:43.581Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T03:59:43.581Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T03:59:43.581Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T03:59:55.188Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T03:59:55.188Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T03:59:55.189Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T03:59:55.189Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:00:40.617Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{"category":"Facilities"},"status":200},"timestamp":"2026-11-16T04:00:44.990Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{"category":"Other Resources"},"status":200},"timestamp":"2026-11-16T04:00:49.479Z"}
+{"level":"info","message":{"duration":"26ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T04:00:53.991Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":403},"timestamp":"2026-11-16T04:01:00.981Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:01:01.031Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:01:01.033Z"}
+{"level":"info","message":{"body":{"feedback":"","reviewStatus":"submitted"},"duration":"11ms","method":"PATCH","params":{"id":"6ace5983d3718bfe99289388"},"path":"/6ace5983d3718bfe99289388/review","query":{},"status":200},"timestamp":"2026-11-16T04:01:39.773Z"}
+{"level":"info","message":{"body":{"feedback":"","reviewStatus":"submitted"},"duration":"3ms","method":"PATCH","params":{"id":"6ace5983d3718bfe99289388"},"path":"/6ace5983d3718bfe99289388/review","query":{},"status":200},"timestamp":"2026-11-16T04:01:40.690Z"}
+{"level":"info","message":{"body":{"feedback":"","reviewStatus":"submitted"},"duration":"3ms","method":"PATCH","params":{"id":"6ace5983d3718bfe99289388"},"path":"/6ace5983d3718bfe99289388/review","query":{},"status":200},"timestamp":"2026-11-16T04:01:41.462Z"}
+{"level":"info","message":{"body":{"feedback":"","reviewStatus":"submitted"},"duration":"3ms","method":"PATCH","params":{"id":"6ace5983d3718bfe99289388"},"path":"/6ace5983d3718bfe99289388/review","query":{},"status":200},"timestamp":"2026-11-16T04:01:42.378Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"82ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T04:03:23.844Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:03:28.669Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:03:35.761Z"}
+{"level":"info","message":{"body":{"annualAwardVolume":"10","databaseCount":"156","electronicPeriodicalsCount":"1561","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeKlrnStudio":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"libraryTitlesCount":"1,1568","postAwardExperienceYears":"20"},"duration":"124ms","method":"POST","params":{"type":"institutional-equipment"},"path":"/preview/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T04:04:46.004Z"}
+{"level":"info","message":{"body":{"annualAwardVolume":"10","databaseCount":"156","electronicPeriodicalsCount":"1561","includeAstronomy":true,"includeBrainCognition":true,"includeCatiLab":true,"includeChemicalEngineering":true,"includeCommunicationDisorders":true,"includeCounselingCenter":true,"includeDatabaseAppendix":true,"includeEngineeringLabs":true,"includeFishFacility":true,"includeGeology":true,"includeGreenhouse":true,"includeHealthWellness":true,"includeKlrnStudio":true,"includeLowFieldNMR":true,"includeMouseFacility":true,"includeNursingLabs":true,"includePetroleumLabs":true,"includePhysicsLabs":true,"libraryTitlesCount":"1,1568","postAwardExperienceYears":"20"},"duration":"59ms","method":"POST","params":{},"path":"/generate/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T04:05:20.741Z"}
+{"level":"info","message":{"body":{"description":"Machine learning ","fundingAgency":"Nasa","notes":"","title":"Proposal"},"duration":"13ms","method":"POST","params":{},"path":"/upload","query":{},"status":201},"timestamp":"2026-11-16T04:06:27.501Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:06:29.398Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":403},"timestamp":"2026-11-16T04:06:29.399Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:06:30.780Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:06:48.748Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"83ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T04:07:37.554Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:07:37.618Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:07:37.619Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/download","query":{},"status":200},"timestamp":"2026-11-16T04:07:54.937Z"}
+{"level":"info","message":{"body":{"feedback":"","reviewStatus":"in_review"},"duration":"3ms","method":"PATCH","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/review","query":{},"status":200},"timestamp":"2026-11-16T04:08:23.363Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/download","query":{},"status":304},"timestamp":"2026-11-16T04:08:25.730Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:09:29.656Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:09:29.656Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:09:29.657Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:09:29.657Z"}
+{"level":"info","message":"ORSP Officer status updated to denied by ORSP ID: 6ae7b1fe33b4f6709706ded7","timestamp":"2026-11-16T04:09:31.307Z"}
+{"level":"error","message":"Failed to send ORSP status email: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials 46e09a7af769-8629dede41esm7424014a34.16 - gsmtp","timestamp":"2026-11-16T04:09:31.836Z"}
+{"level":"info","message":{"body":{"status":"denied"},"duration":"537ms","method":"PATCH","params":{"id":"6afa7f1e2ee067590d3364c1"},"path":"/api/ORSP/6afa7f1e2ee067590d3364c1/status","query":{},"status":200},"timestamp":"2026-11-16T04:09:31.837Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:09:33.582Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T04:09:33.583Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:09:33.583Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:09:33.584Z"}
+{"level":"info","message":{"body":{"feedback":"All the form is wrong ","reviewStatus":"in_review"},"duration":"3ms","method":"PATCH","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/review","query":{},"status":200},"timestamp":"2026-11-16T04:10:12.270Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:11:31.800Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:11:31.800Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:11:31.803Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:11:37.840Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:11:37.841Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:11:37.841Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:11:37.841Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:11:39.703Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:11:39.704Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:11:39.707Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"81ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T04:23:44.979Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:23:45.358Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:23:47.810Z"}
+{"level":"info","message":{"body":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"duration":"51ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T04:28:36.038Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST 2","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"1ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:29:43.591Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"1ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:30:22.336Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"1ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:30:27.647Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"0ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:30:43.855Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"1ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:30:59.533Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"1ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:31:06.300Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST 1","notes":"TEST 1","templateType":"nsf-facilities","title":"TEST 1"},"duration":"0ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:31:24.363Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"TEST","buildingName":"Lama Bruni","clinicalStatus":"TEST","collaboratingFaculty":"Sebastian Sanchez","commonUseResources":"TEST","department":"Engineering","fieldOfStudy":"Systems","majorLabEquipment":"Electronic Microscope","numGraduateStudents":"3","numHighSchoolStudents":"1","numUndergraduateStudents":"2","officeComputerInfo":"TEST","officeLocation":"TEST","piMajorEquipment":"TEST","piName":"Omar S","primaryConference":"4","smallerEquipment":"Voltmeter","videoBehavioralEquipment":"TEST"},"fundingAgency":"TEST 1","notes":"TEST 1","templateType":"nsf-facilities","title":"TEST 1"},"duration":"1ms","method":"POST","path":"/api/submissions/template","query":{},"status":404},"timestamp":"2026-11-16T04:32:07.307Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T04:32:26.119Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"86ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T04:33:41.248Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:33:41.634Z"}
+{"level":"info","message":{"duration":"24ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:34:02.554Z"}
+{"level":"info","message":{"duration":"28ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:34:02.555Z"}
+{"level":"info","message":{"duration":"26ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:02.555Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:34:14.349Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{"category":"Facilities"},"status":304},"timestamp":"2026-11-16T04:34:14.350Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:14.352Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:34:20.242Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:20.245Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{"category":"Equipment"},"status":200},"timestamp":"2026-11-16T04:34:20.245Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:34:27.911Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{"category":"Other Resources"},"status":304},"timestamp":"2026-11-16T04:34:27.912Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:27.913Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:37.587Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:45.948Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:34:50.594Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:35:11.485Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:35:11.486Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:35:14.347Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:35:14.347Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:35:26.309Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:35:26.310Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:35:26.310Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:35:30.956Z"}
+{"level":"info","message":{"body":{"animalStatus":"NOT APLICABLE","buildingName":"Lamar Bruni Vergara","clinicalStatus":"NOT APLICABLE","collaboratingFaculty":"SEBASTIAN SANCHEZ","commonUseResources":"AUOTO CLAVE","department":"Engineering","fieldOfStudy":"ENGINEERING","includeChemistryCore":true,"includeElectronMicroscopy":true,"includeHistology":true,"majorLabEquipment":"Computer","numGraduateStudents":"2","numHighSchoolStudents":"0","numUndergraduateStudents":"4","officeComputerInfo":"DELL","officeLocation":"NOT APLICABLE","piMajorEquipment":"SENSORS","piName":"Dr. Omar Sanchez","primaryConference":"test","smallerEquipment":"DIGITAL VOLTMETER","videoBehavioralEquipment":"HIGH SPEED VIDEO"},"duration":"63ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T04:39:11.121Z"}
+{"level":"info","message":{"body":{"answers":{"animalStatus":"NOT APLICABLE","buildingName":"Lamar Bruni Vergara","clinicalStatus":"NOT APLICABLE","collaboratingFaculty":"SEBASTIAN SANCHEZ","commonUseResources":"AUOTO CLAVE","department":"Engineering","fieldOfStudy":"ENGINEERING","includeChemistryCore":true,"includeElectronMicroscopy":true,"includeHistology":true,"majorLabEquipment":"Computer","numGraduateStudents":"2","numHighSchoolStudents":"0","numUndergraduateStudents":"4","officeComputerInfo":"DELL","officeLocation":"NOT APLICABLE","piMajorEquipment":"SENSORS","piName":"Dr. Omar Sanchez","primaryConference":"test","smallerEquipment":"DIGITAL VOLTMETER","videoBehavioralEquipment":"HIGH SPEED VIDEO"},"fundingAgency":"Test1234","notes":"Test1234","templateType":"nsf-facilities","title":"Test1234"},"duration":"30ms","method":"POST","params":{},"path":"/template","query":{},"status":201},"timestamp":"2026-11-16T04:39:32.650Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T04:39:36.984Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:39:45.161Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:39:45.162Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:13.039Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:16.761Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:16.761Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:40:20.158Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:20.161Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{"category":"Other Resources"},"status":304},"timestamp":"2026-11-16T04:40:20.161Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:34.375Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:34.375Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:40:36.097Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"83ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T04:48:54.863Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:48:54.997Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:48:54.998Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:48:54.998Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:48:54.998Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:48:54.999Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:48:55.000Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:48:55.000Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:49:12.340Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:49:12.340Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:49:12.341Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:49:12.341Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:49:15.040Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:49:15.040Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:49:15.041Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:49:15.041Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:49:15.045Z"}
+{"level":"info","message":{"duration":"38ms","method":"GET","params":{"id":"6afa8904cd4921f1e98f1d5c"},"path":"/6afa8904cd4921f1e98f1d5c/preview","query":{},"status":200},"timestamp":"2026-11-16T04:49:25.764Z"}
+{"level":"info","message":{"body":{"feedback":"Everything is correct","reviewStatus":"approved"},"duration":"13ms","method":"PATCH","params":{"id":"6afa8904cd4921f1e98f1d5c"},"path":"/6afa8904cd4921f1e98f1d5c/review","query":{},"status":200},"timestamp":"2026-11-16T04:49:43.434Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:49:45.477Z"}
+{"level":"info","message":{"duration":"75ms","method":"GET","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/preview","query":{},"status":200},"timestamp":"2026-11-16T04:49:47.350Z"}
+{"level":"info","message":{"duration":"23ms","method":"GET","params":{"id":"6ae8085af8d4494d6e0dd228"},"path":"/6ae8085af8d4494d6e0dd228/preview","query":{},"status":200},"timestamp":"2026-11-16T04:49:55.085Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:49:58.407Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:49:58.409Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:49:58.409Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:49:58.410Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:49:58.410Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:49:58.411Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:49:58.413Z"}
+{"level":"info","message":{"duration":"56ms","method":"GET","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/preview","query":{},"status":304},"timestamp":"2026-11-16T04:50:07.492Z"}
+{"level":"info","message":{"duration":"23ms","method":"GET","params":{"id":"6ae7fb96839e321837fcc6fe"},"path":"/6ae7fb96839e321837fcc6fe/preview","query":{},"status":200},"timestamp":"2026-11-16T04:50:10.174Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:50:14.687Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:50:14.687Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:50:14.688Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T04:50:14.688Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:50:14.688Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T04:50:14.688Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:50:14.691Z"}
+{"level":"info","message":{"duration":"50ms","method":"GET","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/preview","query":{},"status":304},"timestamp":"2026-11-16T04:50:18.104Z"}
+{"level":"info","message":{"duration":"35ms","method":"GET","params":{"id":"6afa8904cd4921f1e98f1d5c"},"path":"/6afa8904cd4921f1e98f1d5c/preview","query":{},"status":304},"timestamp":"2026-11-16T04:50:21.847Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:50:28.991Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:50:28.991Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:50:28.992Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:50:28.992Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:50:38.324Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:50:38.325Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:50:38.325Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:50:38.325Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:50:38.328Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:50:42.642Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:50:42.644Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:50:42.645Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:50:42.646Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:50:42.647Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:50:42.647Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:50:42.649Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:50:50.838Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:50:50.839Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:50:50.839Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{"category":"Equipment"},"status":304},"timestamp":"2026-11-16T04:50:50.840Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:50:50.840Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:50:50.841Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:50:50.842Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:50:53.980Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:50:53.983Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:50:53.983Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:50:53.984Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:50:53.984Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{"category":"Other Resources"},"status":304},"timestamp":"2026-11-16T04:50:53.985Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:50:53.987Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"82ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T04:52:08.061Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:52:08.438Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:52:15.265Z"}
+{"level":"info","message":{"duration":"4ms","method":"PATCH","params":{},"path":"/mine/seen","query":{},"status":200},"timestamp":"2026-11-16T04:52:15.273Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"85ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T04:55:02.682Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:55:02.753Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:55:19.161Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:55:39.261Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:55:39.265Z"}
+{"level":"info","message":{"duration":"34ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:55:48.402Z"}
+{"level":"info","message":{"duration":"38ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:55:48.405Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:55:48.411Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T04:55:54.617Z"}
+{"level":"info","message":{"body":{},"duration":"76ms","method":"POST","params":{"type":"nasa-biosketch"},"path":"/preview/nasa-biosketch","query":{},"status":200},"timestamp":"2026-11-16T04:56:05.246Z"}
+{"level":"info","message":{"body":{},"duration":"62ms","method":"POST","params":{"type":"nasa-biosketch"},"path":"/preview/nasa-biosketch","query":{},"status":200},"timestamp":"2026-11-16T04:56:16.457Z"}
+{"level":"info","message":{"body":{"appointments":[{"endYear":"Present","location":"Laredo, TX","organization":"Texas A&M International University","startYear":"2022","title":"Associate Professor"},{"endYear":"2022","location":"College Station, TX","organization":"Texas A&M University","startYear":"2018","title":"Graduate Research Assistant"},{"endYear":"TEST","location":"TEST","organization":"TEST","startYear":"TEST","title":"TEST"}],"degrees":[{"degreeReceived":"B.S.","endYear":"2018","fieldOfStudy":"Systems Engineering","location":"Laredo, TX","orgName":"Texas A&M International University","startYear":"2014"},{"degreeReceived":"Ph.D.","endYear":"2022","fieldOfStudy":"Electrical and Computer Engineering","location":"College Station, TX","orgName":"Texas A&M University","startYear":"2018"},{"degreeReceived":"TEST","endYear":"TEST","fieldOfStudy":"TEST","location":"TEST","orgName":"TEST","startYear":"TEST"}],"orcidId":"123","organizationLocation":"TEST","organizationName":"TEST","piName":"OMAR","positionTitle":"NOSE","products":[{"authors":"Doe, J., Smith, R., & Gonzalez, M.","pubYear":"2025","source":"IEEE Transactions on Aerospace and Electronic Systems","title":"Autonomous Sensor Telemetry in Subtropical Climates","url":"https://doi.org/10.1109/TAES.2025.1012345"},{"authors":"TEST","pubYear":"TEST","source":"TEST","title":"TEST","url":"TEST"}]},"duration":"50ms","method":"POST","params":{"type":"nasa-biosketch"},"path":"/preview/nasa-biosketch","query":{},"status":200},"timestamp":"2026-11-16T04:57:12.055Z"}
+{"level":"info","message":{"body":{"answers":{"appointments":[{"endYear":"Present","location":"Laredo, TX","organization":"Texas A&M International University","startYear":"2022","title":"Associate Professor"},{"endYear":"2022","location":"College Station, TX","organization":"Texas A&M University","startYear":"2018","title":"Graduate Research Assistant"},{"endYear":"TEST","location":"TEST","organization":"TEST","startYear":"TEST","title":"TEST"}],"degrees":[{"degreeReceived":"B.S.","endYear":"2018","fieldOfStudy":"Systems Engineering","location":"Laredo, TX","orgName":"Texas A&M International University","startYear":"2014"},{"degreeReceived":"Ph.D.","endYear":"2022","fieldOfStudy":"Electrical and Computer Engineering","location":"College Station, TX","orgName":"Texas A&M University","startYear":"2018"},{"degreeReceived":"TEST","endYear":"TEST","fieldOfStudy":"TEST","location":"TEST","orgName":"TEST","startYear":"TEST"}],"orcidId":"123","organizationLocation":"TEST","organizationName":"TEST","piName":"OMAR","positionTitle":"NOSE","products":[{"authors":"Doe, J., Smith, R., & Gonzalez, M.","pubYear":"2025","source":"IEEE Transactions on Aerospace and Electronic Systems","title":"Autonomous Sensor Telemetry in Subtropical Climates","url":"https://doi.org/10.1109/TAES.2025.1012345"},{"authors":"TEST","pubYear":"TEST","source":"TEST","title":"TEST","url":"TEST"}]},"fundingAgency":"TEST","notes":"TEST","templateType":"nasa-biosketch","title":"TEST"},"duration":"28ms","method":"POST","params":{},"path":"/template","query":{},"status":201},"timestamp":"2026-11-16T04:57:45.813Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T04:57:49.961Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T04:57:58.927Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:58:04.580Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T04:58:04.581Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"84ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T04:58:48.105Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T04:58:48.504Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T04:58:48.512Z"}
+{"level":"info","message":{"duration":"10ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T04:58:48.513Z"}
+{"level":"info","message":{"duration":"15ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:58:48.516Z"}
+{"level":"info","message":{"duration":"15ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:58:48.517Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T04:58:48.517Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T04:58:48.518Z"}
+{"level":"info","message":{"duration":"68ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":200},"timestamp":"2026-11-16T04:59:14.471Z"}
+{"level":"info","message":{"body":{"feedback":"TE MAMASTE, TE QUEDO BIEN MAMALON","reviewStatus":"approved"},"duration":"8ms","method":"PATCH","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/review","query":{},"status":200},"timestamp":"2026-11-16T04:59:37.571Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T04:59:39.249Z"}
+{"level":"info","message":{"duration":"57ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":304},"timestamp":"2026-11-16T04:59:42.426Z"}
+{"level":"info","message":{"body":{"feedback":"C CANCELA. TODO ESTA MAL","reviewStatus":"rejected"},"duration":"6ms","method":"PATCH","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/review","query":{},"status":200},"timestamp":"2026-11-16T04:59:56.112Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:00:00.055Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/download","query":{},"status":200},"timestamp":"2026-11-16T05:00:03.849Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:00:29.564Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:00:29.565Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:00:29.566Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:00:29.566Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:00:29.570Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:00:37.139Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:00:37.140Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:00:37.141Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:00:37.142Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:00:37.144Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:00:40.328Z"}
+{"level":"info","message":{"body":{},"duration":"25ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:00:44.904Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":403},"timestamp":"2026-11-16T05:00:58.490Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:00:58.495Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.496Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:00:58.498Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.499Z"}
+{"level":"info","message":{"duration":"11ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.507Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:00:58.560Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.561Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.562Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:00:58.563Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.563Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.565Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:00:58.566Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"75ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T05:01:19.296Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T05:01:19.668Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:01:29.384Z"}
+{"level":"info","message":{"duration":"4ms","method":"PATCH","params":{},"path":"/mine/seen","query":{},"status":200},"timestamp":"2026-11-16T05:01:29.390Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T05:01:38.728Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:01:49.617Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:01:49.618Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:01:49.619Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:09:22.704Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:09:28.339Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:09:29.996Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"82ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T05:10:48.267Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:10:48.652Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:10:50.350Z"}
+{"level":"info","message":{"duration":"24ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:10:50.375Z"}
+{"level":"info","message":{"duration":"26ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:10:50.376Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:10:51.349Z"}
+{"level":"info","message":{"body":{},"duration":"63ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:10:53.603Z"}
+{"level":"info","message":{"body":{"animalStatus":"TEST","buildingName":"TEST","clinicalStatus":"TEST","collaboratingFaculty":"TEST","commonUseResources":"TEST","department":"TEST","fieldOfStudy":"TEST","majorLabEquipment":"TEST","numGraduateStudents":"V","numHighSchoolStudents":"TEST","numUndergraduateStudents":"TEST","officeComputerInfo":"TEST","officeLocation":"V","piMajorEquipment":"TEST","piName":"TEST","primaryConference":"TEST","smallerEquipment":"TEST","videoBehavioralEquipment":"TEST"},"duration":"33ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:11:32.252Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:12:12.162Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:12:41.981Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:12:41.983Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"83ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T05:24:02.978Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:24:03.043Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:24:03.050Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:24:03.051Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:24:03.052Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:24:03.053Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:24:03.055Z"}
+{"level":"info","message":{"duration":"14ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:24:03.064Z"}
+{"level":"info","message":{"duration":"78ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":304},"timestamp":"2026-11-16T05:24:25.023Z"}
+{"level":"info","message":{"duration":"65ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":304},"timestamp":"2026-11-16T05:25:00.795Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:27:47.225Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:27:47.226Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:27:47.227Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:27:47.227Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:27:47.230Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"81ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T05:38:37.976Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:38:38.399Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:38:58.019Z"}
+{"level":"info","message":{"body":{"animalStatus":"TEST","buildingName":"TEST","clinicalStatus":"v","collaboratingFaculty":"TEST","commonUseResources":"TEST","department":"TEST","fieldOfStudy":"TEST","majorLabEquipment":"TEST","numGraduateStudents":"TEST","numHighSchoolStudents":"TEST","numUndergraduateStudents":"TEST","officeComputerInfo":"v","officeLocation":"v","piMajorEquipment":"TEST","piName":"TEST","primaryConference":"TEST","smallerEquipment":"TEST","videoBehavioralEquipment":"TEST"},"duration":"49ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:39:35.113Z"}
+{"level":"info","message":{"body":{"animalStatus":"TEST","buildingName":"TEST","clinicalStatus":"v","collaboratingFaculty":"TEST","commonUseResources":"TEST","department":"TEST","fieldOfStudy":"TEST","majorLabEquipment":"TEST","numGraduateStudents":"TEST","numHighSchoolStudents":"TEST","numUndergraduateStudents":"TEST","officeComputerInfo":"v","officeLocation":"v","piMajorEquipment":"TEST","piName":"TEST","primaryConference":"TEST","smallerEquipment":"TEST","videoBehavioralEquipment":"TEST"},"duration":"19ms","method":"POST","params":{},"path":"/generate/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:39:50.590Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:40:25.786Z"}
+{"level":"info","message":{"body":{"piMajorEquipment":"TEST"},"duration":"41ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:41:14.861Z"}
+{"level":"info","message":{"body":{"includeBiologyCore":true,"includeChemistryCore":true,"includeElectronMicroscopy":true,"includeGeneticsCore":true,"includeHistology":true,"piMajorEquipment":"TEST"},"duration":"44ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:41:30.914Z"}
+{"level":"info","message":{"body":{"includeHistology":true,"piMajorEquipment":"TEST"},"duration":"34ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T05:41:52.859Z"}
+{"level":"info","message":{"body":{"answers":{"includeHistology":true,"piMajorEquipment":"TEST"},"fundingAgency":"TEST","notes":"TEST","templateType":"nsf-facilities","title":"TEST"},"duration":"29ms","method":"POST","params":{},"path":"/template","query":{},"status":201},"timestamp":"2026-11-16T05:43:18.352Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":403},"timestamp":"2026-11-16T05:43:18.726Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:43:18.729Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T05:43:18.730Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:43:18.775Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T05:43:22.411Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:43:29.671Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:43:35.353Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:43:35.354Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:44:21.109Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:44:21.114Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:44:21.116Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:44:23.684Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"82ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T05:44:55.943Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:44:56.014Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:44:56.016Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:44:56.016Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:44:56.017Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:44:56.018Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:44:56.018Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:44:56.018Z"}
+{"level":"info","message":{"duration":"42ms","method":"GET","params":{"id":"6afa97f658ec054989386cb7"},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":200},"timestamp":"2026-11-16T05:45:18.329Z"}
+{"level":"info","message":{"duration":"29ms","method":"GET","params":{"id":"6afa97f658ec054989386cb7"},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":304},"timestamp":"2026-11-16T05:45:40.398Z"}
+{"level":"info","message":{"body":{"feedback":"","reviewStatus":"approved"},"duration":"11ms","method":"PATCH","params":{"id":"6afa97f658ec054989386cb7"},"path":"/6afa97f658ec054989386cb7/review","query":{},"status":200},"timestamp":"2026-11-16T05:47:03.973Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:47:09.323Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:47:12.059Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:47:12.060Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:47:12.061Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:47:12.061Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:47:12.061Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:47:26.553Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:47:26.554Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:47:26.554Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:47:26.555Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:47:37.804Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:47:37.804Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:47:37.805Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:47:37.805Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":403},"timestamp":"2026-11-16T05:51:25.358Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":403},"timestamp":"2026-11-16T05:51:33.823Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":403},"timestamp":"2026-11-16T05:51:38.311Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":403},"timestamp":"2026-11-16T05:51:40.655Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"81ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T05:52:16.936Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:52:17.017Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:52:17.019Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T05:52:17.019Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T05:52:17.020Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T05:52:17.020Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T05:52:17.021Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:52:17.024Z"}
+{"level":"info","message":{"duration":"49ms","method":"GET","params":{"id":"6afa97f658ec054989386cb7"},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":200},"timestamp":"2026-11-16T05:52:20.184Z"}
+{"level":"info","message":{"duration":"46ms","method":"GET","params":{"id":"6afa97f658ec054989386cb7"},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":304},"timestamp":"2026-11-16T05:52:29.585Z"}
+{"level":"info","message":{"duration":"52ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":200},"timestamp":"2026-11-16T05:52:32.085Z"}
+{"level":"info","message":{"duration":"51ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":304},"timestamp":"2026-11-16T05:52:48.320Z"}
+{"level":"info","message":{"body":{"feedback":"C CANCELA. TODO ESTA MAL","reviewStatus":"approved"},"duration":"4ms","method":"PATCH","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/review","query":{},"status":200},"timestamp":"2026-11-16T05:52:50.805Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T05:52:52.802Z"}
+{"level":"info","message":{"duration":"65ms","method":"GET","params":{"id":"6afa81432ee067590d3364c2"},"path":"/6afa81432ee067590d3364c2/preview","query":{},"status":304},"timestamp":"2026-11-16T05:52:56.256Z"}
+{"level":"info","message":{"duration":"30ms","method":"GET","params":{"id":"6afa97f658ec054989386cb7"},"path":"/6afa97f658ec054989386cb7/preview","query":{},"status":304},"timestamp":"2026-11-16T05:53:01.824Z"}
+{"level":"info","message":{"duration":"52ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/preview","query":{},"status":304},"timestamp":"2026-11-16T05:53:06.295Z"}
+{"level":"info","message":{"duration":"12ms","method":"GET","params":{"id":"6afa8d49371c9c8202de66e6"},"path":"/6afa8d49371c9c8202de66e6/download","query":{},"status":200},"timestamp":"2026-11-16T05:53:17.685Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"83ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T05:54:34.446Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T05:54:34.834Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:54:40.117Z"}
+{"level":"info","message":{"duration":"4ms","method":"PATCH","params":{},"path":"/mine/seen","query":{},"status":200},"timestamp":"2026-11-16T05:54:40.124Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T05:54:47.299Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T05:54:47.300Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:55:15.401Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:55:15.401Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:55:15.404Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:55:19.579Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:55:19.580Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T05:55:24.351Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:55:24.352Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:55:24.355Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T05:55:32.754Z"}
+{"level":"info","message":{"body":{},"duration":"132ms","method":"POST","params":{"type":"demographics-webb-county"},"path":"/preview/demographics-webb-county","query":{},"status":200},"timestamp":"2026-11-16T05:55:57.437Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:59:29.870Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T05:59:29.871Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T06:01:39.406Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T06:02:34.353Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T06:02:34.354Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T06:05:59.352Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T06:06:06.008Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"94ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T19:22:26.811Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:22:26.881Z"}
+{"level":"info","message":{"duration":"23ms","method":"GET","params":{},"path":"/templates","query":{},"status":200},"timestamp":"2026-11-16T19:22:36.834Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:23:01.814Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:23:01.815Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:23:05.627Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:23:08.275Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:23:33.851Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:23:33.852Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:23:36.764Z"}
+{"level":"info","message":{"body":{},"duration":"62ms","method":"POST","params":{"type":"nsf-facilities"},"path":"/preview/nsf-facilities","query":{},"status":200},"timestamp":"2026-11-16T19:23:40.428Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:28:44.434Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:28:44.435Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:28:47.307Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:28:50.721Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:29:00.181Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{"category":"Facilities"},"status":200},"timestamp":"2026-11-16T19:29:00.182Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:29:00.184Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:29:03.205Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:29:03.207Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:29:03.207Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:29:06.521Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{"category":"Equipment"},"status":304},"timestamp":"2026-11-16T19:29:06.523Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:29:06.524Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:29:09.601Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{"category":"Other Resources"},"status":200},"timestamp":"2026-11-16T19:29:09.602Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:29:09.602Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:29:24.857Z"}
+{"level":"info","message":{"body":{},"duration":"64ms","method":"POST","params":{},"path":"/generate/institutional-equipment","query":{},"status":200},"timestamp":"2026-11-16T19:29:27.387Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:29:55.867Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"85ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T19:30:18.459Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:30:18.535Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:30:18.535Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T19:30:18.536Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:30:18.536Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:30:18.537Z"}
+{"level":"info","message":{"duration":"11ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T19:30:18.538Z"}
+{"level":"info","message":{"duration":"7ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T19:30:18.541Z"}
+{"level":"info","message":{"duration":"41ms","method":"GET","params":{"id":"6ae8085af8d4494d6e0dd228"},"path":"/6ae8085af8d4494d6e0dd228/preview","query":{},"status":304},"timestamp":"2026-11-16T19:30:27.962Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:30:33.939Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:30:33.939Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:30:33.941Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:30:33.941Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:30:33.944Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:30:50.627Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:30:50.628Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:30:50.628Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:30:50.629Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:31:11.766Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:31:11.766Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:31:11.767Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:31:11.767Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:31:11.771Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:31:20.640Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:31:20.640Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:31:20.641Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:31:20.641Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:31:20.643Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"87ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T19:37:07.818Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:37:07.889Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:37:17.855Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:37:44.211Z"}
+{"level":"info","message":{"duration":"25ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:37:53.236Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:38:45.618Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:38:45.620Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:38:52.647Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:38:52.649Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:38:52.650Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:10.337Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:17.326Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:20.668Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:20.670Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:44:22.851Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:44:22.855Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:22.856Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:46.305Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T19:44:46.306Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"83ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T19:46:05.457Z"}
+{"level":"info","message":{"duration":"8ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:46:05.535Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:46:05.535Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:46:05.536Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:46:05.536Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:46:05.537Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:46:05.537Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:46:05.539Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:46:35.066Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:46:35.067Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:46:35.067Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:46:35.068Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:46:35.070Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:46:39.836Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:46:39.836Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:46:39.837Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:46:39.837Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:46:39.840Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:46:45.511Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:46:45.512Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:46:45.512Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:46:45.512Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:46:45.515Z"}
+{"level":"info","message":"Updated ORSP Officer status successfully","timestamp":"2026-11-16T19:47:00.847Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","name":"Test Officer 1","phone":"9560000001"},"duration":"14ms","method":"PUT","params":{"id":"6ae7b1fe33b4f6709706ded7"},"path":"/api/ORSP/6ae7b1fe33b4f6709706ded7","query":{},"status":200},"timestamp":"2026-11-16T19:47:00.847Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:47:05.000Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:47:05.000Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:47:05.003Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T19:47:05.003Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:47:05.006Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:47:06.917Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T19:47:06.918Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:47:06.918Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T19:47:06.919Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T19:47:06.921Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:47:08.517Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T19:47:08.518Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:47:08.518Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T19:47:08.518Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":200},"timestamp":"2026-11-16T19:47:08.521Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:47:21.250Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:47:21.250Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:47:21.250Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:47:21.250Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:47:21.252Z"}
+{"level":"info","message":"Updated ORSP Officer status successfully","timestamp":"2026-11-16T19:47:26.600Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","name":"Test Officer","phone":"9560000001"},"duration":"4ms","method":"PUT","params":{"id":"6ae7b1fe33b4f6709706ded7"},"path":"/api/ORSP/6ae7b1fe33b4f6709706ded7","query":{},"status":200},"timestamp":"2026-11-16T19:47:26.600Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:51:29.842Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:51:29.842Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:51:29.844Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:51:29.844Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:51:29.845Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T19:51:29.845Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:51:29.849Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:51:50.070Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:51:55.949Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T19:52:04.485Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/mine","query":{},"status":403},"timestamp":"2026-11-16T19:52:29.225Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:52:29.228Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.229Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:52:29.229Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.229Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.231Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:52:29.276Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.276Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:52:29.276Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.277Z"}
+{"level":"info","message":{"duration":"6ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.278Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.280Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:52:29.280Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:52:43.026Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:52:43.027Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:52:43.028Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:52:43.028Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:52:43.030Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:52:52.063Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:52:52.064Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:52:52.064Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:52:52.064Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T19:53:15.466Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T19:53:15.466Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T19:53:15.467Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T19:53:15.467Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T19:53:15.470Z"}
+{"level":"info","message":{"body":{"email":"omar_sanchez@dusty.tamiu.edu","password":"Test1234"},"duration":"84ms","method":"POST","params":{},"path":"/api/GrantWriter/login","query":{},"status":200},"timestamp":"2026-11-16T21:54:03.919Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":200},"timestamp":"2026-11-16T21:54:03.990Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T21:54:06.540Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T21:54:06.542Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T21:54:06.542Z"}
+{"level":"info","message":{"duration":"0ms","method":"GET","params":{},"path":"/templates","query":{},"status":304},"timestamp":"2026-11-16T21:54:08.097Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T21:55:47.328Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T21:55:47.329Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/mine","query":{},"status":304},"timestamp":"2026-11-16T21:56:47.389Z"}
+{"level":"info","message":{"body":{"email":"orsp.test@tamiu.edu","password":"Test1234"},"duration":"82ms","method":"POST","params":{},"path":"/api/ORSP/login","query":{},"status":200},"timestamp":"2026-11-16T21:57:55.683Z"}
+{"level":"info","message":{"duration":"3ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T21:57:55.758Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T21:57:55.759Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T21:57:55.759Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T21:57:55.760Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T21:57:55.761Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T21:57:55.761Z"}
+{"level":"info","message":{"duration":"4ms","method":"GET","params":{},"path":"/","query":{},"status":304},"timestamp":"2026-11-16T21:57:55.762Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T21:58:24.895Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":304},"timestamp":"2026-11-16T21:58:24.895Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T21:58:24.896Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":304},"timestamp":"2026-11-16T21:58:24.897Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T22:25:19.369Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T22:25:19.369Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T22:25:19.369Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T22:25:19.369Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T22:25:20.539Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T22:25:20.540Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T22:25:20.540Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T22:25:20.540Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T22:25:28.664Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T22:25:28.665Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T22:25:28.665Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T22:25:28.665Z"}
+{"level":"info","message":"Retrieved all Grant Writers information successfully","timestamp":"2026-11-16T22:25:29.597Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/GrantWriter","query":{},"status":200},"timestamp":"2026-11-16T22:25:29.598Z"}
+{"level":"info","message":"Retrieved all ORSP Officers successfully","timestamp":"2026-11-16T22:25:29.598Z"}
+{"level":"info","message":{"duration":"2ms","method":"GET","params":{},"path":"/api/ORSP","query":{},"status":200},"timestamp":"2026-11-16T22:25:29.598Z"}
