@@ -10,7 +10,7 @@ async function showPreview() {
     const answers = Object.fromEntries(new FormData(templateForm));
 
     try {
-        const response = await fetch(`${API_URL}/api/submissions/generate-facilities`, {
+        const response = await fetch(`${API_URL}/api/documents/generate/nsf-facilities`, {
             method: "POST",
             headers: { "Content-Type": "application/json", ...authHeaders() },
             body: JSON.stringify(answers)

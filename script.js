@@ -749,7 +749,8 @@ async function loadSubmissions() {
     submissionList.innerHTML = "";
 
     if (submissions.length === 0) {
-      submissionList.innerHTML = '<tr><td colspan="5">No submissions yet.</td></tr>'; return; }
+      submissionList.innerHTML = '<tr><td colspan="5">No submissions yet.</td></tr>'; return;
+    }
     submissions.forEach((submission) => {
       const row = document.createElement("tr");
       const date = submission.createdAt ? new Date(submission.createdAt).toLocaleDateString() : "—";
@@ -772,7 +773,7 @@ async function loadSubmissions() {
       button.textContent = "Download";
       button.classList.add("download-btn", "download-submission");
       button.dataset.id = submission._id;
-      button.dataset.name = submission.originalName;
+      button.dataset.name = submission.generatedFileName;
       actionCell.appendChild(button);
       row.appendChild(actionCell);
 
@@ -843,7 +844,7 @@ fillTemplateForm?.addEventListener("submit", async (event) => {
   const answers = Object.fromEntries(new FormData(fillTemplateForm));
 
   try {
-    const response = await fetch(`${API_URL}/api/submissions/generate-facilities`, {
+    const response = await fetch(`${API_URL}/api/documents/generate/nsf-facilities`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${authToken}` },
       body: JSON.stringify(answers)
