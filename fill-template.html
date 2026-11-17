@@ -1,77 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fill Out Template</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body data-role="GrantWriter">
-<main class="submission-container">
-    <h2>📝 Fill Out the NSF Facilities Template</h2>
-    <p>Fill in your information. Empty fields use the standard ORSP wording.</p>
+    <main class="submission-container">
+        <h2>📝 Fill Out the NSF Facilities Template</h2>
+        <p>Fill in your information. Empty fields use the standard ORSP wording.</p>
 
-    <form class="submission-form" id="fill-template-form">
-        <label for="piName">PI Name</label>
-        <input type="text" id="piName" name="piName" placeholder="e.g., Dr. Jane Smith">
+        <form class="submission-form" id="fill-template-form">
+            <label for="piName">PI Name</label>
+            <input type="text" id="piName" name="piName" placeholder="e.g., Dr. Jane Smith">
 
-        <label for="department">Department</label>
-        <input type="text" id="department" name="department" placeholder="Department of Biology and Chemistry">
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department" placeholder="Department of Biology and Chemistry">
 
-        <label for="buildingName">Building</label>
-        <input type="text" id="buildingName" name="buildingName" placeholder="Lamar Bruni Vergara Science Center (LBV)">
+            <label for="buildingName">Building</label>
+            <input type="text" id="buildingName" name="buildingName"
+                placeholder="Lamar Bruni Vergara Science Center (LBV)">
 
-        <label for="fieldOfStudy">Field of Study</label>
-        <input type="text" id="fieldOfStudy" name="fieldOfStudy" placeholder="cellular and molecular biology">
+            <label for="fieldOfStudy">Field of Study</label>
+            <input type="text" id="fieldOfStudy" name="fieldOfStudy" placeholder="cellular and molecular biology">
 
-        <label for="majorLabEquipment">Major Lab Equipment</label>
-        <input type="text" id="majorLabEquipment" name="majorLabEquipment">
+            <label for="majorLabEquipment">Major Lab Equipment</label>
+            <input type="text" id="majorLabEquipment" name="majorLabEquipment">
 
-        <label for="smallerEquipment">Smaller Equipment</label>
-        <input type="text" id="smallerEquipment" name="smallerEquipment">
+            <label for="smallerEquipment">Smaller Equipment</label>
+            <input type="text" id="smallerEquipment" name="smallerEquipment">
 
-        <label for="videoBehavioralEquipment">Video / Behavioral Equipment</label>
-        <input type="text" id="videoBehavioralEquipment" name="videoBehavioralEquipment">
+            <label for="videoBehavioralEquipment">Video / Behavioral Equipment</label>
+            <input type="text" id="videoBehavioralEquipment" name="videoBehavioralEquipment">
 
-        <label for="commonUseResources">Common-Use Resources</label>
-        <input type="text" id="commonUseResources" name="commonUseResources">
+            <label for="commonUseResources">Common-Use Resources</label>
+            <input type="text" id="commonUseResources" name="commonUseResources">
 
-        <label for="clinicalStatus">Clinical Facilities</label>
-        <input type="text" id="clinicalStatus" name="clinicalStatus" placeholder="Not applicable.">
+            <label for="clinicalStatus">Clinical Facilities</label>
+            <input type="text" id="clinicalStatus" name="clinicalStatus" placeholder="Not applicable.">
 
-        <label for="animalStatus">Animal Facilities</label>
-        <input type="text" id="animalStatus" name="animalStatus" placeholder="Not applicable.">
+            <label for="animalStatus">Animal Facilities</label>
+            <input type="text" id="animalStatus" name="animalStatus" placeholder="Not applicable.">
 
-        <label for="officeLocation">Office Location</label>
-        <input type="text" id="officeLocation" name="officeLocation">
+            <label for="officeLocation">Office Location</label>
+            <input type="text" id="officeLocation" name="officeLocation">
 
-        <label for="officeComputerInfo">Office Computers and Software</label>
-        <input type="text" id="officeComputerInfo" name="officeComputerInfo">
+            <label for="officeComputerInfo">Office Computers and Software</label>
+            <input type="text" id="officeComputerInfo" name="officeComputerInfo">
 
-        <label for="piMajorEquipment">PI's Major Equipment</label>
-        <input type="text" id="piMajorEquipment" name="piMajorEquipment">
+            <label for="piMajorEquipment">PI's Major Equipment</label>
+            <input type="text" id="piMajorEquipment" name="piMajorEquipment">
 
-        <label for="collaboratingFaculty">Collaborating Faculty</label>
-        <input type="text" id="collaboratingFaculty" name="collaboratingFaculty">
+            <label for="collaboratingFaculty">Collaborating Faculty</label>
+            <input type="text" id="collaboratingFaculty" name="collaboratingFaculty">
 
-        <label for="numHighSchoolStudents">High School Students</label>
-        <input type="number" id="numHighSchoolStudents" name="numHighSchoolStudents" min="0">
+            <label for="numHighSchoolStudents">High School Students</label>
+            <input type="number" id="numHighSchoolStudents" name="numHighSchoolStudents" min="0">
 
-        <label for="numUndergraduateStudents">Undergraduate Students</label>
-        <input type="number" id="numUndergraduateStudents" name="numUndergraduateStudents" min="0">
+            <label for="numUndergraduateStudents">Undergraduate Students</label>
+            <input type="number" id="numUndergraduateStudents" name="numUndergraduateStudents" min="0">
 
-        <label for="numGraduateStudents">Graduate Students</label>
-        <input type="number" id="numGraduateStudents" name="numGraduateStudents" min="0">
+            <label for="numGraduateStudents">Graduate Students</label>
+            <input type="number" id="numGraduateStudents" name="numGraduateStudents" min="0">
 
-        <label for="primaryConference">Primary Conference</label>
-        <input type="text" id="primaryConference" name="primaryConference">
+            <label for="primaryConference">Primary Conference</label>
+            <input type="text" id="primaryConference" name="primaryConference">
 
-        <div class="submission-actions">
-            <button type="submit" class="btn-primary">Download Filled Template</button>
-            <button type="button" class="back-btn">Back</button>
-        </div>
-    </form>
-</main>
-<script src="script.js"></script>
+            <div class="submission-actions">
+                <button type="button" id="preview-btn" class="btn-primary">Preview Document</button>
+                <button type="submit" class="btn-primary">Download Filled Template</button>
+                <button type="button" class="back-btn">Back</button>
+            </div>
+        </form>
+        <section class="preview-section">
+            <h3>Live Preview</h3>
+            <p id="preview-status">Click "Preview Document" to see your filled-out template.</p>
+            <div id="docx-preview"></div>
+        </section>
+    </main>
+    <script src="vendor/jszip.min.js"></script>
+    <script src="vendor/docx-preview.min.js"></script>
+    <script src="script.js"></script>
+    <script src="preview.js"></script>
 </body>
+
 </html>
