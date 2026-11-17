@@ -209,8 +209,8 @@ async function main() {
     majorLabEquipment: '3D printers and oscilloscopes',
   };
 
-  // Generate the Word file with our values
-  const genRes = await fetch(`${BASE}/submissions/generate-facilities`, {
+  // Generate the Word file with our values (Andres's route: /api/documents/generate/:templateType)
+  const genRes = await fetch(`${BASE}/documents/generate/nsf-facilities`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify(myData),
@@ -237,7 +237,7 @@ async function main() {
   }
 
   // Generate with nothing sent (should use the defaults)
-  const defRes = await fetch(`${BASE}/submissions/generate-facilities`, {
+  const defRes = await fetch(`${BASE}/documents/generate/nsf-facilities`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: '{}',
@@ -249,19 +249,45 @@ async function main() {
     check('Empty request uses default values', false, defRes.status);
   }
 
+  // Unknown template type
+  const badType = await json('POST', `${BASE}/documents/generate/not-a-template`, myData);
+  check('Unknown template type is rejected (400)', badType.status === 400, badType.data);
+
   // Submit to ORSP
-  const sub = await json('POST', `${BASE}/submissions/submit-facilities`, myData, token);
+  const sub = await json('POST', `${BASE}/documents/submit/nsf-facilities`, myData, token);
+  const submission = sub.data && sub.data.submission;
   check('Submit to ORSP (201)', sub.status === 201, sub.data);
-  check('Submission status is "submitted"', sub.data && sub.data.submission && sub.data.submission.reviewStatus === 'submitted');
-  check('Submission is linked to the writer', sub.data && sub.data.submission && sub.data.submission.submittedBy === writerId);
+  check('Submission status is "SUBMITTED_TO_ORSP"', submission && submission.status === 'SUBMITTED_TO_ORSP', submission);
+  check('Submission is linked to the writer', submission && submission.submittedBy === writerId);
+  check('Submission saves the form answers', submission && submission.formData && submission.formData.piName === myData.piName);
+
+  // The writer sees it in "my submissions"
+  const mine = await json('GET', `${BASE}/documents/my-submissions`, null, token);
+  const mineList = Array.isArray(mine.data) ? mine.data : (mine.data && (mine.data.submissions || mine.data.data)) || [];
+  check('Writer sees it in my-submissions', mineList.some((x) => x._id === (submission && submission._id)), mine.data);
+
+  // ORSP sees it in the list of all submissions
+  const all = await json('GET', `${BASE}/documents/orsp/all`, null, orspToken);
+  const allList = Array.isArray(all.data) ? all.data : (all.data && (all.data.submissions || all.data.data)) || [];
+  check('ORSP sees it in all submissions', allList.some((x) => x._id === (submission && submission._id)), all.status);
 
   // No token (should be rejected)
-  const noTok = await json('POST', `${BASE}/submissions/generate-facilities`, myData);
-  check('Generate without token is rejected', noTok.status === 401 || noTok.status === 403, noTok);
+  const noTok = await json('POST', `${BASE}/documents/submit/nsf-facilities`, myData);
+  check('Submit without token is rejected', noTok.status === 401 || noTok.status === 403, noTok);
 
   // Fake token (should be rejected)
-  const fakeTok = await json('POST', `${BASE}/submissions/submit-facilities`, myData, 'fake.token.here');
+  const fakeTok = await json('POST', `${BASE}/documents/submit/nsf-facilities`, myData, 'fake.token.here');
   check('Submit with fake token is rejected', fakeTok.status === 401 || fakeTok.status === 403, fakeTok);
+
+  // ORSP token can't submit as a Grant Writer
+  const orspSub = await json('POST', `${BASE}/documents/submit/nsf-facilities`, myData, orspToken);
+  check('ORSP cannot submit as a Grant Writer (403)', orspSub.status === 403, orspSub.status);
+
+  // Clean up the test submission (ORSP can delete)
+  if (submission && submission._id) {
+    const delSub = await json('DELETE', `${BASE}/documents/${submission._id}`, null, orspToken);
+    check('ORSP can delete the test submission', delSub.status < 400, delSub.data);
+  }
 
   // ============================================================
   console.log('\n=== 4. CLEANUP ===');
