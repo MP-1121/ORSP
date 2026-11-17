@@ -18,6 +18,15 @@ const TEMPLATES = {
   'nasa-biosketch': { name: 'NASA Biosketch', file: 'NASA_Biosketch_Template.docx', defaults: D.NASA_BIOSKETCH_DEFAULTS }
 };
 
+// Andy's Submission model saves the template as 'NSF-Facilities', etc.
+// This turns that name into our key ('nsf-facilities').
+function slugFromTemplateType(templateType) {
+  if (!templateType) return null;
+  const slug = String(templateType).toLowerCase();
+  return TEMPLATES[slug] ? slug : null;
+}
+const ENUM_TO_SLUG = slugFromTemplateType;
+
 const START = '[[HL]]';
 const END = '[[/HL]]';
 
@@ -141,4 +150,4 @@ async function buildPreviewHtml(type, answers) {
   return html.split(START).join('<mark>').split(END).join('</mark>');
 }
 
-module.exports = { TEMPLATES, listTemplates, buildDocx, buildPreviewHtml, docxToHtml, cleanAnswers };
+module.exports = { TEMPLATES, listTemplates, buildPreviewHtml, docxToHtml, slugFromTemplateType, ENUM_TO_SLUG };

@@ -83,9 +83,10 @@
             <input type="search" id="history-search" class="history-search" placeholder="🔍 Search by title, template or feedback...">
             <select id="history-filter" class="history-filter">
                 <option value="">All statuses</option>
-                <option value="submitted">Waiting for Review</option>
-                <option value="approved">Accepted</option>
-                <option value="rejected">Rejected</option>
+                <option value="SUBMITTED_TO_ORSP">Waiting for Review</option>
+                <option value="UNDER_REVIEW">In Review</option>
+                <option value="APPROVED">Accepted</option>
+                <option value="REVISION_REQUESTED">Rejected – Needs Changes</option>
             </select>
         </div>
 
@@ -98,10 +99,11 @@
                         <th>Date</th>
                         <th>Status</th>
                         <th>ORSP Feedback</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="my-submission-list">
-                    <tr><td colspan="5">Loading your history...</td></tr>
+                    <tr><td colspan="6">Loading your history...</td></tr>
                 </tbody>
             </table>
         </div>

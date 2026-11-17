@@ -529,7 +529,7 @@ if (fillableList) {
 
 async function loadFillableTemplates() {
   try {
-    const response = await fetch(`${API_URL}/api/documents/templates`);
+    const response = await fetch(`${API_URL}/api/documents/template-fields`);
     const templates = await response.json();
     if (!response.ok) throw new Error(templates.error || "Unable to load templates.");
 
@@ -597,41 +597,53 @@ uploadForm?.addEventListener("submit", async (event) => {
   }
 });
 
-// ===== ORSP: list submissions from Grant Writers (with review status) =====
-const submissionList = document.getElementById("submission-list");
+// ===== Submissions (Andy's system): shared labels =====
+// Status values saved by the backend -> words people read
+const STATUS_LABELS = {
+  DRAFT: "Draft",
+  SUBMITTED_TO_ORSP: "Waiting for Review",
+  UNDER_REVIEW: "In Review",
+  REVISION_REQUESTED: "Rejected – Needs Changes",
+  APPROVED: "Accepted"
+};
 
-const REVIEW_LABELS = {
-  submitted: "Waiting for Review",
-  in_review: "In Review",
-  approved: "Accepted",
-  revisions_requested: "Revisions Requested",
-  rejected: "Rejected"
+const TEMPLATE_NAMES = {
+  "NSF-Facilities": "NSF Facilities",
+  "Institutional-Equipment": "Institutional Equipment",
+  "Institutional-Boilerplate": "TAMIU Institutional Boilerplate",
+  "Demographics-Webb-County": "Demographics - Webb County",
+  "NASA-Biosketch": "NASA Biosketch",
+  "Uploaded-Document": "Uploaded file"
 };
 
 function statusBadge(status) {
+  const value = status || "SUBMITTED_TO_ORSP";
   const badge = document.createElement("span");
-  badge.classList.add("status-badge", `status-${status || "submitted"}`);
-  badge.textContent = REVIEW_LABELS[status] || REVIEW_LABELS.submitted;
+  badge.classList.add("status-badge", `status-${value}`);
+  badge.textContent = STATUS_LABELS[value] || value;
   return badge;
 }
+
+function authHeaders(extra = {}) {
+  return { "Authorization": `Bearer ${localStorage.getItem("authToken")}`, ...extra };
+}
+
+// ===== ORSP: list submissions from Grant Writers =====
+const submissionList = document.getElementById("submission-list");
 
 if (submissionList) {
   loadSubmissions();
 }
 
 async function loadSubmissions() {
-  const authToken = localStorage.getItem("authToken");
-
-  if (!authToken) {
+  if (!localStorage.getItem("authToken")) {
     alert("You must be logged in as an ORSP Officer.");
     window.location.href = "login.html";
     return;
   }
 
   try {
-    const response = await fetch(`${API_URL}/api/orsp/submissions`, {
-      headers: { "Authorization": `Bearer ${authToken}` }
-    });
+    const response = await fetch(`${API_URL}/api/documents/orsp/all`, { headers: authHeaders() });
     const submissions = await response.json();
 
     if (!response.ok) {
@@ -647,22 +659,17 @@ async function loadSubmissions() {
 
     submissions.forEach((submission) => {
       const row = document.createElement("tr");
-      const date = submission.createdAt ? new Date(submission.createdAt).toLocaleDateString() : "—";
-      const values = [
-        submission.title,
-        submission.submittedBy?.name || "Grant Writer",
-        submission.templateType ? submission.templateUsed : "Uploaded file",
-        date
-      ];
+      const date = submission.updatedAt ? new Date(submission.updatedAt).toLocaleDateString() : "—";
+      const templateName = TEMPLATE_NAMES[submission.templateType] || submission.templateType || "—";
 
-      values.forEach((value) => {
+      [submission.title, submission.submittedBy?.name || "Grant Writer", templateName, date].forEach((value) => {
         const cell = document.createElement("td");
         cell.textContent = value;
         row.appendChild(cell);
       });
 
       const statusCell = document.createElement("td");
-      statusCell.appendChild(statusBadge(submission.reviewStatus));
+      statusCell.appendChild(statusBadge(submission.status));
       row.appendChild(statusCell);
 
       const actionCell = document.createElement("td");
@@ -675,19 +682,27 @@ async function loadSubmissions() {
       review.dataset.id = submission._id;
       review.dataset.title = submission.title;
       review.dataset.writer = submission.submittedBy?.name || "Grant Writer";
-      review.dataset.template = submission.templateType ? submission.templateUsed : "Uploaded file";
-      review.dataset.status = submission.reviewStatus || "submitted";
-      review.dataset.feedback = submission.feedback || "";
-      review.dataset.notes = submission.notes || "";
+      review.dataset.template = templateName;
+      review.dataset.status = submission.status || "SUBMITTED_TO_ORSP";
+      review.dataset.notes = submission.orspNotes || "";
+      review.dataset.agency = submission.fundingAgency || "";
+      review.dataset.description = submission.description || "";
 
       const download = document.createElement("button");
       download.type = "button";
       download.textContent = "Download";
       download.classList.add("download-btn", "secondary-btn", "download-submission");
       download.dataset.id = submission._id;
-      download.dataset.name = submission.originalName;
+      download.dataset.name = submission.generatedFileName || "submission.docx";
 
-      actionCell.append(review, download);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Delete";
+      remove.classList.add("delete-btn", "delete-submission");
+      remove.dataset.id = submission._id;
+      remove.dataset.title = submission.title;
+
+      actionCell.append(review, download, remove);
       row.appendChild(actionCell);
 
       submissionList.appendChild(row);
@@ -709,14 +724,16 @@ submissionList?.addEventListener("click", async (event) => {
   reviewingId = button.dataset.id;
   document.getElementById("review-title").textContent = button.dataset.title;
   document.getElementById("review-meta").textContent =
-    `Submitted by ${button.dataset.writer} • ${button.dataset.template}`;
-  document.getElementById("review-notes").textContent = button.dataset.notes ? `Notes: ${button.dataset.notes}` : "";
+    `Submitted by ${button.dataset.writer} • ${button.dataset.template}` +
+    (button.dataset.agency ? ` • Funding agency: ${button.dataset.agency}` : "");
+  document.getElementById("review-notes").textContent =
+    button.dataset.description ? `Notes from the Grant Writer: ${button.dataset.description}` : "";
 
   const currentStatus = document.getElementById("review-current-status");
   currentStatus.innerHTML = "";
   currentStatus.append("Current status: ", statusBadge(button.dataset.status));
 
-  document.getElementById("review-feedback").value = button.dataset.feedback;
+  document.getElementById("review-feedback").value = button.dataset.notes;
 
   const previewArea = document.getElementById("review-preview");
   const legend = document.getElementById("review-legend");
@@ -724,10 +741,13 @@ submissionList?.addEventListener("click", async (event) => {
   reviewPanel.hidden = false;
   reviewPanel.scrollIntoView({ behavior: "smooth" });
 
+  // Opening a new submission moves it to "In Review"
+  if (button.dataset.status === "SUBMITTED_TO_ORSP") {
+    updateSubmission(reviewingId, { status: "UNDER_REVIEW" }).then(() => loadSubmissions()).catch(() => {});
+  }
+
   try {
-    const response = await fetch(`${API_URL}/api/orsp/submissions/${reviewingId}/preview`, {
-      headers: { "Authorization": `Bearer ${localStorage.getItem("authToken")}` }
-    });
+    const response = await fetch(`${API_URL}/api/documents/review-preview/${reviewingId}`, { headers: authHeaders() });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Unable to load the preview.");
 
@@ -748,33 +768,32 @@ submissionList?.addEventListener("click", async (event) => {
   }
 });
 
-async function saveReview(reviewStatus) {
-  const feedback = document.getElementById("review-feedback").value.trim();
+// Andy's ORSP edit route: changes status / notes (and regenerates the Word file)
+async function updateSubmission(id, changes) {
+  const response = await fetch(`${API_URL}/api/documents/orsp-edit/${id}`, {
+    method: "PATCH",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(changes)
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Unable to save the review.");
+  return data;
+}
 
-  if (reviewStatus === "rejected" && !feedback) {
+async function saveReview(status) {
+  const orspNotes = document.getElementById("review-feedback").value.trim();
+
+  if (status === "REVISION_REQUESTED" && !orspNotes) {
     alert("Please write feedback so the Grant Writer knows what to fix.");
     document.getElementById("review-feedback").focus();
     return;
   }
 
   try {
-    const response = await fetch(`${API_URL}/api/orsp/submissions/${reviewingId}/review`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${localStorage.getItem("authToken")}`
-      },
-      body: JSON.stringify({ reviewStatus, feedback })
-    });
-
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error || "Unable to save the review.");
-    }
-
-    alert(reviewStatus === "approved"
+    await updateSubmission(reviewingId, { status, orspNotes });
+    alert(status === "APPROVED"
       ? "Submission accepted. The Grant Writer will be notified."
-      : "Submission rejected. The Grant Writer will see your feedback.");
+      : "Submission rejected. The Grant Writer will see your feedback and can fix it.");
     reviewPanel.hidden = true;
     loadSubmissions();
   } catch (error) {
@@ -783,10 +802,38 @@ async function saveReview(reviewStatus) {
   }
 }
 
-document.getElementById("accept-submission-btn")?.addEventListener("click", () => saveReview("approved"));
-document.getElementById("reject-submission-btn")?.addEventListener("click", () => saveReview("rejected"));
+document.getElementById("accept-submission-btn")?.addEventListener("click", () => saveReview("APPROVED"));
+document.getElementById("reject-submission-btn")?.addEventListener("click", () => saveReview("REVISION_REQUESTED"));
 document.getElementById("close-review-btn")?.addEventListener("click", () => {
   reviewPanel.hidden = true;
+});
+
+// ===== Delete a submission (ORSP table and Grant Writer History) =====
+async function deleteSubmission(id, title) {
+  if (!confirm(`Delete "${title}"? This also deletes its Word file.`)) return false;
+
+  const response = await fetch(`${API_URL}/api/documents/${id}`, {
+    method: "DELETE",
+    headers: authHeaders()
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Unable to delete the submission.");
+  return true;
+}
+
+submissionList?.addEventListener("click", async (event) => {
+  const button = event.target.closest(".delete-submission");
+  if (!button) return;
+
+  try {
+    if (await deleteSubmission(button.dataset.id, button.dataset.title)) {
+      if (reviewingId === button.dataset.id) reviewPanel.hidden = true;
+      loadSubmissions();
+    }
+  } catch (error) {
+    console.error("Delete submission error:", error);
+    alert(error.message);
+  }
 });
 
 // ===== ORSP: download a submitted document =====
@@ -822,9 +869,7 @@ submissionList?.addEventListener("click", async (event) => {
 const mySubmissionList = document.getElementById("my-submission-list");
 
 async function fetchMySubmissions() {
-  const response = await fetch(`${API_URL}/api/submissions/mine`, {
-    headers: { "Authorization": `Bearer ${localStorage.getItem("authToken")}` }
-  });
+  const response = await fetch(`${API_URL}/api/documents/my-submissions`, { headers: authHeaders() });
   const data = await response.json();
   if (!response.ok) {
     throw new Error(data.error || "Unable to load your submissions.");
@@ -838,17 +883,17 @@ async function loadMySubmissions() {
     mySubmissionList.innerHTML = "";
 
     if (submissions.length === 0) {
-      mySubmissionList.innerHTML = '<tr><td colspan="5">You have not sent anything to ORSP yet.</td></tr>';
+      mySubmissionList.innerHTML = '<tr><td colspan="6">You have not sent anything to ORSP yet.</td></tr>';
       return;
     }
 
     submissions.forEach((submission) => {
       const row = document.createElement("tr");
-      const status = submission.reviewStatus || "submitted";
+      const status = submission.status || "SUBMITTED_TO_ORSP";
       row.dataset.status = status;
-      const date = submission.createdAt ? new Date(submission.createdAt).toLocaleDateString() : "—";
+      const date = submission.updatedAt ? new Date(submission.updatedAt).toLocaleDateString() : "—";
 
-      [submission.title, submission.templateUsed || "Uploaded file", date].forEach((value) => {
+      [submission.title, TEMPLATE_NAMES[submission.templateType] || submission.templateType || "—", date].forEach((value) => {
         const cell = document.createElement("td");
         cell.textContent = value;
         row.appendChild(cell);
@@ -859,18 +904,64 @@ async function loadMySubmissions() {
       row.appendChild(statusCell);
 
       const feedbackCell = document.createElement("td");
-      feedbackCell.textContent = submission.feedback || "—";
+      feedbackCell.classList.add("feedback-cell");
+      feedbackCell.textContent = submission.orspNotes || "—";
       row.appendChild(feedbackCell);
 
+      // Actions: download; fix and resubmit if ORSP asked for changes; delete if not accepted
+      const actionCell = document.createElement("td");
+      actionCell.classList.add("action-cell");
+
+      const download = document.createElement("a");
+      download.href = `${API_URL}/api/documents/download/${submission._id}`;
+      download.textContent = "Download";
+      download.classList.add("download-btn", "secondary-btn");
+      actionCell.appendChild(download);
+
+      const canEdit = ["REVISION_REQUESTED", "DRAFT"].includes(status) &&
+        submission.templateType !== "Uploaded-Document";
+      if (canEdit) {
+        const edit = document.createElement("a");
+        edit.href = `fill-template.html?resubmit=${submission._id}`;
+        edit.textContent = "Fix & Resubmit";
+        edit.classList.add("download-btn");
+        actionCell.appendChild(edit);
+      }
+
+      if (status !== "APPROVED") {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.classList.add("delete-btn", "delete-my-submission");
+        remove.dataset.id = submission._id;
+        remove.dataset.title = submission.title;
+        actionCell.appendChild(remove);
+      }
+
+      row.appendChild(actionCell);
       mySubmissionList.appendChild(row);
     });
 
     filterHistory();
   } catch (error) {
     console.error("History error:", error);
-    mySubmissionList.innerHTML = '<tr><td colspan="5">Unable to load your history.</td></tr>';
+    mySubmissionList.innerHTML = '<tr><td colspan="6">Unable to load your history.</td></tr>';
   }
 }
+
+mySubmissionList?.addEventListener("click", async (event) => {
+  const button = event.target.closest(".delete-my-submission");
+  if (!button) return;
+
+  try {
+    if (await deleteSubmission(button.dataset.id, button.dataset.title)) {
+      loadMySubmissions();
+    }
+  } catch (error) {
+    console.error("Delete submission error:", error);
+    alert(error.message);
+  }
+});
 
 // Search box + status filter on the History page
 const historySearch = document.getElementById("history-search");
@@ -937,7 +1028,7 @@ if (fillTemplateForm && templateSelect) {
 
 async function loadTemplateList() {
   try {
-    const response = await fetch(`${API_URL}/api/documents/templates`);
+    const response = await fetch(`${API_URL}/api/documents/template-fields`);
     templateList = await response.json();
 
     if (!response.ok) {
@@ -959,6 +1050,7 @@ async function loadTemplateList() {
     }
 
     showTemplateFields();
+    if (resubmitId) loadResubmission();
   } catch (error) {
     console.error("Template list error:", error);
     templateSelect.innerHTML = '<option value="">Unable to load templates</option>';
@@ -1212,9 +1304,12 @@ document.getElementById("reset-template-btn")?.addEventListener("click", () => {
   showTemplateFields(); // rebuilds the form with the defaults
 });
 
-// ===== Send the filled template to ORSP for review =====
+// ===== Send the filled template to ORSP (Andy's submit / resubmit routes) =====
 const sendSection = document.getElementById("send-section");
 const sendToOrspBtn = document.getElementById("send-to-orsp-btn");
+
+// fill-template.html?resubmit=<id> opens a rejected submission so the writer can fix it
+const resubmitId = new URLSearchParams(window.location.search).get("resubmit");
 
 // Only Grant Writers send templates to ORSP
 if (sendSection && localStorage.getItem("userRole") === "ORSP Officer") {
@@ -1227,6 +1322,67 @@ document.getElementById("preview-send-btn")?.addEventListener("click", () => {
   document.getElementById("send-title").focus();
 });
 
+// Fill the form with a saved submission (for "Fix & Resubmit")
+async function loadResubmission() {
+  try {
+    const response = await fetch(`${API_URL}/api/documents/submission/${resubmitId}`, { headers: authHeaders() });
+    const submission = await response.json();
+    if (!response.ok) throw new Error(submission.error || "Unable to load the submission.");
+
+    const slug = String(submission.templateType || "").toLowerCase();
+    if (!templateList.some((t) => t.type === slug)) {
+      throw new Error("This submission can't be edited here.");
+    }
+
+    // Lock the template and rebuild the form
+    templateSelect.value = slug;
+    templateSelect.disabled = true;
+    showTemplateFields();
+
+    const formData = submission.formData || {};
+    const defaults = currentTemplate.defaults;
+
+    Object.keys(defaults).forEach((key) => {
+      if (!(key in formData)) return;
+      const value = formData[key];
+
+      if (Array.isArray(defaults[key])) {
+        // Replace the table with the saved rows
+        const oldTable = templateFields.querySelector(`.table-field[data-key="${key}"]`);
+        if (oldTable && Array.isArray(value)) oldTable.replaceWith(buildTableField(key, value));
+      } else if (typeof defaults[key] === "boolean") {
+        const box = templateFields.querySelector(`input[name="${key}"]`);
+        if (box) box.checked = Boolean(value);
+      } else {
+        const input = document.getElementById(`field-${key}`);
+        // Only fill boxes that are different from the standard wording
+        if (input && String(value) !== String(defaults[key])) input.value = value;
+      }
+    });
+
+    document.getElementById("send-title").value = submission.title || "";
+    document.getElementById("send-agency").value = submission.fundingAgency || "";
+    document.getElementById("send-notes").value = submission.description || "";
+
+    // Show ORSP's feedback at the top
+    const banner = document.createElement("section");
+    banner.classList.add("fill-card", "resubmit-banner");
+    const title = document.createElement("h2");
+    title.textContent = "✏️ Fixing a rejected submission";
+    const feedback = document.createElement("p");
+    feedback.textContent = submission.orspNotes ? `ORSP feedback: ${submission.orspNotes}` : "ORSP asked for changes.";
+    banner.append(title, feedback);
+    document.querySelector(".fill-header").after(banner);
+
+    document.querySelector("#send-section h2").textContent = "📤 Resubmit to ORSP";
+    sendToOrspBtn.textContent = "Resubmit to ORSP";
+    document.getElementById("preview-send-btn").textContent = "📤 Resubmit to ORSP";
+  } catch (error) {
+    console.error("Resubmit load error:", error);
+    alert(error.message);
+  }
+}
+
 sendToOrspBtn?.addEventListener("click", async () => {
   if (!currentTemplate) return;
 
@@ -1237,23 +1393,33 @@ sendToOrspBtn?.addEventListener("click", async () => {
     return;
   }
 
+  const buttonText = sendToOrspBtn.textContent;
   sendToOrspBtn.disabled = true;
   sendToOrspBtn.textContent = "Sending...";
 
   try {
-    const response = await fetch(`${API_URL}/api/submissions/template`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${localStorage.getItem("authToken")}`
-      },
-      body: JSON.stringify({
-        templateType: currentTemplate.type,
-        title,
-        fundingAgency: document.getElementById("send-agency").value.trim(),
-        notes: document.getElementById("send-notes").value.trim(),
-        answers: collectTemplateAnswers()
-      })
+    const fundingAgency = document.getElementById("send-agency").value.trim();
+    const description = document.getElementById("send-notes").value.trim();
+    const answers = collectTemplateAnswers();
+
+    // New submission -> POST /submit/:type    Fixing a rejected one -> PUT /resubmit/:id
+    const request = resubmitId
+      ? {
+          url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
+          method: "PUT",
+          // Send every field, so boxes you cleared go back to the standard wording
+          body: { title, formData: { ...currentTemplate.defaults, ...answers } }
+        }
+      : {
+          url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
+          method: "POST",
+          body: { ...answers, title, fundingAgency, description }
+        };
+
+    const response = await fetch(request.url, {
+      method: request.method,
+      headers: authHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify(request.body)
     });
 
     // Read the answer safely: if the server sends back HTML (for example
@@ -1272,15 +1438,13 @@ sendToOrspBtn?.addEventListener("click", async () => {
     }
 
     alert(data.message + "\nYou can follow its status in History.");
-    document.getElementById("send-title").value = "";
-    document.getElementById("send-agency").value = "";
-    document.getElementById("send-notes").value = "";
+    window.location.href = "submissiongw.html";
   } catch (error) {
     console.error("Send to ORSP error:", error);
     alert(error.message);
   } finally {
     sendToOrspBtn.disabled = false;
-    sendToOrspBtn.textContent = "Send to ORSP";
+    sendToOrspBtn.textContent = buttonText;
   }
 });
 
@@ -1438,49 +1602,72 @@ function setNotificationBadge(count) {
   });
 }
 
+// Grant Writer: which reviews have I already seen? (saved in this browser)
+function seenReviewsKey() {
+  return `seenReviews_${getCurrentUser()?.id || "user"}`;
+}
+
+function getSeenReviews() {
+  try {
+    return JSON.parse(localStorage.getItem(seenReviewsKey())) || {};
+  } catch {
+    return {};
+  }
+}
+
+// A review counts as new when its status or update time changed since you last looked
+function reviewSignature(s) {
+  return `${s.status}|${s.updatedAt}`;
+}
+
+function markReviewsSeen(submissions) {
+  const seen = getSeenReviews();
+  submissions.forEach((s) => { seen[s._id] = reviewSignature(s); });
+  localStorage.setItem(seenReviewsKey(), JSON.stringify(seen));
+}
+
 // Grant Writer: one notification per reviewed submission
 function writerNotificationItems(submissions) {
+  const seen = getSeenReviews();
   return submissions
-    .filter((s) => s.reviewStatus && s.reviewStatus !== "submitted")
+    .filter((s) => ["APPROVED", "REVISION_REQUESTED", "UNDER_REVIEW"].includes(s.status))
     .map((s) => {
       const messages = {
-        approved: `✅ Your boilerplate "${s.title}" was accepted by ORSP.`,
-        rejected: `❌ Your boilerplate "${s.title}" was rejected.`,
-        revisions_requested: `✏️ ORSP asked for changes to "${s.title}".`,
-        in_review: `🔍 ORSP is reviewing "${s.title}".`
+        APPROVED: `✅ Your boilerplate "${s.title}" was accepted by ORSP.`,
+        REVISION_REQUESTED: `❌ Your boilerplate "${s.title}" was rejected. Open History to fix and resubmit it.`,
+        UNDER_REVIEW: `🔍 ORSP is reviewing "${s.title}".`
       };
       return {
-        kind: s.reviewStatus,
-        text: messages[s.reviewStatus] || `"${s.title}": ${REVIEW_LABELS[s.reviewStatus]}`,
-        detail: s.feedback ? `Feedback: ${s.feedback}` : "",
-        unread: s.seenByWriter === false
+        kind: s.status,
+        text: messages[s.status],
+        detail: s.orspNotes ? `Feedback: ${s.orspNotes}` : "",
+        unread: seen[s._id] !== reviewSignature(s)
       };
     });
 }
 
 // ORSP: what is waiting for them
 async function orspNotificationItems() {
-  const headers = { "Authorization": `Bearer ${localStorage.getItem("authToken")}` };
+  const headers = authHeaders();
   const [writersRes, officersRes, submissionsRes] = await Promise.all([
     fetch(`${API_URL}/api/GrantWriter`, { headers }),
     fetch(`${API_URL}/api/ORSP`, { headers }),
-    fetch(`${API_URL}/api/orsp/submissions`, { headers })
+    fetch(`${API_URL}/api/documents/orsp/all?status=SUBMITTED_TO_ORSP`, { headers })
   ]);
   const writers = writersRes.ok ? await writersRes.json() : [];
   const officers = officersRes.ok ? await officersRes.json() : [];
-  const submissions = submissionsRes.ok ? await submissionsRes.json() : [];
+  const waiting = submissionsRes.ok ? await submissionsRes.json() : [];
 
   const pendingAccounts =
     writers.filter((w) => w.status === "pending").length +
     officers.filter((o) => o.status === "pending").length;
-  const waiting = submissions.filter((s) => !s.reviewStatus || s.reviewStatus === "submitted");
 
   const items = [];
   if (pendingAccounts > 0) {
-    items.push({ kind: "in_review", text: `👥 ${pendingAccounts} account request(s) waiting for approval.`, detail: "Go to Review Accounts.", unread: true });
+    items.push({ kind: "UNDER_REVIEW", text: `👥 ${pendingAccounts} account request(s) waiting for approval.`, detail: "Go to Review Accounts.", unread: true });
   }
   waiting.forEach((s) => {
-    items.push({ kind: "submitted", text: `📋 New submission: "${s.title}"`, detail: `From ${s.submittedBy?.name || "a Grant Writer"}. Click Review in the submissions table.`, unread: true });
+    items.push({ kind: "SUBMITTED_TO_ORSP", text: `📋 New submission: "${s.title}"`, detail: `From ${s.submittedBy?.name || "a Grant Writer"}. Click Review in the submissions table.`, unread: true });
   });
   return items;
 }
@@ -1500,15 +1687,9 @@ async function showNotifications() {
       renderNotificationPanel(writerNotificationItems(submissions));
 
       // Opening the panel marks everything as read
-      if (submissions.some((s) => s.seenByWriter === false)) {
-        await fetch(`${API_URL}/api/submissions/mine/seen`, {
-          method: "PATCH",
-          headers: { "Authorization": `Bearer ${localStorage.getItem("authToken")}` }
-        });
-        setNotificationBadge(0);
-        document.querySelector(".notification-toast")?.remove();
-        if (mySubmissionList) loadMySubmissions();
-      }
+      markReviewsSeen(submissions);
+      setNotificationBadge(0);
+      document.querySelector(".notification-toast")?.remove();
     }
     panel.hidden = false;
   } catch (error) {

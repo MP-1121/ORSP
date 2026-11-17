@@ -183,6 +183,26 @@ const authenticateORSP = async (req, res, next) => {
 };
 
 
+//authentication middleware for any logged-in user (Grant Writer or ORSP)
+const authenticateAnyUser = async (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) {
+        return res.status(401).json({ error: 'No token provided' });
+    }
+    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', (err, decoded) => {
+        if (err) {
+            return res.status(403).json({ error: 'Invalid or expired token' });
+        }
+        if (!['GrantWriter', 'ORSPMember'].includes(decoded.role)) {
+            return res.status(403).json({ error: 'Access denied' });
+        }
+        req.user = decoded;
+        next();
+    });
+};
+
 //Routes for backend API to communicate with frontend
 
 app.get('/api/GrantWriter', authenticateORSP, async (req, res, next) => {
@@ -683,7 +703,16 @@ app.post('/api/auth/reset-password', async (req, res, next) => {
     }
 });
 
-const documentRoutes = require('./routes/documents');
+// Template preview (highlighted edits) - separate from the submission system
+const previewRoutes = require('./routes/preview')({ authenticateAnyUser });
+app.use('/api/documents', previewRoutes);
+
+// Andy's document + submission system
+const documentRoutes = require('./routes/documents')({
+    authenticateGrantWriter,
+    authenticateORSP,
+    authenticateAnyUser
+});
 app.use('/api/documents', documentRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);

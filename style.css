@@ -1400,3 +1400,37 @@ body.dark-mode .profile-row:nth-child(odd) {
 body.dark-mode .profile-value {
   color: #eee;
 }
+
+/* ===== Submission status badges (Andy's status names) ===== */
+.status-SUBMITTED_TO_ORSP { background: #e3ecf8; color: #1f4e8c; }
+.status-UNDER_REVIEW { background: #fff3cd; color: #7a5d00; }
+.status-APPROVED { background: #d4edda; color: #155724; }
+.status-REVISION_REQUESTED { background: #f8d7da; color: #721c24; }
+.status-DRAFT { background: #eee; color: #444; }
+
+.notification-APPROVED { border-left-color: #2e7d32; }
+.notification-REVISION_REQUESTED { border-left-color: #c62828; }
+.notification-UNDER_REVIEW { border-left-color: #f9a825; }
+.notification-SUBMITTED_TO_ORSP { border-left-color: #1f4e8c; }
+
+.feedback-cell {
+  max-width: 280px;
+  white-space: pre-wrap;
+}
+
+/* "Fixing a rejected submission" banner on the Fill Out Template page */
+.resubmit-banner {
+  border-left: 6px solid #c62828;
+  background: #fff5f5;
+}
+
+.resubmit-banner h2 {
+  margin: 0 0 6px;
+  color: #c62828;
+  font-size: 1.1rem;
+}
+
+.resubmit-banner p {
+  margin: 0;
+  white-space: pre-wrap;
+}
