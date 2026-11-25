@@ -636,7 +636,6 @@ const previewRoutes = require('./routes/preview')({
 app.use('/api/documents', documentRoutes);
 app.use('/api/documents', previewRoutes);
 
-app.use('/api/documents', documentRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
 app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);

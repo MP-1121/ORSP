@@ -498,7 +498,14 @@ manageAccountRequestsButton?.addEventListener("click", () => {
 // ===== Boilerplate Files: list and download (grouped by category) =====
 const API_URL = "http://localhost:3000";
 const fileList = document.getElementById("file-list");
-const FILE_CATEGORIES = ["Facilities", "Equipment", "Other Resources"];
+const FILE_CATEGORIES = [
+  "Facilities",
+  "Equipment",
+  "Institutional & Demographics",
+  "Personnel & Biosketches",
+  "Compliance, Budgets & Plans",
+  "Other Resources"
+];
 
 if (fileList) {
   loadFiles();
