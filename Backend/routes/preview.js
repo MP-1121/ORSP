@@ -52,7 +52,7 @@ module.exports = ({ authenticateAnyUser }) => {
       // Filled out on the website: highlight what is different from the default wording
       const slug = slugFromTemplateType(submission.templateType);
       if (slug) {
-        const html = await buildPreviewHtml(slug, submission.formData || {});
+        const html = await buildPreviewHtml(slug, submission.formData || {}, submission.orspEditedFields || []);
         return res.json({ html, highlighted: true });
       }
 

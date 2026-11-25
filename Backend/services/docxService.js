@@ -4,8 +4,43 @@ const fs = require('fs');
 const path = require('path');
 
 /**
+ * Strips internal template highlights and Word review comments from a compiled .docx zip
+ * while preserving table cell fills (like header row shading).
+ */
+function stripHighlightsAndComments(outZip) {
+  Object.keys(outZip.files).forEach((fileName) => {
+    if (/^word\/comments.*\.xml$/i.test(fileName)) {
+      outZip.remove(fileName);
+    }
+  });
+
+  if (outZip.files['word/_rels/document.xml.rels']) {
+    let rels = outZip.file('word/_rels/document.xml.rels').asText();
+    rels = rels.replace(/<Relationship[^>]*Type="[^"]*\/comments[^"]*"[^>]*\/>/g, '');
+    outZip.file('word/_rels/document.xml.rels', rels);
+  }
+
+  Object.keys(outZip.files).forEach((fileName) => {
+    if (/^word\/(document|header\d*|footer\d*)\.xml$/.test(fileName)) {
+      let xml = outZip.file(fileName).asText();
+      // Remove Word text highlight color (<w:highlight w:val="yellow"/>)
+      xml = xml.replace(/<w:highlight\b[^>]*\/>/g, '');
+      // Remove yellow/colored run-level text shading inside <w:rPr> (preserves table cell <w:tcPr> shading)
+      xml = xml.replace(/<w:rPr>[\s\S]*?<\/w:rPr>/g, (rPr) =>
+        rPr.replace(/<w:shd\b[^>]*\/>/g, '')
+      );
+      // Remove Word comment range anchors and references
+      xml = xml.replace(/<w:commentRangeStart\b[^>]*\/>/g, '');
+      xml = xml.replace(/<w:commentRangeEnd\b[^>]*\/>/g, '');
+      xml = xml.replace(/<w:commentReference\b[^>]*\/>/g, '');
+      outZip.file(fileName, xml);
+    }
+  });
+}
+
+/**
  * Loads a .docx template, merges data, handles loops and conditionals,
- * and compiles a populated .docx buffer.
+ * and compiles a clean populated .docx buffer.
  *
  * @param {string} templateFileName - Name of file in Backend/templates/
  * @param {Object} data - Key/value object matching the template's tags
@@ -39,7 +74,10 @@ function generateDocument(templateFileName, data) {
     throw error;
   }
 
-  return doc.getZip().generate({
+  const outZip = doc.getZip();
+  stripHighlightsAndComments(outZip);
+
+  return outZip.generate({
     type: 'nodebuffer',
     compression: 'DEFLATE'
   });

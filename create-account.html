@@ -4,54 +4,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create Account</title>
+  <title>Create Account | TAMIU ORSP</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
-  <main class="create-container">
-    <h2>Create Your Account</h2>
+<body class="auth-portal-page">
+  <main class="auth-card auth-card-wide">
+    <h1 class="auth-heading">Create Account</h1>
+    <p class="auth-subheading">Register for your ORSP portal account</p>
 
-    <form class="create-form" id="create-account-form">
-      <label>Full Name</label>
-      <input id="full-name" type="text" placeholder="Enter your full name" required />
+    <form class="auth-form" id="create-account-form">
+      <div class="auth-grid-2">
+        <div class="auth-field">
+          <label for="first-name">First Name</label>
+          <input id="first-name" type="text" placeholder="Enter your first name" required />
+        </div>
 
-      <label>Email Address</label>
-      <input id="email" type="email" placeholder="Enter your email" required />
-
-      <label>Phone Number</label>
-      <input id="phone" type="tel" placeholder="Enter your phone number" required />
-
-      <div id="organization-field">
-        <label>Organization</label>
-        <input id="organization" type="text" placeholder="Enter your organization" required />
+        <div class="auth-field">
+          <label for="last-name">Last Name</label>
+          <input id="last-name" type="text" placeholder="Enter your last name" required />
+        </div>
       </div>
 
-      <!-- Only for ORSP Officers -->
-      <div id="orsp-id-field" hidden>
-        <label>ORSP Officer ID</label>
-        <input id="orsp-id" type="text" placeholder="Enter your ORSP employee ID" />
+      <div class="auth-grid-2">
+        <div class="auth-field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="Enter your phone number" required />
+        </div>
       </div>
 
-      <label>Role</label>
-      <select id="role">
-        <option value="Grant Writer">Grant Writer</option>
-        <option value="ORSP Officer">ORSP Officer</option>
-      </select>
+      <div class="auth-field">
+        <label for="role">Role</label>
+        <select id="role">
+          <option value="Grant Writer">Grant Writer</option>
+          <option value="ORSP Officer">ORSP Officer</option>
+        </select>
+      </div>
 
-      <label>Password</label>
-      <input id="password" type="password" placeholder="Create a password" required />
+      <!-- Shown for Grant Writers -->
+      <div id="grant-writer-fields" class="auth-grid-2">
+        <div class="auth-field">
+          <label for="department">Department</label>
+          <input id="department" type="text" placeholder="Enter your department" required />
+        </div>
 
-      <label>Confirm Password</label>
-      <input id="confirm-password" type="password" placeholder="Confirm your password" required />
+        <div class="auth-field">
+          <label for="college">College</label>
+          <select id="college" required>
+            <option value="">Select your college</option>
+            <option value="College of Arts and Sciences">College of Arts and Sciences</option>
+            <option value="A.R. Sanchez, Jr. School of Business">A.R. Sanchez, Jr. School of Business</option>
+            <option value="College of Education">College of Education</option>
+            <option value="College of Nursing and Health Sciences">College of Nursing and Health Sciences</option>
+            <option value="University College">University College</option>
+          </select>
+        </div>
+      </div>
 
-      <button type="submit" class="btn-primary">Create Account</button>
-      <button type="button" class="back-btn">Back</button>
+      <div class="auth-grid-2">
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Create a password" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="confirm-password">Confirm Password</label>
+          <input id="confirm-password" type="password" placeholder="Confirm your password" required />
+        </div>
+      </div>
+
+      <div class="auth-actions">
+        <button type="submit" class="auth-btn-primary">Create Account</button>
+        <button type="button" class="auth-btn-secondary back-btn">Back</button>
+      </div>
     </form>
   </main>
 
-  <footer>
-    <p>© 2026 University Research Portal</p>
+  <footer class="auth-corner-footer">
+    <p>&copy; ORSP Grant Submission Portal</p>
   </footer>
 
   <script src="script.js"></script>

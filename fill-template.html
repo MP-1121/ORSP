@@ -27,12 +27,10 @@
     <form id="fill-template-form" class="fill-form">
         <div id="template-fields"></div>
 
-        <!-- Buttons stay visible at the bottom of the screen -->
         <div class="fill-actions">
             <button type="button" class="action-btn primary" id="preview-template-btn">👁 Preview</button>
             <button type="submit" class="action-btn">⬇ Download Word File</button>
             <button type="button" class="action-btn" id="reset-template-btn">↺ Clear Fields</button>
-            <button type="button" class="action-btn back-btn">← Back</button>
         </div>
     </form>
 
@@ -59,8 +57,12 @@
 
         <div class="field-grid">
             <div class="field">
+                <label for="send-project">Project Name *</label>
+                <input type="text" id="send-project" placeholder="e.g., Smart Sensors NSF Grant">
+            </div>
+            <div class="field">
                 <label for="send-title">Submission Title *</label>
-                <input type="text" id="send-title" placeholder="e.g., NSF Proposal - Smart Sensors Lab">
+                <input type="text" id="send-title" placeholder="e.g., NSF Facilities - Smart Sensors Lab">
             </div>
             <div class="field">
                 <label for="send-agency">Funding Agency</label>
@@ -72,7 +74,10 @@
             </div>
         </div>
 
-        <button type="button" class="action-btn primary send-btn" id="send-to-orsp-btn">Send to ORSP</button>
+       <div class="fill-actions inline">
+            <button type="button" class="action-btn primary send-btn" id="send-to-orsp-btn">Send to ORSP</button>
+            <button type="button" class="action-btn send-btn" id="save-draft-btn">Save Draft</button>
+        </div>
     </section>
 </main>
 <script src="script.js"></script>

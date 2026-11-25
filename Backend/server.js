@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const crypto = require('crypto');
 require('dotenv').config();
 const morgan = require('morgan');
 const winston = require('winston');
@@ -11,10 +12,7 @@ const submissionRoutes = require('./routes/submission');
 const orspSubmissionRoutes = require('./routes/orspSubmissions');
 
 const app = express();
-
-
-const nodemailer = require('nodemailer');   // Import nodemailer for sending emails
-const crypto = require('crypto');           // For password reset tokens
+const nodemailer = require('nodemailer');
 
 const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -24,7 +22,7 @@ const transporter = nodemailer.createTransport({
     }
 });
 
-transporter.verify((error, success) => {
+transporter.verify((error) => {
     if (error) {
         console.error('Nodemailer SMTP Configuration Error:', error.message);
     } else {
@@ -37,39 +35,34 @@ app.use(express.json());
 app.use(express.static('public'));
 
 mongoose
-.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB', )
-.then(() => {console.log('Connected to MongoDB');})
-.catch((err) => {console.error('Error connecting to MongoDB:', err);});
+    .connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/GrantWriterDB')
+    .then(() => { console.log('Connected to MongoDB'); })
+    .catch((err) => { console.error('Error connecting to MongoDB:', err); });
 
-//WINSTON LOGGER SETUP
 const logger = winston.createLogger({
     level: 'info',
-    format: winston.format.combine(
-        winston.format.timestamp(),
-        winston.format.json()
-    ),
+    format: winston.format.combine(winston.format.timestamp(), winston.format.json()),
     transports: [
         new winston.transports.File({ filename: 'error.log', level: 'error' }),
         new winston.transports.File({ filename: 'combined.log' }),
         new winston.transports.Console({
-            format: winston.format.combine( 
-                winston.format.simple(),
-                winston.format.colorize()
-            )
+            format: winston.format.combine(winston.format.simple(), winston.format.colorize())
         })
     ]
 });
 
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms'));
 
-app.use(
-    morgan(":method :url :status :res[content-length] - :response-time ms")
-);
-
-//CUSTOM API LOGGER MIDDLEWARE
 const apiLogger = (req, res, next) => {
     const start = Date.now();
     res.on('finish', () => {
         const duration = Date.now() - start;
+        const safeBody = req.method !== 'GET' && req.body ? { ...req.body } : undefined;
+        if (safeBody) {
+            if (safeBody.password) safeBody.password = '[REDACTED]';
+            if (safeBody.currentPassword) safeBody.currentPassword = '[REDACTED]';
+            if (safeBody.newPassword) safeBody.newPassword = '[REDACTED]';
+        }
         logger.info({
             method: req.method,
             path: req.path,
@@ -77,138 +70,120 @@ const apiLogger = (req, res, next) => {
             duration: `${duration}ms`,
             params: req.params,
             query: req.query,
-            body: req.method !== 'GET' ? req.body : undefined
+            body: safeBody
         });
     });
     next();
 };
-
 app.use(apiLogger);
 
-
-
-
-//schemas for ORSP and GrantWriter(schema is a blueprint for the data structure in MongoDB)
+// ==========================================
+// SCHEMAS FOR ORSP AND GRANTWRITER
+// ==========================================
 const ORSPSchema = new mongoose.Schema({
-
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    id: { type: String, required: true, unique: true },
+    firstName: { type: String, required: true, trim: true },
+    lastName: { type: String, required: true, trim: true },
+    name: { type: String, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     phone: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    // Officers who sign up on the website must be approved by another officer.
-    // Existing officers have no status saved, so they count as approved.
-    status: { type: String, enum: ['pending', 'approved', 'denied'], default: 'approved' },
-    reviewedAt: { type: Date },
-    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP' },
-    resetPasswordToken: { type: String, select: false },
-    resetPasswordExpires: { type: Date, select: false },
-},
-{
-    timestamps: true,
+    status: { type: String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
+    reviewedAt: { type: Date, default: null },
+    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP', default: null },
+    resetPasswordToken: { type: String, default: null },
+    resetPasswordExpires: { type: Date, default: null },
+}, { timestamps: true });
+
+ORSPSchema.pre('validate', function () {
+    if (this.firstName || this.lastName) {
+        this.name = `${this.firstName || ''} ${this.lastName || ''}`.trim();
+    }
 });
 
-ORSPSchema.pre('save', async function(next) {
+ORSPSchema.pre('save', async function () {
     if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
 });
 
 const ORSP = mongoose.model('ORSP', ORSPSchema);
 
-
-
 const GrantWriterSchema = new mongoose.Schema({
-
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
+    firstName: { type: String, required: true, trim: true },
+    lastName: { type: String, required: true, trim: true },
+    name: { type: String, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     phone: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    organization: { type: String, required: true, unique: true },
-    status: { type : String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
-    reviewedAt: { type: Date},
-    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP' },
-    resetPasswordToken: { type: String, select: false },
-    resetPasswordExpires: { type: Date, select: false },
-},
-{
-    timestamps: true,
+    department: { type: String, required: true, trim: true },
+    college: { type: String, required: true, trim: true },
+    status: { type: String, enum: ['pending', 'approved', 'denied'], default: 'pending' },
+    reviewedAt: { type: Date, default: null },
+    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'ORSP', default: null },
+    resetPasswordToken: { type: String, default: null },
+    resetPasswordExpires: { type: Date, default: null },
+}, { timestamps: true });
+
+GrantWriterSchema.pre('validate', function () {
+    if (this.firstName || this.lastName) {
+        this.name = `${this.firstName || ''} ${this.lastName || ''}`.trim();
+    }
 });
 
-GrantWriterSchema.pre('save', async function(next) {
+GrantWriterSchema.pre('save', async function () {
     if (!this.isModified('password')) return;
     this.password = await bcrypt.hash(this.password, 10);
 });
 
 const GrantWriter = mongoose.model('GrantWriter', GrantWriterSchema);
 
-//authentication route for Grant Writers
+// ==========================================
+// AUTHENTICATION MIDDLEWARES
+// ==========================================
 const authenticateGrantWriter = async (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
+    if (!token) return res.status(401).json({ error: 'No token provided' });
 
-    if (!token) {
-        return res.status(401).json({ error: 'No token provided' });
-    }
-    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', async (err, decoded) => {
-        if (err) {
-            return res.status(403).json({ error: 'Invalid token' });
-        }
-        if (decoded.role !== 'GrantWriter') {
-            return res.status(403).json({ error: 'Access denied. Not a Grant Writer' });
-        }
+    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', (err, decoded) => {
+        if (err) return res.status(403).json({ error: 'Invalid token' });
+        if (decoded.role !== 'GrantWriter') return res.status(403).json({ error: 'Access denied. Not a Grant Writer' });
         req.user = decoded;
         next();
     });
 };
 
-//authentication middleware for ORSP members
 const authenticateORSP = async (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
+    if (!token) return res.status(401).json({ error: 'No token provided' });
 
-    if (!token) {
-        return res.status(401).json({ error: 'No token provided' });
-    }
-
-    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', async (err, decoded) => {
-        if (err) {
-            return res.status(403).json({ error: 'Invalid token' });
-        }
-        if (decoded.role !== 'ORSPMember') {
-            return res.status(403).json({ error: 'Access denied. Not an ORSP member' });
-        }
+    jwt.verify(token, process.env.JWT_SECRET || 'default_secret', (err, decoded) => {
+        if (err) return res.status(403).json({ error: 'Invalid token' });
+        if (decoded.role !== 'ORSPMember') return res.status(403).json({ error: 'Access denied. Not an ORSP member' });
         req.user = decoded;
         next();
     });
 };
 
-
-//authentication middleware for any logged-in user (Grant Writer or ORSP)
 const authenticateAnyUser = async (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
+    if (!token) return res.status(401).json({ error: 'No token provided' });
 
-    if (!token) {
-        return res.status(401).json({ error: 'No token provided' });
-    }
     jwt.verify(token, process.env.JWT_SECRET || 'default_secret', (err, decoded) => {
-        if (err) {
-            return res.status(403).json({ error: 'Invalid or expired token' });
-        }
-        if (!['GrantWriter', 'ORSPMember'].includes(decoded.role)) {
-            return res.status(403).json({ error: 'Access denied' });
-        }
+        if (err) return res.status(403).json({ error: 'Invalid or expired token' });
+        if (!['GrantWriter', 'ORSPMember'].includes(decoded.role)) return res.status(403).json({ error: 'Access denied' });
         req.user = decoded;
         next();
     });
 };
 
-//Routes for backend API to communicate with frontend
-
+// ==========================================
+// GRANT WRITER ROUTES
+// ==========================================
 app.get('/api/GrantWriter', authenticateORSP, async (req, res, next) => {
     try {
-        const GrantWriters = await GrantWriter.find().sort({ name: 1 }).select('-password');
-        logger.info('Retrieved all Grant Writers information successfully');
+        const GrantWriters = await GrantWriter.find().sort({ lastName: 1, firstName: 1 }).select('-password');
         res.json(GrantWriters);
     } catch (error) {
         next(error);
@@ -218,34 +193,34 @@ app.get('/api/GrantWriter', authenticateORSP, async (req, res, next) => {
 app.post('/api/GrantWriter/login', async (req, res, next) => {
     try {
         const { email, password } = req.body;
-        if (!email || !password) {
-            return res.status(400).json({ error: 'Email and password are required' });
-        }
-        const writer = await GrantWriter.findOne({ email });
-        if (!writer) {
+        if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
+
+        const writer = await GrantWriter.findOne({ email: email.trim().toLowerCase() });
+        if (!writer || !(await bcrypt.compare(password, writer.password))) {
             return res.status(401).json({ error: 'Invalid email or password' });
         }
-        const isMatch = await bcrypt.compare(password, writer.password);
-        if (!isMatch) {
-            return res.status(401).json({ error: 'Invalid email or password' });
-        }
-        if (writer.status === 'pending') {
-            return res.status(403).json({ error: 'Your account is still pending approval' });
-        }
-        if (writer.status === 'denied') {
-            return res.status(403).json({ error: 'Your account has been denied' });
-        }
-        const token = jwt.sign({ id: writer._id, role: 'GrantWriter' }, process.env.JWT_SECRET || 'default_secret', { expiresIn: '3h' });
+        if (writer.status === 'pending') return res.status(403).json({ error: 'Your account is still pending approval' });
+        if (writer.status === 'denied') return res.status(403).json({ error: 'Your account has been denied' });
+
+        const token = jwt.sign(
+            { id: writer._id, role: 'GrantWriter' },
+            process.env.JWT_SECRET || 'default_secret',
+            { expiresIn: '3h' }
+        );
         res.json({
             message: 'Login successful',
             token,
             user: {
                 id: writer._id,
-                name: writer.name,
+                firstName: writer.firstName,
+                lastName: writer.lastName,
+                name: writer.name || `${writer.firstName} ${writer.lastName}`.trim(),
                 email: writer.email,
                 phone: writer.phone,
-                organization: writer.organization,
-                status: writer.status            }
+                department: writer.department,
+                college: writer.college,
+                status: writer.status
+            }
         });
     } catch (error) {
         next(error);
@@ -255,36 +230,27 @@ app.post('/api/GrantWriter/login', async (req, res, next) => {
 app.get('/api/auth/me', authenticateGrantWriter, async (req, res, next) => {
     try {
         const writer = await GrantWriter.findById(req.user.id).select('-password');
-        if (!writer) {
-            return res.status(404).json({ error: 'Grant Writer not found' });
-        }
-        if (writer.status !== 'approved') {
-            return res.status(403).json({ error: 'Grant Writer not approved' });
-        }
-        res.json({user: writer});
+        if (!writer) return res.status(404).json({ error: 'Grant Writer not found' });
+        if (writer.status !== 'approved') return res.status(403).json({ error: 'Grant Writer not approved' });
+        res.json({ user: writer });
     } catch (error) {
         next(error);
     }
 });
 
-//UPDATE GRANT WRITER STATUS
 app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) => {
     try {
-        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ error: 'Invalid Grant Writer ID' });
-        }
-
-        if (req.user.id !== req.params.id) {
-            return res.status(403).json({ error: 'Unauthorized to update this profile' });
-        }
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid Grant Writer ID' });
+        if (req.user.id !== req.params.id) return res.status(403).json({ error: 'Unauthorized to update this profile' });
 
         const updates = { ...req.body };
         delete updates.status;
         delete updates.reviewedAt;
         delete updates.reviewedBy;
         delete updates.password;
-        delete updates.resetPasswordToken;
-        delete updates.resetPasswordExpires;
+        if (updates.firstName || updates.lastName) {
+            updates.name = `${updates.firstName || ''} ${updates.lastName || ''}`.trim();
+        }
 
         const updatedGrantWriter = await GrantWriter.findByIdAndUpdate(
             req.params.id,
@@ -292,41 +258,59 @@ app.put('/api/GrantWriter/:id', authenticateGrantWriter, async (req, res, next) 
             { new: true, runValidators: true }
         ).select('-password');
 
-        if (!updatedGrantWriter) {
-            return res.status(404).json({ error: 'Grant Writer not found' });
-        }
-
-        logger.info('Updated Grant Writer profile successfully');
+        if (!updatedGrantWriter) return res.status(404).json({ error: 'Grant Writer not found' });
         res.json(updatedGrantWriter);
     } catch (error) {
         next(error);
     }
 });
 
-//DELETE A GRANT WRITER BY ID
+app.put('/api/GrantWriter/:id/password', authenticateGrantWriter, async (req, res, next) => {
+    try {
+        if (req.user.id !== req.params.id) return res.status(403).json({ error: 'Unauthorized to change this password' });
+        const { currentPassword, newPassword } = req.body;
+        if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Current password and new password are required' });
+
+        const writer = await GrantWriter.findById(req.params.id);
+        if (!writer) return res.status(404).json({ error: 'Grant Writer not found' });
+        if (!(await bcrypt.compare(currentPassword, writer.password))) {
+            return res.status(401).json({ error: 'Current password is incorrect' });
+        }
+        writer.password = newPassword;
+        await writer.save();
+        res.json({ message: 'Password updated successfully.' });
+    } catch (error) {
+        next(error);
+    }
+});
+
 app.delete('/api/GrantWriter/:id', authenticateORSP, async (req, res, next) => {
     try {
-        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ error: 'Invalid Grant Writer ID' });
-        }
-
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid Grant Writer ID' });
         const deletedWriter = await GrantWriter.findByIdAndDelete(req.params.id);
-        if (!deletedWriter) {
-            return res.status(404).json({ error: 'Grant Writer not found' });
-        }
-
-        logger.info('Deleted Grant Writer successfully');
+        if (!deletedWriter) return res.status(404).json({ error: 'Grant Writer not found' });
         res.json({ message: 'Grant Writer deleted successfully' });
     } catch (error) {
         next(error);
     }
 });
 
-//CREATE A NEW GRANT WRITER
 app.post('/api/GrantWriter', async (req, res, next) => {
     try {
-        const newGrantWriter = await GrantWriter.create({ ...req.body, status: 'pending', reviewedAt: null, reviewedBy: null });
-        logger.info('Created new Grant Writer successfully');
+        const { firstName, lastName, email, phone, password, department, college } = req.body;
+        const newGrantWriter = await GrantWriter.create({
+            firstName,
+            lastName,
+            name: `${firstName || ''} ${lastName || ''}`.trim(),
+            email,
+            phone,
+            password,
+            department,
+            college,
+            status: 'pending',
+            reviewedAt: null,
+            reviewedBy: null
+        });
         const writerObject = newGrantWriter.toObject();
         delete writerObject.password;
         res.status(201).json(writerObject);
@@ -335,85 +319,74 @@ app.post('/api/GrantWriter', async (req, res, next) => {
     }
 });
 
-
 app.patch('/api/GrantWriter/:id/status', authenticateORSP, async (req, res, next) => {
     try {
         const { status } = req.body;
         const reviewerId = req.user.id;
-        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({error: 'Invalid Grant Writer ID'});
-        }
-        if (!['approved', 'denied'].includes(status)) {
-            return res.status(400).json({error: 'Invalid status. Must be either "approved" or "denied"'});
-        }
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid Grant Writer ID' });
+        if (!['approved', 'denied'].includes(status)) return res.status(400).json({ error: 'Invalid status' });
+
         const updatedGrantWriter = await GrantWriter.findByIdAndUpdate(
             req.params.id,
-            {status, reviewedBy: reviewerId, reviewedAt: new Date()},
+            { status, reviewedBy: reviewerId, reviewedAt: new Date() },
             { new: true, runValidators: true }
         ).select('-password');
-        if (!updatedGrantWriter) {
-            return res.status(404).json({error: 'Grant Writer not found'});
-        }
-        logger.info(`Grant Writer status updated to ${status} by ORSP ID: ${reviewerId}`);
+
+        if (!updatedGrantWriter) return res.status(404).json({ error: 'Grant Writer not found' });
 
         let notificationSent = false;
         try {
             const approved = status === 'approved';
-
             await transporter.sendMail({
                 from: process.env.SMTP_USER,
                 to: updatedGrantWriter.email,
-
-                subject: approved
-                    ? 'Your Grant Writer Account Has Been Approved'
-                    : 'Update on Your Grant Writer Account',
-
+                subject: approved ? 'Your Grant Writer Account Has Been Approved' : 'Update on Your Grant Writer Account',
                 text: approved
-                    ? `Hello ${updatedGrantWriter.name}, Your Grant Writer account has been approved by the Office of Research and Sponsored Projects (ORSP). You can now log in to the platform. Thank you.`
-                    : `Hello ${updatedGrantWriter.name}, Your Grant Writer account has not been approved by the Office of Research and Sponsored Projects (ORSP). Please contact the ORSP office if you have questions. Thank you.`
+                    ? `Hello ${updatedGrantWriter.name}, Your Grant Writer account has been approved by the Office of Research and Sponsored Projects (ORSP). You can now log in to the platform.`
+                    : `Hello ${updatedGrantWriter.name}, Your Grant Writer account has not been approved by the Office of Research and Sponsored Projects (ORSP). Please contact the ORSP office if you have questions.`
             });
             notificationSent = true;
-            logger.info(`Status notification email sent to ${updatedGrantWriter.email}`);
         } catch (emailError) {
             logger.error(`Failed to send status notification email: ${emailError.message}`);
         }
-        return res.json({message: `Grant Writer account ${status}`, grantWriter: updatedGrantWriter, notificationSent});
+        return res.json({ message: `Grant Writer account ${status}`, grantWriter: updatedGrantWriter, notificationSent });
     } catch (error) {
         next(error);
     }
 });
 
-//LOGIN FOR ORSP
+// ==========================================
+// ORSP OFFICER ROUTES
+// ==========================================
 app.post('/api/ORSP/login', async (req, res, next) => {
     try {
         const { email, password } = req.body;
-        if (!email || !password) {
-            return res.status(400).json({ error: 'Email and password are required' });
-        }
-        const ORSPMember = await ORSP.findOne({ email });
-        if (!ORSPMember) {
+        if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
+
+        const ORSPMember = await ORSP.findOne({ email: email.trim().toLowerCase() });
+        if (!ORSPMember || !(await bcrypt.compare(password, ORSPMember.password))) {
             return res.status(401).json({ error: 'Invalid email or password' });
         }
-        const isMatch = await bcrypt.compare(password, ORSPMember.password);
-        if (!isMatch) {
-            return res.status(401).json({ error: 'Invalid email or password' });
-        }
-        if (ORSPMember.status === 'pending') {
-            return res.status(403).json({ error: 'Your account is still pending approval' });
-        }
-        if (ORSPMember.status === 'denied') {
-            return res.status(403).json({ error: 'Your account has been denied' });
-        }
-        const token = jwt.sign({ id: ORSPMember._id, role: 'ORSPMember', email: ORSPMember.email }, process.env.JWT_SECRET || 'default_secret', { expiresIn: '3h' });
+        if (ORSPMember.status === 'pending') return res.status(403).json({ error: 'Your ORSP account is still pending approval' });
+        if (ORSPMember.status === 'denied') return res.status(403).json({ error: 'Your ORSP account has been denied' });
+
+        const token = jwt.sign(
+            { id: ORSPMember._id, role: 'ORSPMember', email: ORSPMember.email },
+            process.env.JWT_SECRET || 'default_secret',
+            { expiresIn: '3h' }
+        );
         res.json({
             message: 'Login successful',
             token,
             user: {
                 id: ORSPMember._id,
-                name: ORSPMember.name,
+                firstName: ORSPMember.firstName,
+                lastName: ORSPMember.lastName,
+                name: ORSPMember.name || `${ORSPMember.firstName} ${ORSPMember.lastName}`.trim(),
                 email: ORSPMember.email,
                 phone: ORSPMember.phone,
-                role: 'ORSPMember'
+                role: 'ORSPMember',
+                status: ORSPMember.status
             }
         });
     } catch (error) {
@@ -421,14 +394,10 @@ app.post('/api/ORSP/login', async (req, res, next) => {
     }
 });
 
-//orsp access verification route
-
 app.get('/api/auth/ORSP/me', authenticateORSP, async (req, res, next) => {
     try {
         const ORSPMember = await ORSP.findById(req.user.id).select('-password');
-        if (!ORSPMember) {
-            return res.status(404).json({ error: 'ORSP member not found' });
-        }
+        if (!ORSPMember) return res.status(404).json({ error: 'ORSP member not found' });
         res.json({ user: ORSPMember });
     } catch (error) {
         next(error);
@@ -437,98 +406,87 @@ app.get('/api/auth/ORSP/me', authenticateORSP, async (req, res, next) => {
 
 app.get('/api/ORSP', authenticateORSP, async (req, res, next) => {
     try {
-        const ORSPs = await ORSP.find().sort({ name: 1 }).select('-password');
-        logger.info('Retrieved all ORSP Officers successfully');
+        const ORSPs = await ORSP.find().sort({ lastName: 1, firstName: 1 }).select('-password');
         res.json(ORSPs);
     } catch (error) {
         next(error);
     }
 });
 
-//UPDATE ORSP STATUS
 app.put('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
     try {
-        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ error: 'Invalid ORSP ID' });
-        }
-        
-        if (req.user.id !== req.params.id) {
-            return res.status(403).json({ error: 'Unauthorized to update this profile' });
-        }
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ORSP ID' });
+        if (req.user.id !== req.params.id) return res.status(403).json({ error: 'Unauthorized to update this profile' });
 
         const updates = { ...req.body };
         delete updates.password;
-        delete updates.id;
         delete updates.status;
         delete updates.reviewedAt;
         delete updates.reviewedBy;
-        delete updates.resetPasswordToken;
-        delete updates.resetPasswordExpires;
+        if (updates.firstName || updates.lastName) {
+            updates.name = `${updates.firstName || ''} ${updates.lastName || ''}`.trim();
+        }
 
         const updatedORSP = await ORSP.findByIdAndUpdate(
-            req.params.id, 
-            updates, 
+            req.params.id,
+            updates,
             { new: true, runValidators: true }
         ).select('-password');
 
-        if (!updatedORSP) {
-            return res.status(404).json({ error: 'ORSP member not found' });
-        }
-
-        logger.info('Updated ORSP Officer status successfully');
+        if (!updatedORSP) return res.status(404).json({ error: 'ORSP member not found' });
         res.json(updatedORSP);
     } catch (error) {
         next(error);
-    }  
+    }
 });
 
-//DELETE ORSP BY ID
+app.put('/api/ORSP/:id/password', authenticateORSP, async (req, res, next) => {
+    try {
+        if (req.user.id !== req.params.id) return res.status(403).json({ error: 'Unauthorized to change this password' });
+        const { currentPassword, newPassword } = req.body;
+        if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Current password and new password are required' });
+
+        const member = await ORSP.findById(req.params.id);
+        if (!member) return res.status(404).json({ error: 'ORSP member not found' });
+        if (!(await bcrypt.compare(currentPassword, member.password))) {
+            return res.status(401).json({ error: 'Current password is incorrect' });
+        }
+        member.password = newPassword;
+        await member.save();
+        res.json({ message: 'Password updated successfully.' });
+    } catch (error) {
+        next(error);
+    }
+});
+
 app.delete('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
     try {
-        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ error: 'Invalid ORSP ID' });
-        }
-
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ORSP ID' });
         const deletedORSP = await ORSP.findByIdAndDelete(req.params.id);
-        if (!deletedORSP) {
-            return res.status(404).json({ error: 'ORSP member not found' });
-        }
-
-        logger.info('Deleted ORSP member successfully');
+        if (!deletedORSP) return res.status(404).json({ error: 'ORSP member not found' });
         res.json({ message: 'ORSP member deleted successfully' });
     } catch (error) {
         next(error);
     }
 });
 
-//CREATE AN ORSP
 app.post('/api/ORSP', async (req, res, next) => {
     try {
-        const data = { ...req.body };
-        delete data.reviewedAt;
-        delete data.reviewedBy;
-        delete data.resetPasswordToken;
-        delete data.resetPasswordExpires;
+        const existingCount = await ORSP.countDocuments();
+        const initialStatus = existingCount === 0 ? 'approved' : 'pending';
+        const { firstName, lastName, email, phone, password } = req.body;
 
-        // Who can create an approved officer account?
-        // 1) The very first officer (so the system can be set up)
-        // 2) An officer who is already logged in
-        // Everyone else (sign-up on the website) starts as "pending"
-        let createdByOfficer = false;
-        const token = req.headers['authorization']?.split(' ')[1];
-        if (token) {
-            try {
-                const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default_secret');
-                createdByOfficer = decoded.role === 'ORSPMember';
-            } catch (err) {
-                createdByOfficer = false;
-            }
-        }
-        const isFirstOfficer = (await ORSP.countDocuments()) === 0;
-        data.status = (isFirstOfficer || createdByOfficer) ? 'approved' : 'pending';
-
-        const newORSP = await ORSP.create(data);
-        logger.info('Created new ORSP Officer successfully');
+        const newORSP = await ORSP.create({
+            firstName,
+            lastName,
+            name: `${firstName || ''} ${lastName || ''}`.trim(),
+            email,
+            phone,
+            password,
+            status: initialStatus,
+            reviewedAt: existingCount === 0 ? new Date() : null,
+            reviewedBy: null
+        });
         const orspObject = newORSP.toObject();
         delete orspObject.password;
         res.status(201).json(orspObject);
@@ -536,206 +494,160 @@ app.post('/api/ORSP', async (req, res, next) => {
         next(error);
     }
 });
-//CHANGE PASSWORD (Grant Writer or ORSP) - the current password must be correct
-function changePasswordRoute(Model) {
-    return async (req, res, next) => {
-        try {
-            if (req.user.id !== req.params.id) {
-                return res.status(403).json({ error: 'Unauthorized to change this password' });
-            }
-            const { currentPassword, newPassword } = req.body;
-            if (!currentPassword || !newPassword) {
-                return res.status(400).json({ error: 'Current and new password are required' });
-            }
-            if (newPassword.length < 6) {
-                return res.status(400).json({ error: 'New password must be at least 6 characters' });
-            }
-            const account = await Model.findById(req.params.id);
-            if (!account) {
-                return res.status(404).json({ error: 'Account not found' });
-            }
-            const isMatch = await bcrypt.compare(currentPassword, account.password);
-            if (!isMatch) {
-                return res.status(401).json({ error: 'Current password is incorrect' });
-            }
-            account.password = newPassword; // hashed by the pre('save') hook
-            await account.save();
-            logger.info('Password changed successfully');
-            res.json({ message: 'Password updated successfully' });
-        } catch (error) {
-            next(error);
-        }
-    };
-}
-app.put('/api/GrantWriter/:id/password', authenticateGrantWriter, changePasswordRoute(GrantWriter));
-app.put('/api/ORSP/:id/password', authenticateORSP, changePasswordRoute(ORSP));
 
-//APPROVE OR DENY AN ORSP OFFICER ACCOUNT
 app.patch('/api/ORSP/:id/status', authenticateORSP, async (req, res, next) => {
     try {
         const { status } = req.body;
-        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ error: 'Invalid ORSP ID' });
-        }
-        if (!['approved', 'denied'].includes(status)) {
-            return res.status(400).json({ error: 'Invalid status. Must be either "approved" or "denied"' });
-        }
-        if (req.user.id === req.params.id) {
-            return res.status(403).json({ error: 'You cannot review your own account' });
-        }
-        const officer = await ORSP.findByIdAndUpdate(
+        const reviewerId = req.user.id;
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ORSP ID' });
+        if (!['approved', 'denied'].includes(status)) return res.status(400).json({ error: 'Invalid status' });
+
+        const updatedORSP = await ORSP.findByIdAndUpdate(
             req.params.id,
-            { status, reviewedBy: req.user.id, reviewedAt: new Date() },
+            { status, reviewedBy: reviewerId, reviewedAt: new Date() },
             { new: true, runValidators: true }
         ).select('-password');
-        if (!officer) {
-            return res.status(404).json({ error: 'ORSP member not found' });
-        }
-        logger.info(`ORSP Officer status updated to ${status} by ORSP ID: ${req.user.id}`);
+
+        if (!updatedORSP) return res.status(404).json({ error: 'ORSP member not found' });
 
         let notificationSent = false;
         try {
+            const approved = status === 'approved';
             await transporter.sendMail({
                 from: process.env.SMTP_USER,
-                to: officer.email,
-                subject: status === 'approved'
-                    ? 'Your ORSP Officer Account Has Been Approved'
-                    : 'Update on Your ORSP Officer Account',
-                text: status === 'approved'
-                    ? `Hello ${officer.name}, your ORSP Officer account has been approved. You can now log in to the platform.`
-                    : `Hello ${officer.name}, your ORSP Officer account was not approved. Please contact the ORSP office if you have questions.`
+                to: updatedORSP.email,
+                subject: approved ? 'Your ORSP Officer Account Has Been Approved' : 'Update on Your ORSP Officer Account',
+                text: approved
+                    ? `Hello ${updatedORSP.name}, Your ORSP Officer account has been approved. You can now log in to the platform.`
+                    : `Hello ${updatedORSP.name}, Your ORSP Officer account request was not approved. Please contact the ORSP office if you have questions.`
             });
             notificationSent = true;
         } catch (emailError) {
-            logger.error(`Failed to send ORSP status email: ${emailError.message}`);
+            logger.error(`Failed to send ORSP status notification email: ${emailError.message}`);
         }
-        res.json({ message: `ORSP Officer account ${status}`, officer, notificationSent });
+        return res.json({ message: `ORSP Officer account ${status}`, orsp: updatedORSP, notificationSent });
     } catch (error) {
         next(error);
     }
 });
 
-//FORGOT PASSWORD: email a reset link that works for 1 hour
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
-
-function accountModelForRole(role) {
-    if (role === 'ORSP Officer') return ORSP;
-    if (role === 'Grant Writer') return GrantWriter;
+// ==========================================
+// PASSWORD RESET & LOGOUT
+// ==========================================
+async function findAccountByRoleAndEmail(email, role) {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (role === 'ORSP Officer') {
+        const user = await ORSP.findOne({ email: normalizedEmail });
+        return user ? { user, roleLabel: 'ORSP Officer' } : null;
+    }
+    if (role === 'Grant Writer') {
+        const user = await GrantWriter.findOne({ email: normalizedEmail });
+        return user ? { user, roleLabel: 'Grant Writer' } : null;
+    }
+    let user = await GrantWriter.findOne({ email: normalizedEmail });
+    if (user) return { user, roleLabel: 'Grant Writer' };
+    user = await ORSP.findOne({ email: normalizedEmail });
+    if (user) return { user, roleLabel: 'ORSP Officer' };
     return null;
 }
 
 app.post('/api/auth/forgot-password', async (req, res, next) => {
     try {
         const { email, role } = req.body;
-        const Model = accountModelForRole(role);
-        if (!email || !Model) {
-            return res.status(400).json({ error: 'Email and role are required' });
-        }
+        if (!email) return res.status(400).json({ error: 'Email is required' });
 
-        // Same answer whether the email exists or not, so nobody can check who has an account
-        const genericMessage = 'If that email has an account, a password reset link has been sent.';
-
-        const account = await Model.findOne({ email: email.trim() });
+        const account = await findAccountByRoleAndEmail(email, role);
         if (!account) {
-            return res.json({ message: genericMessage });
+            return res.json({ message: 'If an account with that email exists, a password reset link has been sent.' });
         }
 
-        const token = crypto.randomBytes(32).toString('hex');
-        account.resetPasswordToken = crypto.createHash('sha256').update(token).digest('hex');
-        account.resetPasswordExpires = new Date(Date.now() + 60 * 60 * 1000);
-        await account.save();
+        const { user, roleLabel } = account;
+        const rawToken = crypto.randomBytes(32).toString('hex');
+        const hashedToken = crypto.createHash('sha256').update(rawToken).digest('hex');
 
-        const link = `${FRONTEND_URL}/reset-password.html?token=${token}&role=${encodeURIComponent(role)}`;
+        user.resetPasswordToken = hashedToken;
+        user.resetPasswordExpires = new Date(Date.now() + 60 * 60 * 1000);
+        await user.save();
 
-        try {
-            await transporter.sendMail({
-                from: process.env.SMTP_USER,
-                to: account.email,
-                subject: 'Reset Your ORSP Portal Password',
-                text: `Hello ${account.name}, click this link to reset your password (it expires in 1 hour): ${link} If you did not ask for this, you can ignore this email.`
-            });
-            logger.info(`Password reset email sent to ${account.email}`);
-        } catch (emailError) {
-            logger.error(`Failed to send password reset email: ${emailError.message}`);
-            // While testing on your own computer, print the link so you can still use it
-            if (process.env.NODE_ENV !== 'production') {
-                console.log(`Password reset link (email failed): ${link}`);
-            }
-        }
+        const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
+        const resetLink = `${frontendUrl}/reset-password.html?token=${rawToken}&role=${encodeURIComponent(roleLabel)}`;
 
-        res.json({ message: genericMessage });
+        await transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: user.email,
+            subject: 'ORSP Portal - Password Reset Request',
+            text: `Hello ${user.name},\n\nClick the link below to set a new password (valid for 1 hour):\n\n${resetLink}`
+        });
+
+        return res.json({ message: 'If an account with that email exists, a password reset link has been sent.' });
     } catch (error) {
         next(error);
     }
 });
 
-//RESET PASSWORD: use the token from the email to set a new password
 app.post('/api/auth/reset-password', async (req, res, next) => {
     try {
         const { token, role, newPassword } = req.body;
-        const Model = accountModelForRole(role);
-        if (!token || !Model || !newPassword) {
-            return res.status(400).json({ error: 'Token, role and new password are required' });
-        }
-        if (newPassword.length < 6) {
-            return res.status(400).json({ error: 'New password must be at least 6 characters' });
-        }
+        if (!token || !newPassword) return res.status(400).json({ error: 'Reset token and new password are required' });
 
         const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
-        const account = await Model.findOne({
-            resetPasswordToken: hashedToken,
-            resetPasswordExpires: { $gt: new Date() }
-        }).select('+resetPasswordToken +resetPasswordExpires');
+        const query = { resetPasswordToken: hashedToken, resetPasswordExpires: { $gt: new Date() } };
 
-        if (!account) {
-            return res.status(400).json({ error: 'This reset link is invalid or has expired. Please ask for a new one.' });
-        }
+        let user = null;
+        if (role === 'ORSP Officer') user = await ORSP.findOne(query);
+        else if (role === 'Grant Writer') user = await GrantWriter.findOne(query);
+        else user = (await GrantWriter.findOne(query)) || (await ORSP.findOne(query));
 
-        account.password = newPassword; // hashed by the pre('save') hook
-        account.resetPasswordToken = undefined;
-        account.resetPasswordExpires = undefined;
-        await account.save();
+        if (!user) return res.status(400).json({ error: 'Password reset token is invalid or has expired' });
 
-        logger.info('Password reset successfully');
-        res.json({ message: 'Your password has been reset. You can now log in.' });
+        user.password = newPassword;
+        user.resetPasswordToken = null;
+        user.resetPasswordExpires = null;
+        await user.save();
+
+        return res.json({ message: 'Password has been reset successfully. You may now log in.' });
     } catch (error) {
         next(error);
     }
 });
 
-// Template preview (highlighted edits) - separate from the submission system
-const previewRoutes = require('./routes/preview')({ authenticateAnyUser });
-app.use('/api/documents', previewRoutes);
+app.post('/api/auth/logout', authenticateAnyUser, (req, res) => {
+    return res.status(200).json({ message: 'Logged out successfully.' });
+});
 
-// Andy's document + submission system
+// ==========================================
+// FEATURE ROUTERS
+// ==========================================
 const documentRoutes = require('./routes/documents')({
+    authenticateGrantWriter,
+    authenticateORSP,
+    authenticateAnyUser,
+    transporter,
+    GrantWriter,
+    ORSP
+});
+
+const previewRoutes = require('./routes/preview')({
     authenticateGrantWriter,
     authenticateORSP,
     authenticateAnyUser
 });
+
+app.use('/api/documents', documentRoutes);
+app.use('/api/documents', previewRoutes);
+
 app.use('/api/documents', documentRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
-   app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
+app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
 
-//ERROR HANDLING MIDDLEWARE
 app.use((err, req, res, next) => {
-    logger.error({
-        message: err.message,
-        stack: err.stack,
-        method: req.method,
-        path: req.path,
-        params: req.params,
-        query: req.query,
-        body: req.method !== 'GET' ? req.body : undefined
-    });
-    if (err.name === 'ValidationError'|| err.code === 11000) {
+    logger.error({ message: err.message, stack: err.stack, method: req.method, path: req.path });
+    if (err.name === 'ValidationError' || err.code === 11000) {
         return res.status(400).json({ error: err.message });
     }
-
     res.status(500).json({ error: 'Internal Server Error' });
 });
-
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));

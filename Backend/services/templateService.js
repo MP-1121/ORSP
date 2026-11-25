@@ -1,7 +1,7 @@
 // services/templateService.js
 // Everything about the 5 fillable templates in one place:
 // which Word file they use, their default values, building the Word file,
-// and building an HTML preview where the user's edits are highlighted.
+// and building an HTML preview where Grant Writer and ORSP edits are highlighted.
 
 const mammoth = require('mammoth');
 const PizZip = require('pizzip');
@@ -29,6 +29,8 @@ const ENUM_TO_SLUG = slugFromTemplateType;
 
 const START = '[[HL]]';
 const END = '[[/HL]]';
+const ORSP_START = '[[ORSP]]';
+const ORSP_END = '[[/ORSP]]';
 
 // Remove empty text fields so the default wording is used for them
 function cleanAnswers(answers) {
@@ -37,37 +39,55 @@ function cleanAnswers(answers) {
   );
 }
 
-// Wrap a value in markers only if it is different from the default,
-// so the preview highlights exactly what the user edited
-function markEdits(value, defaultValue) {
+// Wrap a value in markers only if it is different from the default (or edited by ORSP),
+// using blue [[ORSP]] markers when isOrsp is true and yellow [[HL]] otherwise
+function markEdits(value, defaultValue, isOrsp = false) {
   if (Array.isArray(value)) {
-    return value.map((item, i) => markEdits(item, Array.isArray(defaultValue) ? defaultValue[i] : undefined));
+    return value.map((item, i) =>
+      markEdits(item, Array.isArray(defaultValue) ? defaultValue[i] : undefined, isOrsp)
+    );
   }
   if (value && typeof value === 'object') {
     const out = {};
     for (const key of Object.keys(value)) {
-      out[key] = markEdits(value[key], defaultValue && typeof defaultValue === 'object' ? defaultValue[key] : undefined);
+      out[key] = markEdits(
+        value[key],
+        defaultValue && typeof defaultValue === 'object' ? defaultValue[key] : undefined,
+        isOrsp
+      );
     }
     return out;
   }
   if (typeof value === 'string' || typeof value === 'number') {
     const text = String(value);
     if (text.trim() === '') return text;
-    if (defaultValue !== undefined && String(defaultValue) === text) return text;
-    return START + text + END;
+    if (!isOrsp && defaultValue !== undefined && String(defaultValue) === text) return text;
+    return isOrsp ? (ORSP_START + text + ORSP_END) : (START + text + END);
   }
   return value; // true/false values stay the same
 }
 
 // Defaults + answers (+ NASA: signature name comes from the PI name)
-function buildData(type, answers, highlight) {
+function buildData(type, answers, highlight, orspEditedFields = []) {
   const template = TEMPLATES[type];
   const body = cleanAnswers(answers);
-  const values = highlight ? markEdits(body, template.defaults) : body;
+  const orspSet = new Set(Array.isArray(orspEditedFields) ? orspEditedFields : []);
+
+  let values = body;
+  if (highlight) {
+    values = {};
+    for (const key of Object.keys(body)) {
+      values[key] = markEdits(body[key], template.defaults[key], orspSet.has(key));
+    }
+  }
+
   const data = { ...template.defaults, ...values };
 
   if (type === 'nasa-biosketch' && !body.signatureName && body.piName) {
-    data.signatureName = highlight ? markEdits(body.piName, template.defaults.signatureName) : body.piName;
+    const isOrspSig = orspSet.has('signatureName') || orspSet.has('piName');
+    data.signatureName = highlight
+      ? markEdits(body.piName, template.defaults.signatureName, isOrspSig)
+      : body.piName;
   }
   return data;
 }
@@ -141,13 +161,17 @@ async function docxToHtml(buffer) {
     headerFooterHtml(buffer, FOOTER_PARTS, 'doc-footer');
 }
 
-// HTML preview of a filled template, with the edited parts in <mark>
-async function buildPreviewHtml(type, answers) {
+// HTML preview of a filled template, with Grant Writer edits in yellow and ORSP edits in blue
+async function buildPreviewHtml(type, answers, orspEditedFields = []) {
   const template = TEMPLATES[type];
   if (!template) throw new Error('Unknown template type');
-  const buffer = generateDocument(template.file, buildData(type, answers, true));
+  const buffer = generateDocument(template.file, buildData(type, answers, true, orspEditedFields));
   const html = await docxToHtml(buffer);
-  return html.split(START).join('<mark>').split(END).join('</mark>');
+  return html
+    .split(START).join('<mark class="changed-field">')
+    .split(END).join('</mark>')
+    .split(ORSP_START).join('<mark class="orsp-changed-field">')
+    .split(ORSP_END).join('</mark>');
 }
 
 module.exports = { TEMPLATES, listTemplates, buildPreviewHtml, docxToHtml, slugFromTemplateType, ENUM_TO_SLUG };

@@ -3,25 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORSP Officer Dashboard</title>
+    <title>TAMIU ORSP | Officer Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="orsp-dashboard-body">
     <!-- TOP NAVIGATION -->
-    <header class="top-nav">
+    <header class="top-nav orsp-top-nav">
         <div class="nav-top">
             <div class="nav-left">
                 <button class="nav-btn" id="menu-btn">☰ Menu</button>
                 <button class="nav-btn">🔔 Notifications</button>
             </div>
             <div class="nav-right">
-                <button class="nav-btn">❓ Help</button>
-                <button class="nav-btn">➜ Logout</button>
+                <button class="nav-btn">⚙️ Settings</button>
+                <button class="nav-btn" id="logout-btn">Logout</button>
             </div>
         </div>
-        <div class="nav-middle">
-            <div class="nav-logo">[ PLATFORM LOGO ]</div>
+        <div class="nav-brand-lockup">
+            <div class="brand-emblem" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-eyebrow">TEXAS A&amp;M INTERNATIONAL UNIVERSITY</span>
+                <strong class="brand-title">Office of Research &amp; Sponsored Projects</strong>
+            </div>
         </div>
     </header>
 
@@ -37,42 +47,128 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="dashboard-main">
-        <h2 id="welcome-name">Welcome, [Officer Name]</h2>
-        <p>Here are your pending tasks for review:</p>
-
-        <!-- QUICK ACTIONS -->
-        <div class="quick-actions">
-            <a class="quick-card" href="#upload-section">⬆️<span>Upload Template</span></a>
-            <a class="quick-card" href="#templates-section">📄<span>Manage Templates</span></a>
-            <a class="quick-card" href="#submissions-section">📋<span>Review Submissions</span></a>
-            <a class="quick-card" href="manage-account-requests.html">👥<span>Review Accounts</span></a>
+    <main class="dashboard-main orsp-main">
+        <!-- HERO WELCOME STRIP -->
+        <div class="orsp-hero-bar">
+            <div>
+                <span class="hero-date" id="orsp-today-date"></span>
+                <h2 id="welcome-name">Welcome, [Officer Name]</h2>
+                <p class="hero-subtitle" id="orsp-hero-summary">Here are your pending tasks for review:</p>
+            </div>
         </div>
 
-        <!-- UPLOAD A TEMPLATE -->
-        <section class="boilerplates-section" id="upload-section">
-            <h2>Upload a Boilerplate Template</h2>
-            <form id="upload-form" class="submission-form">
-                <label for="upload-file">Template File</label>
-                <input type="file" id="upload-file" accept=".pdf,.doc,.docx" required>
-                <label for="upload-category">Category</label>
-                <select id="upload-category" required>
-                    <option value="">Select a category</option>
-                    <option value="Facilities">Facilities</option>
-                    <option value="Equipment">Equipment</option>
-                    <option value="Other Resources">Other Resources</option>
-                </select>
-                <label for="upload-description">Description</label>
-                <input type="text" id="upload-description" placeholder="Description (optional)">
-                <button type="submit" class="btn-primary">Upload</button>
+        <!-- LIVE ORSP ANALYTICS KPI BAR -->
+        <div class="kpi-grid orsp-kpi-grid" id="orsp-kpi-bar">
+            <div class="kpi-card kpi-amber">
+                <div class="kpi-card-top">
+                    <span class="kpi-label">Pending Reviews</span>
+                    <span class="kpi-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                </div>
+                <strong class="kpi-value" id="kpi-pending">—</strong>
+                <span class="kpi-caption">Awaiting officer review</span>
+            </div>
+            <div class="kpi-card kpi-emerald">
+                <div class="kpi-card-top">
+                    <span class="kpi-label">Avg Turnaround</span>
+                    <span class="kpi-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </span>
+                </div>
+                <strong class="kpi-value" id="kpi-turnaround">—</strong>
+                <span class="kpi-caption">Target review window: &lt; 48 hrs</span>
+            </div>
+            <div class="kpi-card kpi-maroon">
+                <div class="kpi-card-top">
+                    <span class="kpi-label">Top Department</span>
+                    <span class="kpi-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                    </span>
+                </div>
+                <strong class="kpi-value" id="kpi-department">—</strong>
+                <span class="kpi-caption">Highest active submission volume</span>
+            </div>
+            <div class="kpi-card kpi-indigo">
+                <div class="kpi-card-top">
+                    <span class="kpi-label">Most Used Template</span>
+                    <span class="kpi-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </span>
+                </div>
+                <strong class="kpi-value" id="kpi-template">—</strong>
+                <span class="kpi-caption">Most requested boilerplate</span>
+            </div>
+        </div>
+
+        <!-- SUBMISSION PIPELINE BREAKDOWN BAR -->
+        <section class="pipeline-card" id="orsp-pipeline-card">
+            <div class="pipeline-header">
+                <div>
+                    <h3>Submission Pipeline Overview</h3>
+                    <p>Live distribution across all active grant writer boilerplate submissions</p>
+                </div>
+                <div class="pipeline-legend" id="pipeline-legend">
+                    <span><i class="dot dot-approved"></i> Accepted (<strong id="pipe-approved-cnt">0</strong>)</span>
+                    <span><i class="dot dot-pending"></i> Pending (<strong id="pipe-pending-cnt">0</strong>)</span>
+                    <span><i class="dot dot-revision"></i> Revisions (<strong id="pipe-revision-cnt">0</strong>)</span>
+                </div>
+            </div>
+            <div class="pipeline-track" aria-label="Submission status distribution">
+                <div class="pipeline-seg seg-approved" id="pipe-bar-approved" style="width: 0%"></div>
+                <div class="pipeline-seg seg-pending" id="pipe-bar-pending" style="width: 0%"></div>
+                <div class="pipeline-seg seg-revision" id="pipe-bar-revision" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- UPLOAD A TEMPLATE (MODERN DRAG & DROP) -->
+        <section class="boilerplates-section elevated-card" id="upload-section">
+            <div class="section-header-row">
+                <div>
+                    <h2>Upload a Boilerplate Template</h2>
+                    <p class="section-sub">Upload official TAMIU boilerplate files (.docx, .doc, or .pdf) for Grant Writer use.</p>
+                </div>
+            </div>
+            <form id="upload-form" class="submission-form modernized-upload-form">
+                <label for="upload-file" class="dropzone-box" id="upload-dropzone">
+                    <input type="file" id="upload-file" accept=".pdf,.doc,.docx" required hidden>
+                    <div class="dropzone-icon" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7a0000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <strong class="dropzone-title" id="dropzone-file-label">Drag &amp; drop a boilerplate file here, or click to browse</strong>
+                    <span class="dropzone-hint">Supports Microsoft Word (.docx, .doc) and PDF documents</span>
+                </label>
+                <div class="upload-meta-grid">
+                    <div>
+                        <label for="upload-category">Category</label>
+                        <select id="upload-category" required>
+                            <option value="">Select a category</option>
+                            <option value="Facilities">Facilities</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Other Resources">Other Resources</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="upload-description">Description</label>
+                        <input type="text" id="upload-description" placeholder="e.g., Updated FY26 STEM Core Equipment list (optional)">
+                    </div>
+                </div>
+                <div class="upload-submit-row">
+                    <button type="submit" class="btn-primary upload-cta-btn"> Upload Template</button>
+                </div>
             </form>
         </section>
 
         <!-- UPLOADED TEMPLATES (download / delete) -->
-        <section class="boilerplates-section" id="templates-section">
-            <h2>Current Boilerplate Templates</h2>
+        <section class="boilerplates-section elevated-card" id="templates-section">
+            <div class="section-header-row">
+                <div>
+                    <h2>Current Boilerplate Templates</h2>
+                    <p class="section-sub">Reference files currently stored in the ORSP repository.</p>
+                </div>
+            </div>
             <div class="boilerplates-table-wrapper">
-                <table class="boilerplates-table">
+                <table class="boilerplates-table styled-table">
                     <thead>
                         <tr>
                             <th>Document Name</th>
@@ -89,12 +185,27 @@
         </section>
 
         <!-- SUBMISSIONS FROM GRANT WRITERS -->
-        <section class="boilerplates-section" id="submissions-section">
-            <h2>Grant Writer Submissions</h2>
+        <section class="boilerplates-section elevated-card" id="submissions-section">
+            <div class="section-header-row">
+                <div>
+                    <h2>Grant Writer Submissions</h2>
+                    <p class="section-sub">Review, inline-edit, approve, or request revisions on submitted grant templates.</p>
+                </div>
+                <div class="status-filter-pills" id="orsp-status-pills">
+                    <button type="button" class="filter-pill active" data-filter="ALL">All</button>
+                    <button type="button" class="filter-pill" data-filter="PENDING">Pending</button>
+                    <button type="button" class="filter-pill" data-filter="APPROVED">Accepted</button>
+                    <button type="button" class="filter-pill" data-filter="REVISION_REQUESTED">Revisions</button>
+                </div>
+            </div>
+            <div class="history-toolbar">
+                <input type="search" id="orsp-submission-search" class="history-search" placeholder="Search by Grant Writer, project, or title...">
+            </div>
             <div class="boilerplates-table-wrapper">
-                <table class="boilerplates-table">
+                <table class="boilerplates-table styled-table">
                     <thead>
                         <tr>
+                            <th>Project</th>
                             <th>Title</th>
                             <th>Submitted By</th>
                             <th>Template</th>
@@ -104,26 +215,52 @@
                         </tr>
                     </thead>
                     <tbody id="submission-list">
-                        <tr><td colspan="6">Loading submissions...</td></tr>
+                        <tr><td colspan="7">Loading submissions...</td></tr>
                     </tbody>
                 </table>
             </div>
+            <p class="empty-note" id="orsp-no-results" hidden>No submissions match your current search or filter.</p>
         </section>
 
-        <!-- REVIEW PANEL: opens when you click "Review" -->
-        <section class="boilerplates-section review-panel" id="review-panel" hidden>
-            <div class="section-title">
-                <h2 id="review-title">Review</h2>
-                <p id="review-meta"></p>
-                <p id="review-notes"></p>
-                <p id="review-current-status"></p>
+      <!-- REVIEW PANEL: opens when you click "Review" -->
+        <section class="boilerplates-section elevated-card review-panel" id="review-panel" hidden>
+            <div class="section-header-row review-panel-header">
+                <div class="section-title">
+                    <h2 id="review-title">Review</h2>
+                    <p id="review-meta"></p>
+                    <p id="review-notes"></p>
+                    <p id="review-current-status"></p>
+                </div>
+            </div>
+            <p class="preview-legend" id="review-legend">
+                <mark class="changed-field">Highlighted text</mark> = what the Grant Writer changed &bull;
+                <mark class="orsp-changed-field">ORSP edits</mark> = what ORSP modified &bull;
+                Everything else is the standard ORSP wording.
+            </p>
+            <div class="template-preview" id="review-preview"></div>
+            <div class="review-edit-trigger-row">
+    <button type="button" class="download-btn orsp-edit-btn" id="toggle-orsp-edit-btn">
+        Edit Document Fields
+    </button>
+</div>
+
+            <!-- ORSP Inline Field Editor -->
+            <div id="orsp-inline-editor" class="orsp-inline-editor" hidden>
+                <div class="orsp-inline-editor-head">
+                    <h3>Edit Document Fields</h3>
+                    <p class="section-sub">Update structured fields below. Saving regenerates the Word document and highlights your edits.</p>
+                </div>
+                <div id="orsp-inline-fields" class="field-grid"></div>
+                <div class="review-actions">
+                    <button type="button" class="btn-primary" id="save-orsp-edits-btn">Save Edits &amp; Regenerate .docx</button>
+                    <button type="button" class="back-btn" id="cancel-orsp-edit-btn">Cancel</button>
+                </div>
             </div>
 
-            <p class="preview-legend" id="review-legend"><mark>Highlighted text</mark> = what the Grant Writer changed. Everything else is the standard ORSP wording.</p>
-            <div class="template-preview" id="review-preview"></div>
-
-            <label for="review-feedback"><strong>Feedback for the Grant Writer</strong> (required if you reject)</label>
-            <textarea id="review-feedback" rows="4" placeholder="Explain what is correct or what needs to be fixed"></textarea>
+            <div class="review-feedback-group">
+                <label for="review-feedback"><strong>Feedback for the Grant Writer</strong> (required if you reject)</label>
+                <textarea id="review-feedback" rows="4" placeholder="Explain what is correct or what needs to be fixed"></textarea>
+            </div>
 
             <div class="review-actions">
                 <button type="button" class="btn-primary accept-btn" id="accept-submission-btn">✔ Accept</button>

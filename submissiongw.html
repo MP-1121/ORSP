@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>History</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,75 +11,47 @@
 
 <!-- Navigation Bar -->
     <header class="top-nav">
-
         <div class="nav-top">
-
             <div class="nav-left">
-                <button class="nav-btn" id="menu-btn">
-                    ☰ Menu
-                </button>
-
-                <button class="nav-btn">
-                    🔔 Notifications
-                </button>
+                <button class="nav-btn" id="menu-btn">☰ Menu</button>
+                <button class="nav-btn">🔔 Notifications</button>
             </div>
-
             <div class="nav-right">
-                <button class="nav-btn">
-                    ❓ Help
-                </button>
-
-                <button class="nav-btn">
-                    ➜ Logout
-                </button>
+                <button class="nav-btn">❓ Help</button>
+                <button class="nav-btn">➔ Logout</button>
             </div>
-
         </div>
-
         <div class="nav-middle">
-
-            <div class="nav-logo">
-                [ PLATFORM LOGO ]
-            </div>
-
-
+            <div class="nav-logo">[ PLATFORM LOGO ]</div>
         </div>
-
     </header>
 
     <!-- SIDE MENU (hidden by default) -->
     <aside class="side-menu" id="side-menu">
-
-    <button id="menu-btn" class="logo-placeholder">
-        ☰ Menu
-    </button>
-
-    <button class="side-btn">📄 Boilerplate Templates</button>
-    <button class="side-btn">🕘 History</button>
-    <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
-    <button class="side-btn">👤 Profile</button>
-    <button class="side-btn">⚙️ Settings</button>
-    <button class="side-btn back-sidebar">Back</button>
-
-    <div class="sidebar-footer">
-    © 2026 ORSP Grant Submission Portal
-    <br>
-    All Rights Reserved
-    </div>
-  </aside>
+        <button id="menu-btn" class="logo-placeholder">☰ Menu</button>
+        <button class="side-btn">📄 Boilerplate Templates</button>
+        <button class="side-btn">🕒 History</button>
+        <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
+        <button class="side-btn">👤 Profile</button>
+        <button class="side-btn">⚙️ Settings</button>
+        <button class="side-btn back-sidebar">Back</button>
+        <div class="sidebar-footer">
+            © 2026 ORSP Grant Submission Portal<br>All Rights Reserved
+        </div>
+    </aside>
 
 <main class="boilerplates-container">
 
     <!-- PAGE HEADER -->
     <section class="boilerplates-header">
-        <h1>🕘 History</h1>
-        <p>Everything you sent to ORSP, with its review status and feedback.</p>
+        <h1>🕒 History</h1>
+        <p>Everything you sent to ORSP, grouped by project, with its review status, edited preview, and feedback.</p>
     </section>
 
     <!-- HISTORY LIST -->
     <section class="boilerplates-section">
         <div class="history-toolbar">
-            <input type="search" id="history-search" class="history-search" placeholder="🔍 Search by title, template or feedback...">
+            <input type="search" id="history-search" class="history-search" placeholder="🔍 Search by project, title, template or feedback...">
             <select id="history-filter" class="history-filter">
                 <option value="">All statuses</option>
                 <option value="SUBMITTED_TO_ORSP">Waiting for Review</option>
@@ -94,6 +65,7 @@
             <table class="boilerplates-table">
                 <thead>
                     <tr>
+                        <th>Project</th>
                         <th>Title</th>
                         <th>Template</th>
                         <th>Date</th>
@@ -103,11 +75,28 @@
                     </tr>
                 </thead>
                 <tbody id="my-submission-list">
-                    <tr><td colspan="6">Loading your history...</td></tr>
+                    <tr><td colspan="7">Loading your history...</td></tr>
                 </tbody>
             </table>
         </div>
         <p class="empty-note" id="history-no-results" hidden>No results match your search.</p>
+    </section>
+
+    <!-- GRANT WRITER REVIEW PANEL: view edited/reviewed template -->
+    <section class="boilerplates-section review-panel" id="gw-review-panel" hidden>
+        <div class="section-title">
+            <h2 id="gw-review-title">Review Template</h2>
+            <p id="gw-review-meta"></p>
+            <p id="gw-review-notes"></p>
+            <p id="gw-review-current-status"></p>
+        </div>
+
+        <p class="preview-legend" id="gw-review-legend"><mark>Highlighted text</mark> = customized fields in this template.</p>
+        <div class="template-preview" id="gw-review-preview"></div>
+
+        <div class="review-actions">
+            <button type="button" class="back-btn" id="gw-close-review-btn">Close</button>
+        </div>
     </section>
 </main>
 
