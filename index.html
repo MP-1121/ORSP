@@ -1,85 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome Page</title>
+  <title>ORSP Grant Submission Portal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body class="welcome-page">
 
+  <!-- University photograph -->
   <div class="welcome-banner">
-    <img src="images/tamiu-clock.png"
-         alt="TAMIU Campus at Sunset" />
+    <img src="images/tamiu-library.jpg" alt="TAMIU Sue and Radcliffe Killam Library" />
   </div>
 
-  <main class="welcome-container">
+  <main>
 
-    <img src="images/tamiu-logo.png"
-         alt="Texas A&M International University"
-         class="welcome-logo" />
+    <!-- Welcoming section -->
+    <section class="welcome-container">
 
-    <h1>Welcome to the ORSP Grant Submission Portal</h1>
+      <img src="images/tamiu-logo.png"
+           alt="Texas A&M International University"
+           class="welcome-logo" />
 
-    <p class="welcome-subtitle">
-      Office of Research and Sponsored Projects
-    </p>
+      <h1>Welcome to the ORSP Grant Submission Portal</h1>
 
-    <div class="gold-divider"></div>
+      <p class="welcome-subtitle">
+        Office of Research and Sponsored Projects
+      </p>
 
-    <h2>Select your role to get started.</h2>
+      <div class="gold-divider"></div>
 
-    <div class="welcome-buttons">
+      <div class="welcome-purpose">
 
-      <button type="button" class="btn-primary role-card" id="orsp-role-btn">
+        <p class="purpose-heading">
+          Supporting research, innovation, and academic excellence
+          at Texas A&M International University.
+        </p>
 
-        <span class="role-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.5"
-               aria-hidden="true">
-            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
-        </span>
+        <p class="purpose-description">
+          The ORSP grant submission portal provides a centralized platform for preparing,
+          submitting, reviewing, and managing boilerplate templates,
+          simplifying the grant submission process for our
+          university community.
+        </p>
 
-        <span class="role-title">ORSP Officer</span>
+      </div>
 
-        <span class="role-description">
-          Review and manage grant submissions.
-        </span>
+    </section>
 
-        <span class="role-continue">Continue </span>
+    <!-- Sign-in section -->
+    <section class="login-section" id="sign-in">
 
-      </button>
+      <div class="create-container">
 
-      <button type="button" class="btn-primary role-card" id="grant-writer-role-btn">
+        <h2>Sign In</h2>
 
-        <span class="role-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.5"
-               aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <path d="M14 2v6h6"/>
-            <path d="M8 13h8M8 17h8"/>
-          </svg>
-        </span>
+        <p class="login-subtitle">
+          Please enter your credentials
+          to access the portal.
+        </p>
 
-        <span class="role-title">Grant Writer</span>
+        <form class="create-form" id="login-form">
 
-        <span class="role-description">
-          Prepare and submit grant proposals.
-        </span>
+          <label for="login-email">Email Address</label>
 
-        <span class="role-continue">Continue </span>
+          <input id="login-email"
+                 type="email"
+                 placeholder="Enter your email"
+                 autocomplete="username"
+                 required />
 
-      </button>
+          <label for="login-password">Password</label>
 
-    </div>
+          <input id="login-password"
+                 type="password"
+                 placeholder="Enter your password"
+                 autocomplete="current-password"
+                 required />
+
+          <p class="forgot">Forgot password?</p>
+
+          <button type="submit" class="btn-primary login-btn">
+            Login
+          </button>
+           
+          <a href="create-account.html" class="create-account-btn">
+          Create account
+          </a>
+
+        </form>
+
+      </div>
+
+    </section>
 
   </main>
 
+  <!-- Copyright footer -->
   <footer>
     <p>© ORSP Grant Submission Portal</p>
   </footer>

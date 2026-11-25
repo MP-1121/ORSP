@@ -1608,26 +1608,50 @@ body.login-page {
     margin: 0 auto 15px;
 }
 
-
 /* ==========================================
    WELCOMING PAGE LAYOUT
    ========================================== */
 
-
-/* Main welcoming container */
-
-/* Main maroon section */
-.welcome-page .welcome-container {
+/* Overall page layout */
+body.welcome-page {
+    margin: 0;
+    padding: 0;
     width: 100%;
-    max-width: none;
+    min-height: 100vh;
+    background: #65132e;
+}
+
+/* University photograph banner */
+.welcome-page .welcome-banner {
+    width: 100%;
+    height: 550px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* TAMIU campus sunset photograph */
+.welcome-page .welcome-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 68%;
+}
+
+/* Main maroon welcoming section */
+.welcome-page .welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     height: auto;
     margin: 0;
-    padding: 25px 30px;
-    box-sizing: border-box;
+    padding: 40px 30px 50px;
     text-align: center;
     background: #65132e;
-    border-radius: 0;
-    box-shadow: none;
 }
 
 /* University logo */
@@ -1638,7 +1662,7 @@ body.login-page {
     display: block;
     margin: 0 auto 20px;
     padding: 10px;
-    background: white;
+    background: #ffffff;
     border-radius: 12px;
 }
 
@@ -1646,6 +1670,7 @@ body.login-page {
 .welcome-page .welcome-container h1 {
     color: #ffffff;
     font-size: 2rem;
+    font-weight: 700;
     margin: 0 0 10px;
 }
 
@@ -1653,118 +1678,47 @@ body.login-page {
 .welcome-page .welcome-subtitle {
     color: #ead6dc;
     font-size: 1rem;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
-/* Gold accent */
+/* Gold divider */
 .welcome-page .gold-divider {
     width: 80px;
     height: 3px;
     background: #b5a16b;
     border-radius: 5px;
-    margin: 20px auto;
+    margin: 20px auto 25px;
 }
 
-/* Role selection heading */
-.welcome-page .welcome-container h2 {
-    color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 400;
-    margin-bottom: 25px;
-}
-
-/* Role cards layout */
-.welcome-page .welcome-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
+/* Website purpose */
+.welcome-page .welcome-purpose {
     width: 100%;
-    max-width: 700px;
+    max-width: 800px;
     margin: 0 auto;
 }
 
-/* Individual role cards */
-.welcome-page .role-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 25px;
-    box-sizing: border-box;
-    background: #ffffff;
-    color: #65132e;
-    border: 2px solid transparent;
-    border-radius: 16px;
-    cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-
-/* Card hover animation */
-.welcome-page .role-card:hover {
-    background: #ffffff;
-    color: #65132e;
-    transform: translateY(-6px);
-    border-color: #b5a16b;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
-/* Keyboard navigation */
-.welcome-page .role-card:focus-visible {
-    outline: 3px solid #b5a16b;
-    outline-offset: 4px;
-}
-
-/* Role icons */
-.welcome-page .role-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 75px;
-    height: 75px;
-    background: #f5e8eb;
-    color: #65132e;
-    border-radius: 50%;
-}
-
-/* Role titles */
-.welcome-page .role-title {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #65132e;
-}
-
-/* Role descriptions */
-.welcome-page .role-description {
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: #666666;
-    line-height: 1.5;
-}
-
-/* Continue button appearance */
-.welcome-page .role-continue {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    box-sizing: border-box;
-    background: #890606;
+/* Purpose heading */
+.welcome-page .purpose-heading {
     color: #ffffff;
-    border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 1.15rem;
     font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
 
-/* Welcoming page copyright footer */
+/* Purpose description */
+.welcome-page .purpose-description {
+    color: #ead6dc;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Copyright footer */
 .welcome-page footer {
     position: static;
     width: 100%;
-    padding: 15px;
+    padding: 20px;
     margin: 0;
-    box-sizing: border-box;
     text-align: center;
     background: #65132e;
     color: #ffffff;
@@ -1773,44 +1727,216 @@ body.login-page {
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
-    .welcome-page .welcome-buttons {
-        grid-template-columns: 1fr;
+    .welcome-page .welcome-banner {
+        height: 220px;
     }
+
     .welcome-page .welcome-container {
-        padding: 20px;
+        padding: 30px 20px;
     }
+
     .welcome-page .welcome-container h1 {
         font-size: 1.5rem;
     }
-}
-/* University photograph banner */
-body.welcome-page .welcome-banner {
-    display: block;
-    width: 100%;
-    height: 320px;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    flex-shrink: 0;
+
+    .welcome-page .purpose-heading {
+        font-size: 1rem;
+    }
+
+    .welcome-page .purpose-description {
+        font-size: 0.95rem;
+    }
 }
 
-/* TAMIU campus sunset photograph */
-body.welcome-page .welcome-banner img {
-    display: block;
+/* ==========================================
+   INTEGRATED SIGN-IN SECTION
+   ========================================== */
+
+/* Combined webpage layout */
+body.welcome-page {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+.welcome-page > main {
     width: 100%;
     max-width: none;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 45%;
     margin: 0;
     padding: 0;
-}
-/* Remove unwanted spacing around the page */
-body.welcome-page {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100vh;
-    background: #65132e;
+    background: transparent;
+    box-shadow: none;
     border-radius: 0;
+}
+
+/* Sign-in section background */
+.welcome-page .login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 550px;
+    padding: 60px 20px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(101, 19, 46, 0.25),
+            rgba(101, 19, 46, 0.45)
+        ),
+        url("images/login-background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* White sign-in card */
+.welcome-page .login-section .create-container {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    margin: 0;
+    padding: 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+    text-align: center;
+}
+
+/* Sign-in heading */
+.welcome-page .login-section h2 {
+    color: #65132e;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+/* Sign-in subtitle */
+.welcome-page .login-section .login-subtitle {
+    color: #666666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Login form layout */
+.welcome-page .login-section .create-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+}
+
+/* Email and password labels */
+.welcome-page .login-section label {
+    color: #333333;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Email and password fields */
+.welcome-page .login-section input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Input field focus animation */
+.welcome-page .login-section input:focus {
+    outline: none;
+    border-color: #65132e;
+    box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+}
+
+/* Forgot password */
+.welcome-page .login-section .forgot {
+    color: #890606;
+    font-size: 0.85rem;
+    text-align: right;
+    margin: 0 0 25px;
+    cursor: pointer;
+}
+
+.welcome-page .login-section .forgot:hover {
+    text-decoration: underline;
+}
+
+/* Login button */
+.welcome-page .login-section .login-btn {
+    width: 100%;
+    padding: 14px;
+    margin: 0;
+    background: #890606;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s,
+                box-shadow 0.3s;
+}
+
+/* Login button hover animation */
+.welcome-page .login-section .login-btn:hover {
+    background: #65132e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+}
+
+/* Prevent horizontal overflow */
+.welcome-page .welcome-container,
+.welcome-page footer {
+    box-sizing: border-box;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .welcome-page .login-section {
+        min-height: auto;
+        padding: 40px 20px;
+    }
+
+    .welcome-page .login-section .create-container {
+        padding: 30px 25px;
+    }
+}
+/* Create account button */
+.welcome-page .login-section .create-account-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0 0;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #890606;
+    border: 1.5px solid #890606;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s,
+                transform 0.3s;
+}
+
+/* Create account button hover animation */
+.welcome-page .login-section .create-account-btn:hover {
+    background: #890606;
+    color: #ffffff;
+    transform: translateY(-2px);
 }
