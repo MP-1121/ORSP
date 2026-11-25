@@ -14,6 +14,7 @@
   --spacing-md: 24px;
   --spacing-lg: 40px;
 }
+
 * {
   margin: 0;
   padding: 0;
@@ -27,6 +28,7 @@ body {
   line-height: 1.6;
   padding: var(--spacing-md);
 }
+
 .btn-primary {
   background: var(--color-primary);
   color: rgb(255, 255, 255);
@@ -41,6 +43,7 @@ body {
 .btn-primary:hover {
   background: #3e8e41;
 }
+
 .header,
 .navbar,
 .footer {
@@ -53,6 +56,7 @@ body {
 .main-content {
   padding: var(--spacing-md);
 }
+
 @media (max-width: 600px) {
   .navbar {
     display: flex;
@@ -64,21 +68,24 @@ body {
     width: 100%;
   }
 }
+
 .hidden {
   display: none;
 }
+
 .dashboard-buttons {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
   max-width: 300px;
 }
+
 .welcome-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 80vh; /* makes the content vertically centered */
+  height: 80vh;
   text-align: center;
 }
 
@@ -90,9 +97,10 @@ body {
 }
 
 .welcome-buttons .btn-primary {
-  padding: 1rem 2rem; /* bigger buttons */
-  font-size: 1.2rem;  /* bigger text */
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
 }
+
 .entering-container {
   display: flex;
   flex-direction: column;
@@ -113,11 +121,13 @@ body {
   padding: 1rem 2rem;
   font-size: 1.2rem;
 }
+
 .create-container {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+
 .create-header {
   display: flex;
   flex-direction: row;
@@ -133,11 +143,12 @@ body {
 
 .create-form input,
 .create-form select {
-  padding: 0.5rem;        /* smaller padding */
-  font-size: 0.9rem;      /* smaller text */
-  height: 35px;           /* smaller box height */
-  border-radius: 4px;     /* slightly rounded */
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  height: 35px;
+  border-radius: 4px;
 }
+
 .create-form label {
   display: block;
   margin-top: 10px;
@@ -145,8 +156,9 @@ body {
   font-size: 0.9rem;
   color: #000;
 }
+
 .back-btn {
-  background: #800000; /* maroon */
+  background: #800000;
   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
@@ -155,35 +167,39 @@ body {
   cursor: pointer;
   margin-top: 10px;
   display: block;
-  width: 100%; /* matches Create Account button width */
+  width: 100%;
   text-align: center;
 }
 
 .back-btn:hover {
   background: #6a0000;
 }
+
 .create-form {
   text-align: left;
 }
+
 .back-btn {
   align-self: flex-start;
 }
+
 .btn-primary {
-  background: #800000; /* maroon */
+  background: #800000;
   color: #fff;
   border: none;
-  padding: 0.5rem 1rem; /* same as Back */
-  font-size: 0.9rem;    /* same as Back */
-  border-radius: 4px;   /* same as Back */
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
   cursor: pointer;
-  width: 100%;          /* same width */
+  width: 100%;
   text-align: center;
   margin-top: 10px;
 }
 
 .btn-primary:hover {
-  background: #6a0000; /* darker maroon */
+  background: #6a0000;
 }
+
 .forgot {
   font-size: 0.85rem;
   color: #800000;
@@ -191,11 +207,12 @@ body {
   margin-bottom: 10px;
   cursor: pointer;
 }
+
 .top-nav {
   display: flex;
   gap: 10px;
   padding: 10px;
-  background: #800000; /* maroon */
+  background: #800000;
 }
 
 .nav-btn {
@@ -212,10 +229,11 @@ body {
   background: #800000;
   color: #fff;
 }
+
 .side-menu {
   position: fixed;
   top: 0;
-  left: -250px; /* hidden */
+  left: -250px;
   width: 250px;
   height: 100%;
   background: #800000;
@@ -225,6 +243,7 @@ body {
   flex-direction: column;
   gap: 15px;
 }
+
 .side-btn {
   background: #fff;
   color: #800000;
@@ -239,9 +258,11 @@ body {
   background: #6a0000;
   color: #fff;
 }
+
 .dashboard-main {
   padding: 20px;
 }
+
 .back-sidebar {
   background: #fff;
   color: #800000;
@@ -256,29 +277,22 @@ body {
   background: #6a0000;
   color: #fff;
 }
+
 .approval-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 80vh;
-    text-align: center;
-    max-width: 600px;
-    margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  text-align: center;
+  max-width: 600px;
+  margin: auto;
 }
 
 .approval-message {
-    margin-top: 10px;
-    font-size: 1rem;
+  margin-top: 10px;
+  font-size: 1rem;
 }
-
-
-
-
-
-
-
-
 
 /* ===== Template preview ===== */
 .template-preview-section {
@@ -414,36 +428,257 @@ body {
   margin-top: 16px;
 }
 
-/* ===== Display preferences (Settings page) ===== */
-body.dark-mode {
-  background: #1e1e1e;
-  color: #eee;
-}
-
-body.dark-mode .quick-card,
-body.dark-mode .profile-card,
-body.dark-mode .boilerplates-table,
-body.dark-mode .account-request {
-  background: #2b2b2b;
-  color: #eee;
-  border-color: #444;
-}
-
-body.dark-mode input,
-body.dark-mode textarea,
-body.dark-mode select {
-  background: #2b2b2b;
-  color: #eee;
-  border: 1px solid #555;
-}
-
-body.dark-mode .template-preview {
-  background: #fff;   /* keep the document itself white, like paper */
-  color: #222;
-}
-
+/* ===================================================================
+   LARGER TEXT SIZE (Accessible, proportional scaling across all pages)
+   =================================================================== */
 body.large-text {
-  font-size: 118%;
+  font-size: 115%;
+  line-height: 1.65;
+}
+
+body.large-text .boilerplates-header h1,
+body.large-text .fill-header h1 {
+  font-size: 1.85rem;
+}
+
+body.large-text .orsp-hero-bar h2 {
+  font-size: 1.8rem;
+}
+
+body.large-text .section-title h2,
+body.large-text .section-header-row h2,
+body.large-text .fill-card-title h2 {
+  font-size: 1.38rem;
+}
+
+body.large-text .boilerplates-header p,
+body.large-text .section-title p,
+body.large-text .section-sub,
+body.large-text .hero-subtitle,
+body.large-text .fill-header p,
+body.large-text .template-card p,
+body.large-text .gw-tpl-item small,
+body.large-text .kpi-caption,
+body.large-text .dropzone-hint,
+body.large-text .review-panel .section-title p,
+body.large-text .preview-legend,
+body.large-text .empty-note {
+  font-size: 1.05rem;
+}
+
+body.large-text .kpi-label {
+  font-size: 0.94rem;
+}
+
+body.large-text .kpi-value {
+  font-size: 1.5rem;
+}
+
+body.large-text .template-card h3,
+body.large-text .file-group h3,
+body.large-text .gw-tpl-item strong,
+body.large-text .dropzone-title {
+  font-size: 1.18rem;
+}
+
+body.large-text label,
+body.large-text .field label,
+body.large-text .checkbox-field,
+body.large-text .profile-label,
+body.large-text .profile-value,
+body.large-text .upload-meta-grid label,
+body.large-text #orsp-inline-fields label {
+  font-size: 1.04rem;
+}
+
+body.large-text .checkbox-field {
+  padding: 10px 14px;
+}
+
+body.large-text .checkbox-field input {
+  width: 19px;
+  height: 19px;
+}
+
+body.large-text input,
+body.large-text textarea,
+body.large-text select,
+body.large-text .history-search,
+body.large-text .history-filter,
+body.large-text .field input,
+body.large-text .field textarea,
+body.large-text .table-field input,
+body.large-text .upload-meta-grid select,
+body.large-text .upload-meta-grid input[type="text"],
+body.large-text .profile-card .profile-input,
+body.large-text #orsp-inline-fields input,
+body.large-text #orsp-inline-fields textarea,
+body.large-text .review-feedback-group textarea {
+  font-size: 1.05rem;
+  min-height: 44px;
+  padding: 10px 13px;
+}
+
+body.large-text .btn-primary,
+body.large-text .nav-btn,
+body.large-text .side-btn,
+body.large-text .back-sidebar,
+body.large-text .page-actions .action-btn,
+body.large-text .fill-page .action-btn,
+body.large-text .subpage-back-link,
+body.large-text .filter-pill,
+body.large-text .status-tab {
+  font-size: 1.04rem;
+  padding: 10px 18px;
+}
+
+body.large-text .download-btn,
+body.large-text .delete-btn {
+  font-size: 0.96rem;
+  padding: 8px 15px;
+}
+
+body.large-text .boilerplates-table {
+  font-size: 1.04rem;
+}
+
+body.large-text .boilerplates-table th,
+body.large-text .styled-table thead th {
+  font-size: 0.92rem;
+  padding: 12px 14px;
+}
+
+body.large-text .boilerplates-table td {
+  padding: 12px 14px;
+}
+
+body.large-text .status-badge {
+  font-size: 0.92rem;
+  padding: 4px 12px;
+}
+
+body.large-text .profile-row {
+  grid-template-columns: 220px 1fr;
+}
+
+/* ===== COMPACT VIEW (Higher information density across all pages) ===== */
+body.compact-view {
+  padding: 12px 16px;
+  line-height: 1.42;
+}
+
+body.compact-view .dashboard-main,
+body.compact-view .main-content {
+  padding: 12px;
+}
+
+body.compact-view .boilerplates-container,
+body.compact-view .fill-page,
+body.compact-view .fill-form,
+body.compact-view #template-fields {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+body.compact-view .boilerplates-header,
+body.compact-view .boilerplates-section,
+body.compact-view .elevated-card,
+body.compact-view .fill-card,
+body.compact-view .send-section,
+body.compact-view .orsp-hero-bar,
+body.compact-view .pipeline-card,
+body.compact-view #review-panel.review-panel {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+
+body.compact-view .boilerplates-header h1,
+body.compact-view .fill-header h1 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+body.compact-view .section-title,
+body.compact-view .fill-card-title,
+body.compact-view .section-header-row {
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+body.compact-view .section-title h2,
+body.compact-view .section-header-row h2,
+body.compact-view .fill-card-title h2 {
+  font-size: 1.05rem;
+}
+
+body.compact-view .kpi-grid,
+body.compact-view .quick-actions {
+  gap: 10px;
+  margin: 12px 0;
+}
+
+body.compact-view .kpi-card,
+body.compact-view .quick-card {
+  padding: 10px 14px;
+  gap: 4px;
+}
+
+body.compact-view .kpi-value {
+  font-size: 1.1rem;
+}
+
+body.compact-view .page-actions {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+body.compact-view .page-actions .action-btn,
+body.compact-view .fill-page .action-btn {
+  padding: 7px 13px;
+  font-size: 0.86rem;
+}
+
+body.compact-view .checkbox-grid {
+  gap: 6px 10px;
+}
+
+body.compact-view .checkbox-field {
+  padding: 5px 8px;
+  font-size: 0.85rem;
+}
+
+body.compact-view .profile-row {
+  padding: 7px 12px;
+  gap: 10px;
+}
+
+body.compact-view .boilerplates-table th,
+body.compact-view .boilerplates-table td {
+  padding: 6px 10px;
+  font-size: 0.86rem;
+}
+
+body.compact-view .template-card-grid {
+  gap: 10px;
+}
+
+body.compact-view .template-card {
+  padding: 12px 14px;
+  gap: 6px;
+}
+
+body.compact-view .field-grid {
+  gap: 8px 14px;
+}
+
+body.compact-view .field input,
+body.compact-view .field textarea,
+body.compact-view .upload-meta-grid select,
+body.compact-view .upload-meta-grid input[type="text"] {
+  padding: 6px 9px;
+  height: auto;
+  font-size: 0.88rem;
 }
 
 body.compact-view p,
@@ -452,8 +687,8 @@ body.compact-view label {
   margin-bottom: 2px;
 }
 
-body.compact-view .quick-card {
-  padding: 10px;
+body.compact-view .subpage-back-bar {
+  margin-bottom: 10px;
 }
 
 /* Header and footer text of the Word document in the preview */
@@ -702,24 +937,6 @@ body.compact-view .quick-card {
 
 .download-btn:hover {
   background: #6a0000;
-}
-
-body.dark-mode .boilerplates-header,
-body.dark-mode .boilerplates-section,
-body.dark-mode .template-card,
-body.dark-mode .file-group {
-  background: #2b2b2b;
-  color: #eee;
-  border-color: #444;
-}
-
-body.dark-mode .boilerplates-table th {
-  background: #3a2a2a;
-  color: #f3dede;
-}
-
-body.dark-mode .boilerplates-table tbody tr:hover {
-  background: #333;
 }
 
 /* ===== Review panel (ORSP) ===== */
@@ -1192,18 +1409,6 @@ body.dark-mode .boilerplates-table tbody tr:hover {
   }
 }
 
-body.dark-mode .fill-card,
-body.dark-mode .fill-actions {
-  background: #2b2b2b;
-  color: #eee;
-}
-
-body.dark-mode .field label,
-body.dark-mode .checkbox-field {
-  color: #ddd;
-  border-color: #444;
-}
-
 /* Anything with the hidden attribute stays hidden, even if a class sets display */
 [hidden] {
   display: none !important;
@@ -1393,15 +1598,7 @@ body.dark-mode .checkbox-field {
   border-top: 1px dashed #e0d0d0;
 }
 
-body.dark-mode .profile-row:nth-child(odd) {
-  background: #333;
-}
-
-body.dark-mode .profile-value {
-  color: #eee;
-}
-
-/* ===== Submission status badges (Andy's status names) ===== */
+/* ===== Submission status badges ===== */
 .status-SUBMITTED_TO_ORSP { background: #e3ecf8; color: #1f4e8c; }
 .status-UNDER_REVIEW { background: #fff3cd; color: #7a5d00; }
 .status-APPROVED { background: #d4edda; color: #155724; }
@@ -1501,7 +1698,6 @@ body.dark-mode .profile-value {
   color: #0f172a;
 }
 
-/* Keep table cell paragraphs from adding huge vertical gaps */
 .template-preview td p,
 .template-preview th p {
   margin: 0;
@@ -1529,57 +1725,64 @@ body.dark-mode .profile-value {
 /* Keep status badges on a single line */
 .status-badge,
 [class*="status-"] {
-    white-space: nowrap;
-    display: inline-block;
+  white-space: nowrap;
+  display: inline-block;
 }
 
 /* ===== Milestone 2: ORSP KPI Bar, Two-Color Diffs & Inline Editor ===== */
 .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-    margin: 18px 0 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 18px 0 22px;
 }
+
 .kpi-card {
-    background: #fff;
-    border: 1px solid #e5d8db;
-    border-top: 4px solid #7a0019;
-    border-radius: 10px;
-    padding: 14px 16px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    cursor: default;
+  background: #fff;
+  border: 1px solid #e5d8db;
+  border-top: 4px solid #7a0019;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  cursor: default;
 }
+
 .kpi-label {
-    display: block;
-    font-size: 0.82rem;
-    color: #666;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+  display: block;
+  font-size: 0.82rem;
+  color: #666;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
+
 .kpi-value {
-    font-size: 1.25rem;
-    color: #5c0013;
+  font-size: 1.25rem;
+  color: #5c0013;
 }
+
 mark.changed-field {
-    background-color: #fff3a3;
-    padding: 1px 4px;
-    border-radius: 3px;
+  background-color: #fff3a3;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
+
 mark.orsp-changed-field {
-    background-color: #cce5ff;
-    color: #003366;
-    padding: 1px 4px;
-    border-radius: 3px;
+  background-color: #cce5ff;
+  color: #003366;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
+
 .review-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
 }
+
 .orsp-inline-editor {
   background: #ffffff;
   border: 1px solid #e5e7eb;
@@ -1749,9 +1952,8 @@ mark.orsp-changed-field {
 
 .orsp-kpi-grid .kpi-card:hover {
   transform: none;
-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
-
 
 .kpi-card-top {
   display: flex;
@@ -1900,6 +2102,9 @@ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
 }
 
 .section-header-row {
@@ -2329,12 +2534,6 @@ body.auth-portal-page {
 .auth-corner-footer p {
   margin: 0;
   font-size: 0.82rem;
-  color: #4b5563;
-}
-
-.auth-corner-footer p {
-  margin: 0;
-  font-size: 0.82rem;
   color: #374151;
 }
 
@@ -2355,12 +2554,6 @@ body.auth-portal-page {
 }
 
 /* ===== ORSP UPLOAD FORM & SECTION OVERFLOW FIXES ===== */
-.elevated-card {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-}
-
 .upload-meta-grid > div {
   display: flex;
   flex-direction: column;
@@ -2670,4 +2863,295 @@ body.auth-portal-page {
   border-radius: 3px;
   border-bottom: 2px solid #2563eb;
   font-weight: 500;
+}
+
+/* ===================================================================
+   PLEASING DARK MODE THEME (Soft Slate Surfaces + High-Contrast Rose)
+   =================================================================== */
+body.dark-mode,
+body.dark-mode.orsp-dashboard-body {
+  background: #12151c;
+  color: #e2e8f0;
+}
+
+/* Primary Cards & Containers */
+body.dark-mode .boilerplates-header,
+body.dark-mode .boilerplates-section,
+body.dark-mode .elevated-card,
+body.dark-mode .orsp-hero-bar,
+body.dark-mode .pipeline-card,
+body.dark-mode .kpi-card,
+body.dark-mode .quick-card,
+body.dark-mode .fill-card,
+body.dark-mode .send-section,
+body.dark-mode .profile-card,
+body.dark-mode .account-request,
+body.dark-mode #review-panel.review-panel {
+  background: #1a1f2b;
+  color: #e2e8f0;
+  border-color: #2b3344;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* Nested Sub-Cards & Dropzone */
+body.dark-mode .template-card,
+body.dark-mode .file-group,
+body.dark-mode .gw-tpl-item,
+body.dark-mode .orsp-inline-editor,
+body.dark-mode .dropzone-box {
+  background: #212736;
+  color: #e2e8f0;
+  border-color: #323c52;
+}
+
+body.dark-mode .dropzone-box:hover,
+body.dark-mode .dropzone-box.drag-over,
+body.dark-mode .gw-tpl-item:hover {
+  background: #272f42;
+  border-color: #f87171;
+}
+
+/* High-Contrast Headings & Section Dividers */
+body.dark-mode .boilerplates-header h1,
+body.dark-mode .section-title h2,
+body.dark-mode .section-header-row h2,
+body.dark-mode .fill-header h1,
+body.dark-mode .fill-card-title h2,
+body.dark-mode .file-group h3,
+body.dark-mode .send-section h3,
+body.dark-mode .orsp-inline-editor-head h3,
+body.dark-mode .profile-label,
+body.dark-mode .template-picker label,
+body.dark-mode .hero-date {
+  color: #fca5a5;
+}
+
+body.dark-mode .orsp-hero-bar h2,
+body.dark-mode .pipeline-header h3,
+body.dark-mode .kpi-value,
+body.dark-mode .template-card h3,
+body.dark-mode .gw-tpl-item strong,
+body.dark-mode .dropzone-title,
+body.dark-mode .review-panel .section-title h2,
+body.dark-mode .profile-value {
+  color: #f8fafc;
+}
+
+body.dark-mode .boilerplates-header p,
+body.dark-mode .section-title p,
+body.dark-mode .section-sub,
+body.dark-mode .hero-subtitle,
+body.dark-mode .pipeline-header p,
+body.dark-mode .pipeline-legend,
+body.dark-mode .kpi-label,
+body.dark-mode .kpi-caption,
+body.dark-mode .template-card p,
+body.dark-mode .gw-tpl-item small,
+body.dark-mode .dropzone-hint,
+body.dark-mode .review-panel .section-title p,
+body.dark-mode .preview-legend,
+body.dark-mode .empty-note {
+  color: #94a3b8;
+}
+
+/* Soften bright white <hr> and section borders */
+body.dark-mode hr,
+body.dark-mode .section-title,
+body.dark-mode .fill-card-title,
+body.dark-mode .review-panel-header,
+body.dark-mode .orsp-inline-editor-head,
+body.dark-mode .settings-form {
+  border-color: #2d3548;
+}
+
+body.dark-mode hr {
+  border: none;
+  border-top: 1px solid #2d3548;
+}
+
+/* Inputs, Selects & Textareas */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
+body.dark-mode .history-search,
+body.dark-mode .history-filter,
+body.dark-mode .field input,
+body.dark-mode .field textarea,
+body.dark-mode .table-field input,
+body.dark-mode #orsp-inline-fields input,
+body.dark-mode #orsp-inline-fields textarea,
+body.dark-mode .review-feedback-group textarea,
+body.dark-mode .upload-meta-grid select,
+body.dark-mode .upload-meta-grid input[type="text"],
+body.dark-mode .profile-card .profile-input {
+  background: #141821;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #64748b;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+}
+
+body.dark-mode .field input:not(:placeholder-shown),
+body.dark-mode .field textarea:not(:placeholder-shown) {
+  background: #262318;
+  border-color: #a16207;
+  color: #fef9c3;
+}
+
+/* Labels & Checkboxes */
+body.dark-mode label,
+body.dark-mode .field label,
+body.dark-mode .checkbox-field,
+body.dark-mode #orsp-inline-fields label,
+body.dark-mode .upload-meta-grid label {
+  color: #cbd5e1;
+}
+
+body.dark-mode .checkbox-field {
+  background: #212736;
+  border-color: #323c52;
+}
+
+body.dark-mode .checkbox-field:hover {
+  background: #283042;
+}
+
+body.dark-mode .checkbox-field input {
+  accent-color: #f87171;
+}
+
+/* Buttons */
+body.dark-mode .page-actions .action-btn,
+body.dark-mode .fill-page .action-btn,
+body.dark-mode .secondary-btn,
+body.dark-mode .subpage-back-link,
+body.dark-mode .filter-pill,
+body.dark-mode .status-tab,
+body.dark-mode .add-row-btn,
+body.dark-mode .remove-row-btn {
+  background: #252c3d;
+  color: #f1f5f9;
+  border: 1px solid #3b465e;
+}
+
+body.dark-mode .page-actions .action-btn:hover,
+body.dark-mode .fill-page .action-btn:hover,
+body.dark-mode .secondary-btn:hover,
+body.dark-mode .subpage-back-link:hover,
+body.dark-mode .filter-pill:hover,
+body.dark-mode .status-tab:hover {
+  background: #313b52;
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+body.dark-mode .page-actions .action-btn.primary,
+body.dark-mode .fill-page .action-btn.primary,
+body.dark-mode .filter-pill.active,
+body.dark-mode .status-tab.active,
+body.dark-mode .btn-primary,
+body.dark-mode .download-btn:not(.secondary-btn) {
+  background: #991b1b;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+body.dark-mode .page-actions .action-btn.primary:hover,
+body.dark-mode .fill-page .action-btn.primary:hover,
+body.dark-mode .btn-primary:hover,
+body.dark-mode .download-btn:not(.secondary-btn):hover {
+  background: #b91c1c;
+}
+
+body.dark-mode .delete-btn {
+  background: #2a181d;
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+body.dark-mode .delete-btn:hover {
+  background: #7f1d1d;
+  color: #ffffff;
+}
+
+/* Tables, Profile Rows & Pipeline Track */
+body.dark-mode .boilerplates-table th,
+body.dark-mode .styled-table thead th {
+  background: #232938;
+  color: #fca5a5;
+  border-bottom-color: #334155;
+}
+
+body.dark-mode .boilerplates-table td {
+  border-bottom-color: #262e40;
+  color: #e2e8f0;
+}
+
+body.dark-mode .boilerplates-table tbody tr:hover,
+body.dark-mode .styled-table tbody tr:hover {
+  background: #222837;
+}
+
+body.dark-mode .profile-row {
+  border-bottom-color: #283042;
+}
+
+body.dark-mode .profile-row:nth-child(odd) {
+  background: #202635;
+}
+
+body.dark-mode .pipeline-track,
+body.dark-mode .group-count {
+  background: #262e40;
+  color: #cbd5e1;
+}
+
+/* Notifications & Sticky Bar */
+body.dark-mode .notification-panel,
+body.dark-mode .notification-toast {
+  background: #1e2433;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+}
+
+body.dark-mode .notification-header {
+  border-bottom-color: #2d3548;
+}
+
+body.dark-mode .notification-header h3 {
+  color: #fca5a5;
+}
+
+body.dark-mode .notification-item {
+  background: #252c3d;
+}
+
+body.dark-mode .notification-item.unread {
+  background: #2e2a1e;
+}
+
+body.dark-mode .notification-detail {
+  color: #cbd5e1;
+}
+
+body.dark-mode .fill-actions {
+  background: rgba(26, 31, 43, 0.96);
+  border-top-color: #2d3548;
+}
+
+/* Keep the .docx preview looking like white paper */
+body.dark-mode .template-preview {
+  background: #ffffff;
+  color: #1f2937;
+  border-color: #334155;
 }

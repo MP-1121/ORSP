@@ -5,6 +5,7 @@ const path = require('path');
 const mammoth = require('mammoth');
 const { generateDocument } = require('../services/docxService');
 const Submission = require('../models/Submission');
+const { buildOrspEmail } = require('../utils/mailer');
 const {
   NSF_FACILITIES_DEFAULTS,
   EQUIPMENT_BOILERPLATE_DEFAULTS,
@@ -95,14 +96,14 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     return null;
   }
 
-  async function sendWorkflowEmail({ to, subject, html }) {
+  async function sendWorkflowEmail({ to, subject, emailOptions }) {
     if (!transporter || !to || (Array.isArray(to) && to.length === 0)) return;
     try {
+      const mailContent = buildOrspEmail(emailOptions);
       await transporter.sendMail({
-        from: process.env.SMTP_USER,
         to,
         subject,
-        html
+        ...mailContent
       });
     } catch (err) {
       console.error('Workflow email error:', err.message);
@@ -293,16 +294,22 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         await sendWorkflowEmail({
           to: officerEmails,
           subject: `[TAMIU ORSP] New Grant Template Submitted: ${submission.title}`,
-          html: `
-            <p>A new grant boilerplate submission is ready for ORSP review:</p>
-            <ul>
-              <li><strong>Project:</strong> ${submission.project}</li>
-              <li><strong>Title:</strong> ${submission.title}</li>
-              <li><strong>Template:</strong> ${config.label}</li>
-              <li><strong>Submitted By:</strong> ${writer?.name || 'Grant Writer'} (${writer?.department || 'TAMIU'})</li>
-            </ul>
-            <p><a href="${frontendUrl}/dashboardORSP.html">Open ORSP Officer Dashboard</a></p>
-          `
+          emailOptions: {
+            recipientName: 'ORSP Review Team',
+            title: 'New Boilerplate Submission Ready for Review',
+            badgeText: 'New Submission',
+            badgeColor: '#1d4ed8',
+            intro: 'A Grant Writer has submitted a new boilerplate document to the Office of Research and Sponsored Projects for review.',
+            details: [
+              { label: 'Project', value: submission.project },
+              { label: 'Submission Title', value: submission.title },
+              { label: 'Template Type', value: config.label },
+              { label: 'Funding Agency', value: submission.fundingAgency },
+              { label: 'Submitted By', value: `${writer?.name || 'Grant Writer'} (${writer?.department || 'TAMIU'})` }
+            ],
+            ctaText: 'Review Submission in ORSP Dashboard',
+            ctaUrl: `${frontendUrl}/dashboardORSP.html`
+          }
         });
       }
 
@@ -378,15 +385,21 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         await sendWorkflowEmail({
           to: officerEmails,
           subject: `[TAMIU ORSP] Revised Submission Resubmitted: ${submission.title}`,
-          html: `
-            <p>A revised grant boilerplate submission has been resubmitted for ORSP review:</p>
-            <ul>
-              <li><strong>Project:</strong> ${submission.project}</li>
-              <li><strong>Title:</strong> ${submission.title}</li>
-              <li><strong>Resubmitted By:</strong> ${writer?.name || 'Grant Writer'} (${writer?.department || 'TAMIU'})</li>
-            </ul>
-            <p><a href="${frontendUrl}/dashboardORSP.html">Open ORSP Officer Dashboard</a></p>
-          `
+          emailOptions: {
+            recipientName: 'ORSP Review Team',
+            title: 'Revised Boilerplate Resubmitted for Review',
+            badgeText: 'Resubmitted',
+            badgeColor: '#b45309',
+            intro: 'A Grant Writer has updated and resubmitted a boilerplate document following ORSP review feedback.',
+            details: [
+              { label: 'Project', value: submission.project },
+              { label: 'Submission Title', value: submission.title },
+              { label: 'Template Type', value: config?.label || submission.templateType },
+              { label: 'Resubmitted By', value: `${writer?.name || 'Grant Writer'} (${writer?.department || 'TAMIU'})` }
+            ],
+            ctaText: 'Review Submission in ORSP Dashboard',
+            ctaUrl: `${frontendUrl}/dashboardORSP.html`
+          }
         });
       }
 
@@ -523,18 +536,70 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       console.log('[PATCH orsp-edit] orspEditedFields:', submission.orspEditedFields);
       await submission.save();
 
-      if (['APPROVED', 'REVISION_REQUESTED'].includes(submission.status) && GrantWriter) {
+      const isFinalDecision = ['APPROVED', 'REVISION_REQUESTED'].includes(submission.status);
+      const hasInlineEdits = changedKeys.length > 0;
+
+      if ((isFinalDecision || hasInlineEdits) && GrantWriter) {
         const writer = await GrantWriter.findById(submission.submittedBy).select('name email');
         const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
+
+        let emailSubject = `[TAMIU ORSP] Submission Updated: ${submission.title}`;
+        let emailOptions = {
+          recipientName: writer?.name || 'Grant Writer',
+          title: 'ORSP Updated Your Boilerplate Submission',
+          badgeText: 'Fields Updated',
+          badgeColor: '#1d4ed8',
+          intro: 'An ORSP Officer made inline updates to your boilerplate document. You can inspect the highlighted changes and download the regenerated Word file from your Submission History.',
+          details: [
+            { label: 'Project', value: submission.project },
+            { label: 'Submission Title', value: submission.title },
+            { label: 'Template Type', value: config?.label || submission.templateType },
+            { label: 'Updated Fields', value: changedKeys.join(', ') }
+          ],
+          ctaText: 'View Changes in Submission History',
+          ctaUrl: `${frontendUrl}/submissiongw.html`
+        };
+
+        if (submission.status === 'APPROVED') {
+          emailSubject = `[TAMIU ORSP] Submission Approved: ${submission.title}`;
+          emailOptions = {
+            recipientName: writer?.name || 'Grant Writer',
+            title: 'Boilerplate Submission Accepted',
+            badgeText: 'Approved',
+            badgeColor: '#15803d',
+            intro: 'Your grant boilerplate submission has been reviewed and approved by the Office of Research and Sponsored Projects. You may download the final approved Word document from your Submission History.',
+            details: [
+              { label: 'Project', value: submission.project },
+              { label: 'Submission Title', value: submission.title },
+              { label: 'Template Type', value: config?.label || submission.templateType },
+              { label: 'Reviewer Notes', value: submission.orspNotes }
+            ],
+            ctaText: 'Download Approved Document',
+            ctaUrl: `${frontendUrl}/submissiongw.html`
+          };
+        } else if (submission.status === 'REVISION_REQUESTED') {
+          emailSubject = `[TAMIU ORSP] Revisions Requested: ${submission.title}`;
+          emailOptions = {
+            recipientName: writer?.name || 'Grant Writer',
+            title: 'Revisions Requested on Your Submission',
+            badgeText: 'Revisions Requested',
+            badgeColor: '#b91c1c',
+            intro: 'The Office of Research and Sponsored Projects has reviewed your boilerplate submission and requested revisions before approval. Please review the notes below and resubmit your updated document.',
+            details: [
+              { label: 'Project', value: submission.project },
+              { label: 'Submission Title', value: submission.title },
+              { label: 'Template Type', value: config?.label || submission.templateType },
+              { label: 'ORSP Feedback', value: submission.orspNotes }
+            ],
+            ctaText: 'Fix & Resubmit in Portal',
+            ctaUrl: `${frontendUrl}/submissiongw.html`
+          };
+        }
+
         await sendWorkflowEmail({
           to: writer?.email,
-          subject: `[TAMIU ORSP] ORSP Updated Fields on: ${submission.title}`,
-          html: `
-            <p>Hello ${writer?.name || 'Grant Writer'},</p>
-            <p>An ORSP Officer made inline edits to your submission <strong>${submission.title}</strong> (Project: <em>${submission.project}</em>).</p>
-            <p><strong>Updated fields:</strong> ${changedKeys.join(', ') || 'Template content'}</p>
-            <p><a href="${frontendUrl}/submissiongw.html">Review Changes in Grant Writer History</a></p>
-          `
+          subject: emailSubject,
+          emailOptions
         });
       }
 

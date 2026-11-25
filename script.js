@@ -2109,7 +2109,7 @@ function renderNotificationPanel(items) {
   const header = document.createElement("div");
   header.classList.add("notification-header");
   const title = document.createElement("h3");
-  title.textContent = "🔔 Notifications";
+  title.textContent = "Notifications";
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "✕";
@@ -2121,7 +2121,7 @@ function renderNotificationPanel(items) {
   if (items.length === 0) {
     const empty = document.createElement("p");
     empty.classList.add("empty-note");
-    empty.textContent = "You're all caught up.";
+    empty.textContent = "No new notifications.";
     panel.appendChild(empty);
     return;
   }
@@ -2193,17 +2193,17 @@ function writerNotificationItems(submissions) {
     .map((s) => {
       const hasOrspEdits = Array.isArray(s.orspEditedFields) && s.orspEditedFields.length > 0;
       const messages = {
-        APPROVED: `✅ Your boilerplate "${s.title}" was accepted by ORSP.`,
-        REVISION_REQUESTED: `⚠️ Revisions requested for "${s.title}".`,
-        UNDER_REVIEW: `🔍 ORSP is currently reviewing "${s.title}".`
+        APPROVED: `Approved: "${s.title}" has been accepted by ORSP.`,
+        REVISION_REQUESTED: `Revisions Requested: "${s.title}" requires updates.`,
+        UNDER_REVIEW: `Under Review: ORSP is currently reviewing "${s.title}".`
       };
-      const defaultMsg = `✏️ ORSP updated ${s.orspEditedFields?.length || 0} field(s) in "${s.title}".`;
+      const defaultMsg = `Updated by ORSP: ${s.orspEditedFields?.length || 0} field(s) modified in "${s.title}".`;
       const details = [];
       if (hasOrspEdits && s.status !== "APPROVED") {
-        details.push(`ORSP edited: ${s.orspEditedFields.join(", ")}`);
+        details.push(`Modified fields: ${s.orspEditedFields.join(", ")}`);
       }
       if (s.orspNotes) {
-        details.push(`Feedback: ${s.orspNotes}`);
+        details.push(`Reviewer notes: ${s.orspNotes}`);
       }
       return {
         kind: hasOrspEdits && s.status === "SUBMITTED_TO_ORSP" ? "UNDER_REVIEW" : s.status,
@@ -2231,11 +2231,21 @@ async function orspNotificationItems() {
 
   const items = [];
   if (pendingAccounts > 0) {
-    items.push({ kind: "UNDER_REVIEW", text: `👥 ${pendingAccounts} account request(s) waiting for approval.`, detail: "Go to Review Accounts.", unread: true });
+    items.push({
+      kind: "UNDER_REVIEW",
+      text: `Account Approval Pending: ${pendingAccounts} user request(s) awaiting review.`,
+      detail: "Open Review Accounts from the menu to approve or deny access.",
+      unread: true
+    });
   }
   waiting.forEach((s) => {
     const writerName = s.submittedBy?.name || `${s.submittedBy?.firstName || ""} ${s.submittedBy?.lastName || ""}`.trim() || "a Grant Writer";
-    items.push({ kind: "SUBMITTED_TO_ORSP", text: `📋 New submission: "${s.title}"`, detail: `From ${writerName}. Click Review in the submissions table.`, unread: true });
+    items.push({
+      kind: "SUBMITTED_TO_ORSP",
+      text: `New Submission: "${s.title}"`,
+      detail: `Submitted by ${writerName}. Select Review in the submissions table to inspect.`,
+      unread: true
+    });
   });
   return items;
 }

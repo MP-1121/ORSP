@@ -10,7 +10,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const submissionRoutes = require('./routes/submission');
 const orspSubmissionRoutes = require('./routes/orspSubmissions');
-
+const { buildOrspEmail } = require('./utils/mailer');
 const app = express();
 const nodemailer = require('nodemailer');
 
@@ -337,13 +337,28 @@ app.patch('/api/GrantWriter/:id/status', authenticateORSP, async (req, res, next
         let notificationSent = false;
         try {
             const approved = status === 'approved';
+            const mailContent = buildOrspEmail({
+                recipientName: updatedGrantWriter.name,
+                title: approved ? 'Grant Writer Account Approved' : 'Grant Writer Account Status Update',
+                badgeText: approved ? 'Account Approved' : 'Account Denied',
+                badgeColor: approved ? '#15803d' : '#b91c1c',
+                intro: approved
+                    ? 'Your Grant Writer account request has been reviewed and approved by the Office of Research and Sponsored Projects (ORSP). You now have full access to prepare, preview, and submit grant boilerplate templates.'
+                    : 'Your Grant Writer account request was not approved at this time. Please contact the Office of Research and Sponsored Projects directly if you believe this was made in error or need additional information.',
+                details: [
+                    { label: 'Account Role', value: 'Grant Writer' },
+                    { label: 'Email', value: updatedGrantWriter.email },
+                    { label: 'Department', value: updatedGrantWriter.department }
+                ],
+                ctaText: approved ? 'Sign In to Portal' : 'Visit ORSP Portal'
+            });
+
             await transporter.sendMail({
-                from: process.env.SMTP_USER,
                 to: updatedGrantWriter.email,
-                subject: approved ? 'Your Grant Writer Account Has Been Approved' : 'Update on Your Grant Writer Account',
-                text: approved
-                    ? `Hello ${updatedGrantWriter.name}, Your Grant Writer account has been approved by the Office of Research and Sponsored Projects (ORSP). You can now log in to the platform.`
-                    : `Hello ${updatedGrantWriter.name}, Your Grant Writer account has not been approved by the Office of Research and Sponsored Projects (ORSP). Please contact the ORSP office if you have questions.`
+                subject: approved
+                    ? '[TAMIU ORSP] Grant Writer Account Approved'
+                    : '[TAMIU ORSP] Grant Writer Account Status Update',
+                ...mailContent
             });
             notificationSent = true;
         } catch (emailError) {
@@ -513,13 +528,27 @@ app.patch('/api/ORSP/:id/status', authenticateORSP, async (req, res, next) => {
         let notificationSent = false;
         try {
             const approved = status === 'approved';
+            const mailContent = buildOrspEmail({
+                recipientName: updatedORSP.name,
+                title: approved ? 'ORSP Officer Account Approved' : 'ORSP Officer Account Status Update',
+                badgeText: approved ? 'Account Approved' : 'Account Denied',
+                badgeColor: approved ? '#15803d' : '#b91c1c',
+                intro: approved
+                    ? 'Your ORSP Officer account has been approved. You may now sign in to manage institutional boilerplate templates, review Grant Writer submissions, and approve user accounts.'
+                    : 'Your ORSP Officer account request was not approved. Please contact the ORSP office directly if you have questions regarding access.',
+                details: [
+                    { label: 'Account Role', value: 'ORSP Officer' },
+                    { label: 'Email', value: updatedORSP.email }
+                ],
+                ctaText: approved ? 'Sign In to ORSP Dashboard' : 'Visit ORSP Portal'
+            });
+
             await transporter.sendMail({
-                from: process.env.SMTP_USER,
                 to: updatedORSP.email,
-                subject: approved ? 'Your ORSP Officer Account Has Been Approved' : 'Update on Your ORSP Officer Account',
-                text: approved
-                    ? `Hello ${updatedORSP.name}, Your ORSP Officer account has been approved. You can now log in to the platform.`
-                    : `Hello ${updatedORSP.name}, Your ORSP Officer account request was not approved. Please contact the ORSP office if you have questions.`
+                subject: approved
+                    ? '[TAMIU ORSP] ORSP Officer Account Approved'
+                    : '[TAMIU ORSP] ORSP Officer Account Status Update',
+                ...mailContent
             });
             notificationSent = true;
         } catch (emailError) {
@@ -572,11 +601,25 @@ app.post('/api/auth/forgot-password', async (req, res, next) => {
         const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
         const resetLink = `${frontendUrl}/reset-password.html?token=${rawToken}&role=${encodeURIComponent(roleLabel)}`;
 
+        const mailContent = buildOrspEmail({
+            recipientName: user.name,
+            title: 'Password Reset Request',
+            badgeText: 'Security Notice',
+            badgeColor: '#1d4ed8',
+            intro: 'We received a request to reset the password associated with your TAMIU ORSP Portal account. Use the button below to set a new password. This link will expire in 1 hour.',
+            details: [
+                { label: 'Account Role', value: roleLabel },
+                { label: 'Email', value: user.email },
+                { label: 'Link Expiration', value: '60 minutes' }
+            ],
+            ctaText: 'Reset Password',
+            ctaUrl: resetLink
+        });
+
         await transporter.sendMail({
-            from: process.env.SMTP_USER,
             to: user.email,
-            subject: 'ORSP Portal - Password Reset Request',
-            text: `Hello ${user.name},\n\nClick the link below to set a new password (valid for 1 hour):\n\n${resetLink}`
+            subject: '[TAMIU ORSP] Password Reset Request',
+            ...mailContent
         });
 
         return res.json({ message: 'If an account with that email exists, a password reset link has been sent.' });

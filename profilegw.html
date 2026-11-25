@@ -10,63 +10,56 @@
 <body>
     <!-- TOP NAVIGATION -->
     <header class="top-nav">
+        <div class="nav-top">
+            <div class="nav-left">
+                <button class="nav-btn" id="menu-btn">
+                    ☰ Menu
+                </button>
 
-    <div class="nav-top">
+                <button class="nav-btn">
+                    🔔 Notifications
+                </button>
+            </div>
 
-        <div class="nav-left">
-            <button class="nav-btn" id="menu-btn">
-                ☰ Menu
-            </button>
+            <div class="nav-right">
+                <button class="nav-btn">
+                    ❓ Help
+                </button>
 
-            <button class="nav-btn">
-                🔔 Notifications
-            </button>
+                <button class="nav-btn">
+                    ➜ Logout
+                </button>
+            </div>
         </div>
 
-        <div class="nav-right">
-            <button class="nav-btn">
-                ❓ Help
-            </button>
-
-            <button class="nav-btn">
-                ➜ Logout
-            </button>
+        <div class="nav-middle">
+            <div class="nav-logo">
+                [ PLATFORM LOGO ]
+            </div>
         </div>
+    </header>
 
-    </div>
-
-    <div class="nav-middle">
-
-        <div class="nav-logo">
-            [ PLATFORM LOGO ]
-        </div>
-
-
-    </div>
-
-     <!-- SIDE MENU (hidden by default) -->
+    <!-- SIDE MENU (hidden by default) -->
     <aside class="side-menu" id="side-menu">
+        <button id="menu-btn" class="logo-placeholder">
+            ☰ Menu
+        </button>
 
-    <button id="menu-btn" class="logo-placeholder">
-        ☰ Menu
-    </button>
+        <button class="side-btn">📄 Boilerplate Templates</button>
+        <button class="side-btn">🕘 History</button>
+        <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
+        <button class="side-btn">👤 Profile</button>
+        <button class="side-btn">⚙️ Settings</button>
+        <button class="side-btn back-sidebar">Back</button>
 
-    <button class="side-btn">📄 Boilerplate Templates</button>
-    <button class="side-btn">🕘 History</button>
-    <button class="side-btn" id="gw-fill-template-btn">📝 Fill Out Template</button>
-    <button class="side-btn">👤 Profile</button>
-    <button class="side-btn">⚙️ Settings</button>
-    <button class="side-btn back-sidebar">Back</button>
-
-    <div class="sidebar-footer">
-    © 2026 ORSP Grant Submission Portal
-    <br>
-    All Rights Reserved
-    </div>
-  </aside>
+        <div class="sidebar-footer">
+            © 2026 ORSP Grant Submission Portal
+            <br>
+            All Rights Reserved
+        </div>
+    </aside>
 
     <main class="boilerplates-container">
-
         <!-- PAGE HEADER -->
         <section class="boilerplates-header">
             <h1>👤 Profile</h1>
@@ -85,12 +78,10 @@
 
             <div class="page-actions">
                 <button type="button" class="action-btn primary" id="edit-profile-btn">Edit Profile</button>
-                <button type="button" class="action-btn back-btn">← Back</button>
             </div>
         </section>
     </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>
