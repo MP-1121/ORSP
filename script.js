@@ -157,7 +157,7 @@ createAccountForm?.addEventListener("submit", async (event) => {
     // The very first ORSP Officer is approved right away; everyone else waits
     if (data.status === "approved") {
       alert("Your account is ready. You can log in now.");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
       return;
     }
 
@@ -225,7 +225,7 @@ async function loadPendingAccountRequests() {
 
     if (!authToken) {
       alert("You must be logged in as an ORSP Officer.");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
       return;
     }
 
@@ -448,31 +448,6 @@ loginForm?.addEventListener("submit", async (event) => {
   }
 });
 
-// Role Selection
-const orspRoleButton = document.getElementById("orsp-role-btn");
-const grantWriterRoleButton = document.getElementById("grant-writer-role-btn");
-
-orspRoleButton?.addEventListener("click", () => {
-  localStorage.setItem("selectedRole", "ORSP Officer");
-  window.location.href = "entering.html";
-});
-
-grantWriterRoleButton?.addEventListener("click", () => {
-  localStorage.setItem("selectedRole", "Grant Writer");
-  window.location.href = "entering.html";
-});
-
-// Entering Page Navigation
-const createAccountButton = document.getElementById("create-account-btn");
-const loginButton = document.getElementById("login-btn");
-
-createAccountButton?.addEventListener("click", () => {
-  window.location.href = "create-account.html";
-});
-
-loginButton?.addEventListener("click", () => {
-  window.location.href = "login.html";
-});
 
 // Manage Account Requests Navigation
 const manageAccountRequestsButton = document.getElementById("manage-account-requests-btn");
@@ -873,7 +848,7 @@ function renderOrspKpis(submissions = []) {
 async function loadSubmissions() {
   if (!localStorage.getItem("authToken")) {
     alert("You must be logged in as an ORSP Officer.");
-    window.location.href = "login.html";
+    window.location.href = "index.html";
     return;
   }
 
@@ -2028,7 +2003,7 @@ const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
 const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
 
 if (loginPages.includes(currentPage) && !localStorage.getItem("authToken")) {
-  window.location.href = "login.html";
+  window.location.href = "index.html";
 } else if (orspOnlyPages.includes(currentPage) && getUserRole() === "Grant Writer") {
   window.location.href = homePage();
 } else if (grantWriterOnlyPages.includes(currentPage) && getUserRole() === "ORSP Officer") {
@@ -2399,7 +2374,7 @@ forgotPasswordForm?.addEventListener("submit", async (event) => {
     }
 
     alert(data.message + "\nCheck your inbox (and the spam folder).");
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   } catch (error) {
     console.error("Forgot password error:", error);
     alert(error.message);
@@ -2438,7 +2413,7 @@ resetPasswordForm?.addEventListener("submit", async (event) => {
 
     alert(data.message);
     localStorage.setItem("selectedRole", params.get("role"));
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   } catch (error) {
     console.error("Reset password error:", error);
     alert(error.message);
@@ -2446,7 +2421,7 @@ resetPasswordForm?.addEventListener("submit", async (event) => {
 });
 
 document.getElementById("reset-go-login-btn")?.addEventListener("click", () => {
-  window.location.href = "login.html";
+  window.location.href = "index.html";
 });
 
 // ===================================================================
