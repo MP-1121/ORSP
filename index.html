@@ -8,21 +8,84 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
+<body class="welcome-page">
+
+  <div class="welcome-banner">
+    <img src="images/tamiu-clock.png"
+         alt="TAMIU Campus at Sunset" />
+  </div>
+
   <main class="welcome-container">
-    <h1>Welcome</h1>
-    <h2>Select Your Role</h2>
+
+    <img src="images/tamiu-logo.png"
+         alt="Texas A&M International University"
+         class="welcome-logo" />
+
+    <h1>Welcome to the ORSP Grant Submission Portal</h1>
+
+    <p class="welcome-subtitle">
+      Office of Research and Sponsored Projects
+    </p>
+
+    <div class="gold-divider"></div>
+
+    <h2>Select your role to get started.</h2>
+
     <div class="welcome-buttons">
-      <button type="button" class="btn-primary" id="orsp-role-btn">ORSP Officer</button>
-      <button type="button" class="btn-primary" id="grant-writer-role-btn">Grant Writer</button>
+
+      <button type="button" class="btn-primary role-card" id="orsp-role-btn">
+
+        <span class="role-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.5"
+               aria-hidden="true">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+
+        <span class="role-title">ORSP Officer</span>
+
+        <span class="role-description">
+          Review and manage grant submissions.
+        </span>
+
+        <span class="role-continue">Continue </span>
+
+      </button>
+
+      <button type="button" class="btn-primary role-card" id="grant-writer-role-btn">
+
+        <span class="role-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.5"
+               aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M8 13h8M8 17h8"/>
+          </svg>
+        </span>
+
+        <span class="role-title">Grant Writer</span>
+
+        <span class="role-description">
+          Prepare and submit grant proposals.
+        </span>
+
+        <span class="role-continue">Continue </span>
+
+      </button>
+
     </div>
+
   </main>
 
   <footer>
-    <p>© 2026 University Research Portal</p>
+    <p>© ORSP Grant Submission Portal</p>
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 
 </html>
