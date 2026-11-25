@@ -738,9 +738,20 @@ body.compact-view .subpage-back-bar {
   color: #333;
 }
 
-.status-in_review { background: #fff3cd; color: #7a5d00; }
-.status-approved { background: #d4edda; color: #155724; }
-.status-revisions_requested { background: #f8d7da; color: #721c24; }
+.status-in_review {
+  background: #fff3cd;
+  color: #7a5d00;
+}
+
+.status-approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-revisions_requested {
+  background: #f8d7da;
+  color: #721c24;
+}
 
 /* ===================================================================
    Layout for the dashboard pages (top bar, sections, tables)
@@ -987,13 +998,31 @@ body.compact-view .subpage-back-bar {
   margin-top: 0;
 }
 
-.accept-btn { background: #2e7d32; }
-.accept-btn:hover { background: #1b5e20; }
-.reject-btn { background: #c62828; }
-.reject-btn:hover { background: #8e0000; }
+.accept-btn {
+  background: #2e7d32;
+}
 
-.status-submitted { background: #e3ecf8; color: #1f4e8c; }
-.status-rejected { background: #f8d7da; color: #721c24; }
+.accept-btn:hover {
+  background: #1b5e20;
+}
+
+.reject-btn {
+  background: #c62828;
+}
+
+.reject-btn:hover {
+  background: #8e0000;
+}
+
+.status-submitted {
+  background: #e3ecf8;
+  color: #1f4e8c;
+}
+
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
 
 /* ===== Send to ORSP (Fill Out Template page) ===== */
 .send-section {
@@ -1100,11 +1129,22 @@ body.compact-view .subpage-back-bar {
   white-space: pre-wrap;
 }
 
-.notification-approved { border-left-color: #2e7d32; }
+.notification-approved {
+  border-left-color: #2e7d32;
+}
+
 .notification-rejected,
-.notification-revisions_requested { border-left-color: #c62828; }
-.notification-in_review { border-left-color: #f9a825; }
-.notification-submitted { border-left-color: #1f4e8c; }
+.notification-revisions_requested {
+  border-left-color: #c62828;
+}
+
+.notification-in_review {
+  border-left-color: #f9a825;
+}
+
+.notification-submitted {
+  border-left-color: #1f4e8c;
+}
 
 .notification-toast {
   position: fixed;
@@ -1129,8 +1169,15 @@ body.compact-view .subpage-back-bar {
 }
 
 @keyframes toast-in {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* ===================================================================
@@ -1490,9 +1537,20 @@ body.compact-view .subpage-back-bar {
   color: #555;
 }
 
-.account-pending { background: #fff3cd; color: #7a5d00; }
-.account-approved { background: #d4edda; color: #155724; }
-.account-denied { background: #f8d7da; color: #721c24; }
+.account-pending {
+  background: #fff3cd;
+  color: #7a5d00;
+}
+
+.account-approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.account-denied {
+  background: #f8d7da;
+  color: #721c24;
+}
 
 .accounts-page .accounts-back {
   width: auto;
@@ -1599,16 +1657,46 @@ body.compact-view .subpage-back-bar {
 }
 
 /* ===== Submission status badges ===== */
-.status-SUBMITTED_TO_ORSP { background: #e3ecf8; color: #1f4e8c; }
-.status-UNDER_REVIEW { background: #fff3cd; color: #7a5d00; }
-.status-APPROVED { background: #d4edda; color: #155724; }
-.status-REVISION_REQUESTED { background: #f8d7da; color: #721c24; }
-.status-DRAFT { background: #eee; color: #444; }
+.status-SUBMITTED_TO_ORSP {
+  background: #e3ecf8;
+  color: #1f4e8c;
+}
 
-.notification-APPROVED { border-left-color: #2e7d32; }
-.notification-REVISION_REQUESTED { border-left-color: #c62828; }
-.notification-UNDER_REVIEW { border-left-color: #f9a825; }
-.notification-SUBMITTED_TO_ORSP { border-left-color: #1f4e8c; }
+.status-UNDER_REVIEW {
+  background: #fff3cd;
+  color: #7a5d00;
+}
+
+.status-APPROVED {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-REVISION_REQUESTED {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-DRAFT {
+  background: #eee;
+  color: #444;
+}
+
+.notification-APPROVED {
+  border-left-color: #2e7d32;
+}
+
+.notification-REVISION_REQUESTED {
+  border-left-color: #c62828;
+}
+
+.notification-UNDER_REVIEW {
+  border-left-color: #f9a825;
+}
+
+.notification-SUBMITTED_TO_ORSP {
+  border-left-color: #1f4e8c;
+}
 
 .feedback-cell {
   max-width: 280px;
@@ -1972,17 +2060,37 @@ mark.orsp-changed-field {
   background: #f3f4f6;
 }
 
-.kpi-amber { border-top: 4px solid #d97706 !important; }
-.kpi-amber .kpi-icon-badge { background: #fef3c7; }
+.kpi-amber {
+  border-top: 4px solid #d97706 !important;
+}
 
-.kpi-emerald { border-top: 4px solid #059669 !important; }
-.kpi-emerald .kpi-icon-badge { background: #d1fae5; }
+.kpi-amber .kpi-icon-badge {
+  background: #fef3c7;
+}
 
-.kpi-maroon { border-top: 4px solid #8b0029 !important; }
-.kpi-maroon .kpi-icon-badge { background: #fce7f3; }
+.kpi-emerald {
+  border-top: 4px solid #059669 !important;
+}
 
-.kpi-indigo { border-top: 4px solid #4f46e5 !important; }
-.kpi-indigo .kpi-icon-badge { background: #e0e7ff; }
+.kpi-emerald .kpi-icon-badge {
+  background: #d1fae5;
+}
+
+.kpi-maroon {
+  border-top: 4px solid #8b0029 !important;
+}
+
+.kpi-maroon .kpi-icon-badge {
+  background: #fce7f3;
+}
+
+.kpi-indigo {
+  border-top: 4px solid #4f46e5 !important;
+}
+
+.kpi-indigo .kpi-icon-badge {
+  background: #e0e7ff;
+}
 
 .kpi-caption {
   font-size: 0.78rem;
@@ -2036,9 +2144,17 @@ mark.orsp-changed-field {
   margin-right: 5px;
 }
 
-.dot-approved { background: #10b981; }
-.dot-pending { background: #f59e0b; }
-.dot-revision { background: #ef4444; }
+.dot-approved {
+  background: #10b981;
+}
+
+.dot-pending {
+  background: #f59e0b;
+}
+
+.dot-revision {
+  background: #ef4444;
+}
 
 .pipeline-track {
   height: 11px;
@@ -2053,9 +2169,17 @@ mark.orsp-changed-field {
   transition: width 0.4s ease;
 }
 
-.seg-approved { background: #10b981; }
-.seg-pending { background: #f59e0b; }
-.seg-revision { background: #ef4444; }
+.seg-approved {
+  background: #10b981;
+}
+
+.seg-pending {
+  background: #f59e0b;
+}
+
+.seg-revision {
+  background: #ef4444;
+}
 
 /* Quick Action Cards */
 .orsp-quick-actions .quick-card {
@@ -2538,6 +2662,7 @@ body.auth-portal-page {
 }
 
 @media (max-width: 600px) {
+
   .auth-card,
   .auth-card.auth-card-wide {
     padding: 28px 20px 24px;
@@ -2554,7 +2679,7 @@ body.auth-portal-page {
 }
 
 /* ===== ORSP UPLOAD FORM & SECTION OVERFLOW FIXES ===== */
-.upload-meta-grid > div {
+.upload-meta-grid>div {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -3163,171 +3288,172 @@ body.dark-mode .template-preview {
 
 /* Background and page layout */
 body.login-page {
-    background: #f3f0ee;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 20px;
+  background: #f3f0ee;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
 }
 
 /* White login card */
 .login-page .create-container {
-    background: #ffffff;
-    width: 100%;
-    max-width: 420px;
-    padding: 40px;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
 }
 
 /* Welcome Back heading */
 .login-page .create-container h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #252525;
-    text-align: center;
-    margin-bottom: 6px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #252525;
+  text-align: center;
+  margin-bottom: 6px;
 }
 
 /* Subtitle */
 .login-page .login-subtitle {
-    color: #777777;
-    font-size: 0.95rem;
-    text-align: center;
-    margin-bottom: 28px;
+  color: #777777;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 28px;
 }
 
 /* Login form */
 .login-page .create-form {
-    width: 100%;
-    text-align: left;
+  width: 100%;
+  text-align: left;
 }
 
 /* Labels */
 .login-page .create-form label {
-    display: block;
-    margin-top: 16px;
-    margin-bottom: 7px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #333333;
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333333;
 }
 
 /* Email and password fields */
 .login-page .create-form input {
-    width: 100%;
-    height: 48px;
-    padding: 12px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    background: #ffffff;
-    font-size: 0.95rem;
-    font-family: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 /* Input focus effect */
 .login-page .create-form input:focus {
-    outline: none;
-    border-color: #890606;
-    box-shadow: 0 0 0 3px rgba(137, 6, 6, 0.12);
+  outline: none;
+  border-color: #890606;
+  box-shadow: 0 0 0 3px rgba(137, 6, 6, 0.12);
 }
 
 /* Forgot password */
 .login-page .forgot {
-    text-align: right;
-    color: #890606;
-    font-size: 0.85rem;
-    margin-top: 10px;
-    margin-bottom: 20px;
+  text-align: right;
+  color: #890606;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  margin-bottom: 20px;
 }
 
 /* Login button */
 .login-page .login-btn {
-    width: 100%;
-    background: #890606;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 13px 20px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 0;
-    transition: background 0.2s, transform 0.2s;
+  width: 100%;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .login-page .login-btn:hover {
-    background: #6a0000;
-    transform: translateY(-1px);
+  background: #6a0000;
+  transform: translateY(-1px);
 }
 
 /* Back button */
 .login-page .back-btn {
-    width: 100%;
-    background: #ffffff;
-    color: #555555;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    padding: 13px 20px;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: background 0.2s;
+  width: 100%;
+  background: #ffffff;
+  color: #555555;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s;
 }
 
 .login-page .back-btn:hover {
-    background: #f5f5f5;
+  background: #f5f5f5;
 }
 
 /* Footer */
 .login-page footer {
-    margin-top: 24px;
-    text-align: center;
-    color: #777777;
-    font-size: 0.85rem;
+  margin-top: 24px;
+  text-align: center;
+  color: #777777;
+  font-size: 0.85rem;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 480px) {
-    .login-page .create-container {
-        padding: 28px 22px;
-    }
+  .login-page .create-container {
+    padding: 28px 22px;
+  }
 
-    .login-page .create-container h2 {
-        font-size: 1.7rem;
-    }
+  .login-page .create-container h2 {
+    font-size: 1.7rem;
+  }
 }
 
 /* Login page background image with maroon gradient */
 body.login-page {
-    background-image: linear-gradient(135deg, rgba(128, 0, 0, 0.45), rgba(128, 0, 0, 0.05), rgba(128, 0, 0, 0.40)), url("Images/login-background.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+  background-image: linear-gradient(135deg, rgba(128, 0, 0, 0.45), rgba(128, 0, 0, 0.05), rgba(128, 0, 0, 0.40)), url("Images/login-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 /* Copyright text in bottom-right corner */
 .login-page footer {
-    position: fixed;
-    bottom: 20px;
-    left: 30px;
-    margin-top: 0;
-    text-align: right;
-    color: black;
-    font-size: 0.85rem;
+  position: fixed;
+  bottom: 20px;
+  left: 30px;
+  margin-top: 0;
+  text-align: right;
+  color: black;
+  font-size: 0.85rem;
 }
+
 /* TAMIU university logo */
 .login-page .login-logo {
-    width: 100px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto 15px;
+  width: 100px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 15px;
 }
 
 /* ==========================================
@@ -3336,138 +3462,138 @@ body.login-page {
 
 /* Overall page layout */
 body.welcome-page {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100vh;
-    background: #65132e;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: #65132e;
 }
 
 /* University photograph banner */
 .welcome-page .welcome-banner {
-    width: 100%;
-    height: 550px;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    flex-shrink: 0;
+  width: 100%;
+  height: 550px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 /* TAMIU campus sunset photograph */
 .welcome-page .welcome-banner img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 68%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
 }
 
 /* Main maroon welcoming section */
 .welcome-page .welcome-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 40px 30px 50px;
-    text-align: center;
-    background: #65132e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 40px 30px 50px;
+  text-align: center;
+  background: #65132e;
 }
 
 /* University logo */
 .welcome-page .welcome-logo {
-    width: 110px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto 20px;
-    padding: 10px;
-    background: #ffffff;
-    border-radius: 12px;
+  width: 110px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
 }
 
 /* Welcome heading */
 .welcome-page .welcome-container h1 {
-    color: #ffffff;
-    font-size: 2rem;
-    font-weight: 700;
-    margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 10px;
 }
 
 /* Department name */
 .welcome-page .welcome-subtitle {
-    color: #ead6dc;
-    font-size: 1rem;
-    margin-bottom: 10px;
+  color: #ead6dc;
+  font-size: 1rem;
+  margin-bottom: 10px;
 }
 
 /* Gold divider */
 .welcome-page .gold-divider {
-    width: 80px;
-    height: 3px;
-    background: #b5a16b;
-    border-radius: 5px;
-    margin: 20px auto 25px;
+  width: 80px;
+  height: 3px;
+  background: #b5a16b;
+  border-radius: 5px;
+  margin: 20px auto 25px;
 }
 
 /* Website purpose */
 .welcome-page .welcome-purpose {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 /* Purpose heading */
 .welcome-page .purpose-heading {
-    color: #ffffff;
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.6;
-    margin-bottom: 15px;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 15px;
 }
 
 /* Purpose description */
 .welcome-page .purpose-description {
-    color: #ead6dc;
-    font-size: 1rem;
-    line-height: 1.8;
+  color: #ead6dc;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 /* Copyright footer */
 .welcome-page footer {
-    position: static;
-    width: 100%;
-    padding: 20px;
-    margin: 0;
-    text-align: center;
-    background: #65132e;
-    color: #ffffff;
-    font-size: 0.85rem;
+  position: static;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  background: #65132e;
+  color: #ffffff;
+  font-size: 0.85rem;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
-    .welcome-page .welcome-banner {
-        height: 220px;
-    }
+  .welcome-page .welcome-banner {
+    height: 220px;
+  }
 
-    .welcome-page .welcome-container {
-        padding: 30px 20px;
-    }
+  .welcome-page .welcome-container {
+    padding: 30px 20px;
+  }
 
-    .welcome-page .welcome-container h1 {
-        font-size: 1.5rem;
-    }
+  .welcome-page .welcome-container h1 {
+    font-size: 1.5rem;
+  }
 
-    .welcome-page .purpose-heading {
-        font-size: 1rem;
-    }
+  .welcome-page .purpose-heading {
+    font-size: 1rem;
+  }
 
-    .welcome-page .purpose-description {
-        font-size: 0.95rem;
-    }
+  .welcome-page .purpose-description {
+    font-size: 0.95rem;
+  }
 }
 
 /* ==========================================
@@ -3476,828 +3602,826 @@ body.welcome-page {
 
 /* Combined webpage layout */
 body.welcome-page {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  box-sizing: border-box;
 }
 
-.welcome-page > main {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
+.welcome-page>main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 /* Sign-in section background */
 .welcome-page .login-section {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    min-height: 550px;
-    padding: 60px 20px;
-    box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 550px;
+  padding: 60px 20px;
+  box-sizing: border-box;
 
-    background:
-        linear-gradient(
-            rgba(101, 19, 46, 0.25),
-            rgba(101, 19, 46, 0.45)
-        ),
-        url("images/login-background.png");
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* White sign-in card */
 .welcome-page .login-section .create-container {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    margin: 0;
-    padding: 40px;
-    box-sizing: border-box;
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
-    text-align: center;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  text-align: center;
 }
 
 /* Sign-in heading */
 .welcome-page .login-section h2 {
-    color: #65132e;
-    font-size: 2rem;
-    font-weight: 700;
-    margin: 0 0 12px;
+  color: #65132e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 12px;
 }
 
 /* Sign-in subtitle */
 .welcome-page .login-section .login-subtitle {
-    color: #666666;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 30px;
+  color: #666666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
 }
 
 /* Login form layout */
 .welcome-page .login-section .create-form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin: 0;
-    text-align: left;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  text-align: left;
 }
 
 /* Email and password labels */
 .welcome-page .login-section label {
-    color: #333333;
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 8px;
+  color: #333333;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 /* Email and password fields */
 .welcome-page .login-section input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 20px;
-    box-sizing: border-box;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #333333;
-    font-size: 0.95rem;
-    transition: border-color 0.3s, box-shadow 0.3s;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 /* Input field focus animation */
 .welcome-page .login-section input:focus {
-    outline: none;
-    border-color: #65132e;
-    box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+  outline: none;
+  border-color: #65132e;
+  box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
 }
 
 /* Forgot password */
 .welcome-page .login-section .forgot {
-    color: #890606;
-    font-size: 0.85rem;
-    text-align: right;
-    margin: 0 0 25px;
-    cursor: pointer;
+  color: #890606;
+  font-size: 0.85rem;
+  text-align: right;
+  margin: 0 0 25px;
+  cursor: pointer;
 }
 
 .welcome-page .login-section .forgot:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 /* Login button */
 .welcome-page .login-section .login-btn {
-    width: 100%;
-    padding: 14px;
-    margin: 0;
-    background: #890606;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s,
-                box-shadow 0.3s;
+  width: 100%;
+  padding: 14px;
+  margin: 0;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s,
+    box-shadow 0.3s;
 }
 
 /* Login button hover animation */
 .welcome-page .login-section .login-btn:hover {
-    background: #65132e;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+  background: #65132e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
 }
 
 /* Prevent horizontal overflow */
 .welcome-page .welcome-container,
 .welcome-page footer {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
-    .welcome-page .login-section {
-        min-height: auto;
-        padding: 40px 20px;
-    }
+  .welcome-page .login-section {
+    min-height: auto;
+    padding: 40px 20px;
+  }
 
-    .welcome-page .login-section .create-container {
-        padding: 30px 25px;
-    }
+  .welcome-page .login-section .create-container {
+    padding: 30px 25px;
+  }
 }
+
 /* Create account button */
 .welcome-page .login-section .create-account-btn {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 15px 0 0;
-    box-sizing: border-box;
-    background: #ffffff;
-    color: #890606;
-    border: 1.5px solid #890606;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.3s, color 0.3s,
-                transform 0.3s;
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #890606;
+  border: 1.5px solid #890606;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s,
+    transform 0.3s;
 }
 
 /* Create account button hover animation */
 .welcome-page .login-section .create-account-btn:hover {
-    background: #890606;
-    color: #ffffff;
-    transform: translateY(-2px);
+  background: #890606;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
+
 /* =========================================
    RESET PASSWORD PAGE LAYOUT
 ========================================= */
 
 /* Overall webpage layout */
 body.reset-password-page {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    min-height: 100vh;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background: #65132e;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #65132e;
+  box-sizing: border-box;
 }
 
 /* University header */
 .reset-password-page .account-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 30px 20px;
-    margin: 0;
-    background: #65132e;
-    text-align: center;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 30px 20px;
+  margin: 0;
+  background: #65132e;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 /* TAMIU logo */
 .reset-password-page .account-logo {
-    display: block;
-    width: 90px;
-    height: auto;
-    padding: 10px;
-    margin: 0 auto 15px;
-    background: #ffffff;
-    border-radius: 12px;
+  display: block;
+  width: 90px;
+  height: auto;
+  padding: 10px;
+  margin: 0 auto 15px;
+  background: #ffffff;
+  border-radius: 12px;
 }
 
 /* Website title */
 .reset-password-page .account-header h1 {
-    color: #ffffff;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 10px;
 }
 
 /* Office name */
 .reset-password-page .account-header p {
-    color: #ead6dc;
-    font-size: 1rem;
-    margin: 0;
+  color: #ead6dc;
+  font-size: 1rem;
+  margin: 0;
 }
 
 /* Gold decorative divider */
 .reset-password-page .gold-divider {
-    width: 65px;
-    height: 3px;
-    background: #b5a16b;
-    border-radius: 5px;
-    margin: 18px auto;
+  width: 65px;
+  height: 3px;
+  background: #b5a16b;
+  border-radius: 5px;
+  margin: 18px auto;
 }
 
 /* Reset password background section */
 .reset-password-page .reset-password-section {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: none;
-    padding: 50px 20px;
-    margin: 0;
-    box-sizing: border-box;
-    border-radius: 0;
-    box-shadow: none;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 50px 20px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
 
-    background:
-        linear-gradient(
-            rgba(101, 19, 46, 0.25),
-            rgba(101, 19, 46, 0.45)
-        ),
-        url("images/login-background.png");
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* White reset password card */
 .reset-password-page .create-container {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    padding: 40px;
-    margin: 0;
-    box-sizing: border-box;
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
-    text-align: center;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  padding: 40px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  text-align: center;
 }
 
 /* Security lock icon */
 .reset-password-page .security-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 20px;
-    background: #f5e8ec;
-    color: #65132e;
-    border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  background: #f5e8ec;
+  color: #65132e;
+  border-radius: 50%;
 }
 
 /* Reset Password title */
 .reset-password-page .create-container h2 {
-    color: #65132e;
-    font-size: 2rem;
-    font-weight: 700;
-    margin: 0;
+  color: #65132e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
 }
 
 /* Gold divider inside the card */
 .reset-password-page .create-container .gold-divider {
-    width: 50px;
-    margin: 15px auto;
+  width: 50px;
+  margin: 15px auto;
 }
 
 /* Reset password description */
 .reset-password-page .reset-subtitle {
-    color: #666666;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin: 0 0 30px;
+  color: #666666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 30px;
 }
 
 /* Reset password form */
 .reset-password-page .create-form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin: 0;
-    text-align: left;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  text-align: left;
 }
 
 /* Input labels */
 .reset-password-page .create-form label {
-    color: #333333;
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 8px;
+  color: #333333;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 /* Password input fields */
 .reset-password-page .create-form input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 20px;
-    box-sizing: border-box;
-    background: #ffffff;
-    color: #333333;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    transition: border-color 0.3s,
-                box-shadow 0.3s;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s,
+    box-shadow 0.3s;
 }
 
 /* Input field focus effect */
 .reset-password-page .create-form input:focus {
-    outline: none;
-    border-color: #65132e;
-    box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+  outline: none;
+  border-color: #65132e;
+  box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
 }
 
 /* Reset Password button */
 .reset-password-page .btn-primary {
-    width: 100%;
-    padding: 14px;
-    margin: 5px 0 0;
-    box-sizing: border-box;
-    background: #890606;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s,
-                transform 0.3s,
-                box-shadow 0.3s;
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0 0;
+  box-sizing: border-box;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
 }
 
 /* Reset Password button hover */
 .reset-password-page .btn-primary:hover {
-    background: #65132e;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+  background: #65132e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
 }
 
 /* Back to Login button */
 .reset-password-page .back-btn {
-    width: 100%;
-    padding: 14px;
-    margin: 15px 0 0;
-    box-sizing: border-box;
-    background: #ffffff;
-    color: #890606;
-    border: 1.5px solid #890606;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s,
-                color 0.3s,
-                transform 0.3s;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #890606;
+  border: 1.5px solid #890606;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s,
+    color 0.3s,
+    transform 0.3s;
 }
 
 /* Back to Login button hover */
 .reset-password-page .back-btn:hover {
-    background: #890606;
-    color: #ffffff;
-    transform: translateY(-2px);
+  background: #890606;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* Keyboard focus for both buttons */
 .reset-password-page button:focus-visible {
-    outline: 3px solid #b5a16b;
-    outline-offset: 3px;
+  outline: 3px solid #b5a16b;
+  outline-offset: 3px;
 }
 
 /* Website footer */
 .reset-password-page footer {
-    position: static;
-    width: 100%;
-    padding: 20px;
-    margin: 0;
-    box-sizing: border-box;
-    background: #65132e;
-    color: #ffffff;
-    text-align: center;
-    font-size: 0.85rem;
+  position: static;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #65132e;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.85rem;
 }
 
 .reset-password-page footer p {
-    margin: 0;
+  margin: 0;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
 
-    .reset-password-page .account-header {
-        padding: 25px 15px;
-    }
+  .reset-password-page .account-header {
+    padding: 25px 15px;
+  }
 
-    .reset-password-page .account-header h1 {
-        font-size: 1.4rem;
-    }
+  .reset-password-page .account-header h1 {
+    font-size: 1.4rem;
+  }
 
-    .reset-password-page .account-header p {
-        font-size: 0.9rem;
-    }
+  .reset-password-page .account-header p {
+    font-size: 0.9rem;
+  }
 
-    .reset-password-page .reset-password-section {
-        padding: 35px 20px;
-    }
+  .reset-password-page .reset-password-section {
+    padding: 35px 20px;
+  }
 
-    .reset-password-page .create-container {
-        padding: 30px 25px;
-    }
+  .reset-password-page .create-container {
+    padding: 30px 25px;
+  }
 
-    .reset-password-page .create-container h2 {
-        font-size: 1.7rem;
-    }
+  .reset-password-page .create-container h2 {
+    font-size: 1.7rem;
+  }
 }
+
 /* =========================================
    PENDING APPROVAL PAGE LAYOUT
 ========================================= */
 
 /* Overall webpage layout */
 body.pending-approval-page {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    min-height: 100vh;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background: #65132e;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #65132e;
+  box-sizing: border-box;
 }
 
 /* University header */
 .pending-approval-page .account-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 30px 20px;
-    margin: 0;
-    background: #65132e;
-    text-align: center;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 30px 20px;
+  margin: 0;
+  background: #65132e;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 /* TAMIU logo */
 .pending-approval-page .account-logo {
-    display: block;
-    width: 90px;
-    height: auto;
-    padding: 10px;
-    margin: 0 auto 15px;
-    background: #ffffff;
-    border-radius: 12px;
+  display: block;
+  width: 90px;
+  height: auto;
+  padding: 10px;
+  margin: 0 auto 15px;
+  background: #ffffff;
+  border-radius: 12px;
 }
 
 /* Website title */
 .pending-approval-page .account-header h1 {
-    color: #ffffff;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 10px;
 }
 
 /* Office name */
 .pending-approval-page .account-header p {
-    color: #ead6dc;
-    font-size: 1rem;
-    margin: 0;
+  color: #ead6dc;
+  font-size: 1rem;
+  margin: 0;
 }
 
 /* Gold decorative divider */
 .pending-approval-page .gold-divider {
-    width: 65px;
-    height: 3px;
-    background: #b5a16b;
-    border-radius: 5px;
-    margin: 18px auto;
+  width: 65px;
+  height: 3px;
+  background: #b5a16b;
+  border-radius: 5px;
+  margin: 18px auto;
 }
 
 /* Pending approval background section */
 .pending-approval-page .approval-section {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: none;
-    padding: 50px 20px;
-    margin: 0;
-    box-sizing: border-box;
-    border-radius: 0;
-    box-shadow: none;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 50px 20px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
 
-    background:
-        linear-gradient(
-            rgba(101, 19, 46, 0.25),
-            rgba(101, 19, 46, 0.45)
-        ),
-        url("images/login-background.png");
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* White pending approval card */
 .pending-approval-page .approval-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    min-height: 0;
-    padding: 40px;
-    margin: 0;
-    box-sizing: border-box;
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  min-height: 0;
+  padding: 40px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  text-align: center;
 }
 
 /* Successful submission icon */
 .pending-approval-page .submission-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 20px;
-    background: #eaf4ed;
-    color: #36834c;
-    border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: #eaf4ed;
+  color: #36834c;
+  border-radius: 50%;
 }
 
 /* Account Submitted title */
 .pending-approval-page .approval-container h2 {
-    color: #65132e;
-    font-size: 2rem;
-    font-weight: 700;
-    margin: 0;
+  color: #65132e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
 }
 
 /* Gold divider inside the card */
 .pending-approval-page .approval-container .gold-divider {
-    width: 55px;
-    margin: 15px auto 20px;
+  width: 55px;
+  margin: 15px auto 20px;
 }
 
 /* Approval messages */
 .pending-approval-page .approval-message {
-    color: #666666;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin: 0 0 20px;
+  color: #666666;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 20px;
 }
 
 /* Registered user's name */
 .pending-approval-page #pending-account-name {
-    color: #65132e;
-    font-weight: 700;
+  color: #65132e;
+  font-weight: 700;
 }
 
 /* Pending Approval status indicator */
 .pending-approval-page .approval-status {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    margin: 0 auto 20px;
-    background: #fff3d6;
-    color: #946511;
-    border: 1px solid #ecd8a6;
-    border-radius: 30px;
-    font-size: 0.95rem;
-    font-weight: 600;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  margin: 0 auto 20px;
+  background: #fff3d6;
+  color: #946511;
+  border: 1px solid #ecd8a6;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 /* What happens next section */
 .pending-approval-page .approval-process {
-    width: 100%;
-    padding: 25px;
-    margin: 5px 0 25px;
-    box-sizing: border-box;
-    background: #f8f4f5;
-    border: 1px solid #eadfe3;
-    border-radius: 12px;
+  width: 100%;
+  padding: 25px;
+  margin: 5px 0 25px;
+  box-sizing: border-box;
+  background: #f8f4f5;
+  border: 1px solid #eadfe3;
+  border-radius: 12px;
 }
 
 /* What happens next title */
 .pending-approval-page .approval-process h3 {
-    color: #65132e;
-    font-size: 1.15rem;
-    font-weight: 700;
-    text-align: center;
-    margin: 0 0 20px;
+  color: #65132e;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 20px;
 }
 
 /* Individual approval stages */
 .pending-approval-page .approval-step {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  text-align: left;
 }
 
 /* Divider between approval stages */
 .pending-approval-page .approval-step:not(:last-child) {
-    border-bottom: 1px solid #e5dce0;
+  border-bottom: 1px solid #e5dce0;
 }
 
 /* General approval step icon */
 .pending-approval-page .step-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 45px;
-    height: 45px;
-    flex-shrink: 0;
-    border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 
 /* Account submitted icon */
 .pending-approval-page .step-icon.completed {
-    background: #eaf4ed;
-    color: #36834c;
+  background: #eaf4ed;
+  color: #36834c;
 }
 
 /* ORSP review icon */
 .pending-approval-page .step-icon.pending {
-    background: #fff3d6;
-    color: #946511;
+  background: #fff3d6;
+  color: #946511;
 }
 
 /* Dashboard access icon */
 .pending-approval-page .step-icon.locked {
-    background: #e9e9e9;
-    color: #777777;
+  background: #e9e9e9;
+  color: #777777;
 }
 
 /* Approval step text container */
 .pending-approval-page .step-content {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 /* Approval step titles */
 .pending-approval-page .step-content h4 {
-    color: #333333;
-    font-size: 1rem;
-    font-weight: 600;
-    margin: 0 0 5px;
+  color: #333333;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 5px;
 }
 
 /* Approval step descriptions */
 .pending-approval-page .step-content p {
-    color: #666666;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin: 0;
+  color: #666666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
 }
 
 /* Back to Login button */
 .pending-approval-page .back-btn {
-    width: 100%;
-    padding: 14px;
-    margin: 0;
-    box-sizing: border-box;
-    background: #890606;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s,
-                transform 0.3s,
-                box-shadow 0.3s;
+  width: 100%;
+  padding: 14px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
 }
 
 /* Back to Login button hover */
 .pending-approval-page .back-btn:hover {
-    background: #65132e;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+  background: #65132e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
 }
 
 /* Keyboard focus effect */
 .pending-approval-page .back-btn:focus-visible {
-    outline: 3px solid #b5a16b;
-    outline-offset: 3px;
+  outline: 3px solid #b5a16b;
+  outline-offset: 3px;
 }
 
 /* Website footer */
 .pending-approval-page footer {
-    position: static;
-    width: 100%;
-    padding: 20px;
-    margin: 0;
-    box-sizing: border-box;
-    background: #65132e;
-    color: #ffffff;
-    text-align: center;
-    font-size: 0.85rem;
+  position: static;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #65132e;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.85rem;
 }
 
 .pending-approval-page footer p {
-    margin: 0;
+  margin: 0;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
 
-    .pending-approval-page .account-header {
-        padding: 25px 15px;
-    }
+  .pending-approval-page .account-header {
+    padding: 25px 15px;
+  }
 
-    .pending-approval-page .account-header h1 {
-        font-size: 1.4rem;
-    }
+  .pending-approval-page .account-header h1 {
+    font-size: 1.4rem;
+  }
 
-    .pending-approval-page .account-header p {
-        font-size: 0.9rem;
-    }
+  .pending-approval-page .account-header p {
+    font-size: 0.9rem;
+  }
 
-    .pending-approval-page .approval-section {
-        padding: 35px 20px;
-    }
+  .pending-approval-page .approval-section {
+    padding: 35px 20px;
+  }
 
-    .pending-approval-page .approval-container {
-        padding: 30px 20px;
-    }
+  .pending-approval-page .approval-container {
+    padding: 30px 20px;
+  }
 
-    .pending-approval-page .approval-container h2 {
-        font-size: 1.7rem;
-    }
+  .pending-approval-page .approval-container h2 {
+    font-size: 1.7rem;
+  }
 
-    .pending-approval-page .approval-process {
-        padding: 15px;
-    }
+  .pending-approval-page .approval-process {
+    padding: 15px;
+  }
 
-    .pending-approval-page .approval-step {
-        gap: 10px;
-    }
+  .pending-approval-page .approval-step {
+    gap: 10px;
+  }
 
-    .pending-approval-page .approval-message {
-        font-size: 0.95rem;
-    }
+  .pending-approval-page .approval-message {
+    font-size: 0.95rem;
+  }
 }
+
 /* ==================================================
    CREATE ACCOUNT PAGE
 ================================================== */
 
 body.create-account-page {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    min-height: 100vh;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 
@@ -4306,34 +4430,34 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .account-header {
-    background-color: #65132e;
-    color: white;
-    text-align: center;
-    padding: 30px 20px;
-    width: 100%;
-    box-sizing: border-box;
+  background-color: #65132e;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .create-account-page .account-logo {
-    display: block;
-    width: 90px;
-    height: auto;
-    background-color: white;
-    padding: 10px;
-    border-radius: 12px;
-    margin: 0 auto 15px;
+  display: block;
+  width: 90px;
+  height: auto;
+  background-color: white;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 0 auto 15px;
 }
 
 .create-account-page .account-header h1 {
-    font-size: 1.8rem;
-    color: white;
-    margin: 0 0 10px;
+  font-size: 1.8rem;
+  color: white;
+  margin: 0 0 10px;
 }
 
 .create-account-page .account-header p {
-    font-size: 1rem;
-    color: #ead6dc;
-    margin: 0;
+  font-size: 1rem;
+  color: #ead6dc;
+  margin: 0;
 }
 
 
@@ -4342,11 +4466,11 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .gold-divider {
-    width: 65px;
-    height: 3px;
-    background-color: #b5a16b;
-    border-radius: 5px;
-    margin: 18px auto;
+  width: 65px;
+  height: 3px;
+  background-color: #b5a16b;
+  border-radius: 5px;
+  margin: 18px auto;
 }
 
 
@@ -4355,30 +4479,28 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .registration-section {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 50px 20px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 50px 20px;
 
-    background:
-        linear-gradient(
-            rgba(101, 19, 46, 0.25),
-            rgba(101, 19, 46, 0.45)
-        ),
-        url("images/login-background.png");
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
-    border-radius: 0;
-    box-shadow: none;
-    box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
 }
 
 
@@ -4387,18 +4509,18 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .create-container {
-    width: 100%;
-    max-width: 740px;
-    margin: 0;
-    padding: 40px;
+  width: 100%;
+  max-width: 740px;
+  margin: 0;
+  padding: 40px;
 
-    background-color: white;
-    border-radius: 20px;
+  background-color: white;
+  border-radius: 20px;
 
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
 
-    text-align: center;
-    box-sizing: border-box;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 
@@ -4407,18 +4529,18 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .registration-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    width: 70px;
-    height: 70px;
+  width: 70px;
+  height: 70px;
 
-    background-color: #f5e8ec;
-    color: #65132e;
+  background-color: #f5e8ec;
+  color: #65132e;
 
-    border-radius: 50%;
-    margin: 0 auto 20px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
 }
 
 
@@ -4427,17 +4549,17 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .create-container h2 {
-    color: #65132e;
-    font-size: 2rem;
-    margin: 0;
+  color: #65132e;
+  font-size: 2rem;
+  margin: 0;
 }
 
 .create-account-page .registration-subtitle {
-    color: #666666;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin: 0 auto 30px;
-    max-width: 500px;
+  color: #666666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 auto 30px;
+  max-width: 500px;
 }
 
 
@@ -4446,16 +4568,16 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .create-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 
-    width: 100%;
-    margin: 0;
-    padding: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 
-    text-align: left;
-    box-sizing: border-box;
+  text-align: left;
+  box-sizing: border-box;
 }
 
 
@@ -4464,18 +4586,18 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .form-section-title {
-    color: #65132e;
-    font-size: 1.1rem;
-    font-weight: 600;
+  color: #65132e;
+  font-size: 1.1rem;
+  font-weight: 600;
 
-    margin: 25px 0 20px;
-    padding-bottom: 10px;
+  margin: 25px 0 20px;
+  padding-bottom: 10px;
 
-    border-bottom: 1px solid #e5dce0;
+  border-bottom: 1px solid #e5dce0;
 }
 
 .create-account-page .form-section-title:first-child {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 
@@ -4484,34 +4606,34 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .registration-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
 }
 
 
 /* Individual form fields */
 
 .create-account-page .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
 
 /* Fields that occupy both columns */
 
 .create-account-page .form-field.full-width {
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
 }
 
 
 /* Preserve hidden conditional fields */
 
 .create-account-page [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 
@@ -4520,13 +4642,13 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .create-form label {
-    color: #333333;
-    font-size: 0.9rem;
-    font-weight: 600;
+  color: #333333;
+  font-size: 0.9rem;
+  font-weight: 600;
 
-    display: block;
-    margin: 0;
-    text-align: left;
+  display: block;
+  margin: 0;
+  text-align: left;
 }
 
 
@@ -4536,44 +4658,44 @@ body.create-account-page {
 
 .create-account-page .create-form input,
 .create-account-page .create-form select {
-    display: block;
+  display: block;
 
-    width: 100%;
-    min-width: 0;
-    min-height: 46px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
 
-    padding: 12px 14px;
-    margin: 0;
+  padding: 12px 14px;
+  margin: 0;
 
-    background-color: white;
-    color: #333333;
+  background-color: white;
+  color: #333333;
 
-    border: 1px solid #cccccc;
-    border-radius: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
 
-    font-family: inherit;
-    font-size: 0.9rem;
+  font-family: inherit;
+  font-size: 0.9rem;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 
 /* Input placeholder text */
 
 .create-account-page .create-form input::placeholder {
-    color: #888888;
+  color: #888888;
 }
 
 
 /* Dropdown menus */
 
 .create-account-page .create-form select {
-    cursor: pointer;
-    padding-right: 25px;
+  cursor: pointer;
+  padding-right: 25px;
 }
 
 
@@ -4581,9 +4703,9 @@ body.create-account-page {
 
 .create-account-page .create-form input:focus,
 .create-account-page .create-form select:focus {
-    outline: none;
-    border-color: #65132e;
-    box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+  outline: none;
+  border-color: #65132e;
+  box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
 }
 
 
@@ -4592,29 +4714,29 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .registration-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 
-    background-color: #f8f4f5;
-    color: #65132e;
+  background-color: #f8f4f5;
+  color: #65132e;
 
-    padding: 15px;
-    margin-top: 20px;
+  padding: 15px;
+  margin-top: 20px;
 
-    border: 1px solid #ead6dc;
-    border-radius: 8px;
+  border: 1px solid #ead6dc;
+  border-radius: 8px;
 }
 
 .create-account-page .registration-notice svg {
-    flex-shrink: 0;
-    margin-top: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .create-account-page .registration-notice p {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
 
@@ -4623,38 +4745,38 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .btn-primary {
-    display: block;
+  display: block;
 
-    width: 100%;
-    padding: 14px;
-    margin: 30px 0 0;
+  width: 100%;
+  padding: 14px;
+  margin: 30px 0 0;
 
-    background-color: #890606;
-    color: white;
+  background-color: #890606;
+  color: white;
 
-    border: 2px solid #890606;
-    border-radius: 8px;
+  border: 2px solid #890606;
+  border-radius: 8px;
 
-    font-size: 1rem;
-    font-weight: 600;
-    text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
 
-    cursor: pointer;
-    box-sizing: border-box;
+  cursor: pointer;
+  box-sizing: border-box;
 
-    transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .create-account-page .btn-primary:hover {
-    background-color: #65132e;
-    border-color: #65132e;
+  background-color: #65132e;
+  border-color: #65132e;
 
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(101, 19, 46, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(101, 19, 46, 0.2);
 }
 
 
@@ -4663,38 +4785,38 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .back-btn {
-    display: block;
+  display: block;
 
-    width: 100%;
-    padding: 14px;
-    margin: 12px 0 0;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0 0;
 
-    background-color: transparent;
-    color: #890606;
+  background-color: transparent;
+  color: #890606;
 
-    border: 2px solid #890606;
-    border-radius: 8px;
+  border: 2px solid #890606;
+  border-radius: 8px;
 
-    font-size: 1rem;
-    font-weight: 600;
-    text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
 
-    cursor: pointer;
-    box-sizing: border-box;
+  cursor: pointer;
+  box-sizing: border-box;
 
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .create-account-page .back-btn:hover {
-    background-color: #890606;
-    color: white;
+  background-color: #890606;
+  color: white;
 
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(101, 19, 46, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(101, 19, 46, 0.2);
 }
 
 
@@ -4702,8 +4824,8 @@ body.create-account-page {
 
 .create-account-page .btn-primary:focus-visible,
 .create-account-page .back-btn:focus-visible {
-    outline: 3px solid #b5a16b;
-    outline-offset: 3px;
+  outline: 3px solid #b5a16b;
+  outline-offset: 3px;
 }
 
 
@@ -4712,12 +4834,12 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page .registration-login-note {
-    color: #666666;
-    font-size: 0.85rem;
-    line-height: 1.5;
+  color: #666666;
+  font-size: 0.85rem;
+  line-height: 1.5;
 
-    text-align: center;
-    margin: 20px 0 0;
+  text-align: center;
+  margin: 20px 0 0;
 }
 
 
@@ -4726,23 +4848,23 @@ body.create-account-page {
 ================================================== */
 
 .create-account-page footer {
-    position: static;
+  position: static;
 
-    width: 100%;
-    margin: 0;
-    padding: 20px;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
 
-    background-color: #65132e;
-    color: white;
+  background-color: #65132e;
+  color: white;
 
-    font-size: 0.85rem;
-    text-align: center;
+  font-size: 0.85rem;
+  text-align: center;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .create-account-page footer p {
-    margin: 0;
+  margin: 0;
 }
 
 
@@ -4752,42 +4874,42 @@ body.create-account-page {
 
 @media (max-width: 600px) {
 
-    .create-account-page .account-header {
-        padding: 25px 15px;
-    }
+  .create-account-page .account-header {
+    padding: 25px 15px;
+  }
 
-    .create-account-page .account-header h1 {
-        font-size: 1.4rem;
-    }
+  .create-account-page .account-header h1 {
+    font-size: 1.4rem;
+  }
 
-    .create-account-page .account-header p {
-        font-size: 0.9rem;
-    }
+  .create-account-page .account-header p {
+    font-size: 0.9rem;
+  }
 
-    .create-account-page .registration-section {
-        padding: 35px 20px;
-    }
+  .create-account-page .registration-section {
+    padding: 35px 20px;
+  }
 
-    .create-account-page .create-container {
-        padding: 30px 25px;
-    }
+  .create-account-page .create-container {
+    padding: 30px 25px;
+  }
 
-    .create-account-page .create-container h2 {
-        font-size: 1.7rem;
-    }
+  .create-account-page .create-container h2 {
+    font-size: 1.7rem;
+  }
 
-    .create-account-page .registration-subtitle {
-        font-size: 0.9rem;
-    }
+  .create-account-page .registration-subtitle {
+    font-size: 0.9rem;
+  }
 
-    .create-account-page .registration-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
+  .create-account-page .registration-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 
-    .create-account-page .form-section-title {
-        font-size: 1rem;
-    }
+  .create-account-page .form-section-title {
+    font-size: 1rem;
+  }
 
 }
 
@@ -4796,16 +4918,21 @@ body.create-account-page {
 
 @media (prefers-reduced-motion: reduce) {
 
-    .create-account-page .btn-primary,
-    .create-account-page .back-btn,
-    .create-account-page .create-form input,
-    .create-account-page .create-form select {
-        transition: none;
-    }
+  .create-account-page .btn-primary,
+  .create-account-page .back-btn,
+  .create-account-page .create-form input,
+  .create-account-page .create-form select {
+    transition: none;
+  }
 
-    .create-account-page .btn-primary:hover,
-    .create-account-page .back-btn:hover {
-        transform: none;
-    }
+  .create-account-page .btn-primary:hover,
+  .create-account-page .back-btn:hover {
+    transform: none;
+  }
 
+}
+
+/* Keep the "Forgot password?" link in Vanessa's maroon instead of default link blue */
+.forgot a {
+  color: inherit;
 }

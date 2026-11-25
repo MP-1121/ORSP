@@ -407,7 +407,7 @@ accountRequestList?.addEventListener("click", async (event) => {
   }
 });
 
-// Login Form
+// Login Form (welcome page): the server figures out the role from the email
 const loginForm = document.getElementById("login-form");
 
 loginForm?.addEventListener("submit", async (event) => {
@@ -415,35 +415,16 @@ loginForm?.addEventListener("submit", async (event) => {
 
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
-  const selectedRole = localStorage.getItem("selectedRole");
 
   if (!email || !password) {
     alert("Please enter your email and password.");
     return;
   }
 
-  if (!selectedRole) {
-    alert("Please select your role before logging in.");
-    window.location.href = "index.html";
-    return;
-  }
-
-  let loginEndpoint;
-  if (selectedRole === "Grant Writer") {
-    loginEndpoint = "http://localhost:3000/api/GrantWriter/login";
-  } else if (selectedRole === "ORSP Officer") {
-    loginEndpoint = "http://localhost:3000/api/ORSP/login";
-  } else {
-    alert("Invalid role selected.");
-    return;
-  }
-
   try {
-    const response = await fetch(loginEndpoint, {
+    const response = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
     });
 
@@ -452,11 +433,15 @@ loginForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to log in.");
     }
 
+    // The server says "ORSPMember" / "GrantWriter"; the rest of the site uses these labels
+    const roleLabel = data.user.role === "ORSPMember" ? "ORSP Officer" : "Grant Writer";
+
     localStorage.setItem("authToken", data.token);
     localStorage.setItem("currentUser", JSON.stringify(data.user));
-    localStorage.setItem("userRole", selectedRole);
+    localStorage.setItem("userRole", roleLabel);
+    localStorage.setItem("selectedRole", roleLabel);
 
-    window.location.href = selectedRole === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
+    window.location.href = roleLabel === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
   } catch (error) {
     console.error("Login error:", error);
     alert(error.message);
@@ -1968,15 +1953,15 @@ sendToOrspBtn?.addEventListener("click", async () => {
 
     const request = resubmitId
       ? {
-          url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
-          method: "PUT",
-          body: { title, project, formData: { ...currentTemplate.defaults, ...answers } }
-        }
+        url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
+        method: "PUT",
+        body: { title, project, formData: { ...currentTemplate.defaults, ...answers } }
+      }
       : {
-          url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
-          method: "POST",
-          body: { ...answers, title, project, fundingAgency, description }
-        };
+        url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
+        method: "POST",
+        body: { ...answers, title, project, fundingAgency, description }
+      };
 
     const response = await fetch(request.url, {
       method: request.method,
@@ -2094,8 +2079,8 @@ function getNotificationPanel() {
 
     document.addEventListener("click", (event) => {
       if (!notificationPanel.hidden &&
-          !notificationPanel.contains(event.target) &&
-          !event.target.closest(".nav-btn")) {
+        !notificationPanel.contains(event.target) &&
+        !event.target.closest(".nav-btn")) {
         notificationPanel.hidden = true;
       }
     });
