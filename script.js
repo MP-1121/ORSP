@@ -170,18 +170,19 @@ createAccountForm?.addEventListener("submit", async (event) => {
 
 // Create Account: toggle Department + College fields for Grant Writers only
 const roleSelect = document.getElementById("role");
-const grantWriterFields = document.getElementById("grant-writer-fields");
+// Vanessa's design keeps each field in its own grid cell, so hide them one by one
+const grantWriterFields = document.querySelectorAll("#department-field, #college-field");
 
 function updateRoleFields() {
   const isOrsp = roleSelect.value === "ORSP Officer";
-  if (grantWriterFields) grantWriterFields.hidden = isOrsp;
+  grantWriterFields.forEach((field) => { field.hidden = isOrsp; });
   const deptInput = document.getElementById("department");
   const collegeSelect = document.getElementById("college");
   if (deptInput) deptInput.required = !isOrsp;
   if (collegeSelect) collegeSelect.required = !isOrsp;
 }
 
-if (roleSelect && grantWriterFields) {
+if (roleSelect && grantWriterFields.length) {
   const pickedRole = localStorage.getItem("selectedRole");
   if (pickedRole) roleSelect.value = pickedRole;
   updateRoleFields();
