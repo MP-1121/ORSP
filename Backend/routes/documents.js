@@ -3,8 +3,13 @@ const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
 const mammoth = require('mammoth');
-const { generateDocument } = require('../services/docxService');
+const multer = require('multer');
+const PizZip = require('pizzip');
+const { generateDocument, extractDocxPlaceholders } = require('../services/docxService');
+const { docxToHtml } = require('../services/templateService');
+const registry = require('../services/dynamicTemplateRegistry');
 const Submission = require('../models/Submission');
+const DynamicTemplate = require('../models/DynamicTemplate');
 const { buildOrspEmail } = require('../utils/mailer');
 const {
   NSF_FACILITIES_DEFAULTS,
@@ -47,9 +52,65 @@ const TEMPLATE_CONFIG = {
   }
 };
 
+// Built-in template first, then a custom template ORSP uploaded (Milestone 5)
 function getConfig(typeKey) {
   if (!typeKey) return null;
-  return TEMPLATE_CONFIG[typeKey.toLowerCase()] || null;
+  const key = String(typeKey).toLowerCase();
+  return TEMPLATE_CONFIG[key] || registry.get(key) || null;
+}
+
+// What to show in tables for a template type
+function templateLabelFor(templateType) {
+  const config = getConfig(templateType);
+  if (config) return config.label;
+  return templateType === 'Uploaded-Document' ? 'Uploaded file' : templateType;
+}
+
+// ===== Milestone 4 helpers: revision history =====
+const ACTIVE_STATUSES = ['SUBMITTED_TO_ORSP', 'UNDER_REVIEW', 'REVISION_REQUESTED'];
+
+function snapshot(data) {
+  return JSON.parse(JSON.stringify(data || {}));
+}
+
+// Which keys are different between two formData objects
+function diffFields(prev = {}, next = {}) {
+  const keys = new Set([...Object.keys(prev || {}), ...Object.keys(next || {})]);
+  return [...keys].filter((k) => JSON.stringify(prev?.[k] ?? '') !== JSON.stringify(next?.[k] ?? ''));
+}
+
+function pushRevision(submission, entry) {
+  submission.revisions.push({
+    version: submission.revisions.length + 1,
+    status: submission.status,
+    formDataSnapshot: snapshot(submission.formData),
+    createdAt: new Date(),
+    ...entry
+  });
+  submission.markModified('revisions');
+}
+
+// ===== Milestone 6 helpers: sponsor deadlines =====
+// '' or null clears the deadline; anything else must be a real date
+function parseDeadline(value) {
+  if (value === undefined) return { skip: true };
+  if (value === null || String(value).trim() === '') return { value: null };
+  const text = String(value).trim();
+  // "2026-12-15" from <input type="date"> -> end of that day (local time)
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(text) ? new Date(`${text}T23:59:00`) : new Date(text);
+  if (Number.isNaN(date.getTime())) return { error: `Sponsor deadline "${value}" is not a valid date.` };
+  return { value: date };
+}
+
+// Lower number = more urgent. Only open submissions with a deadline count as urgent.
+function deadlineRank(submission) {
+  if (!submission.sponsorDeadline || !ACTIVE_STATUSES.includes(submission.status)) return Infinity;
+  return new Date(submission.sponsorDeadline).getTime();
+}
+
+function safeFileName(text, fallback = 'file') {
+  const clean = String(text || '').replace(/[^A-Za-z0-9._ -]+/g, '').trim().replace(/\s+/g, '_');
+  return (clean || fallback).slice(0, 80);
 }
 
 function buildMergedData(typeKey, body = {}) {
@@ -96,6 +157,47 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     return null;
   }
 
+  // Name of the logged-in user (for the audit trail)
+  async function userName(user) {
+    try {
+      const Model = user.role === 'ORSPMember' ? ORSP : GrantWriter;
+      const doc = Model ? await Model.findById(user.id).select('name firstName lastName') : null;
+      return doc ? (doc.name || `${doc.firstName || ''} ${doc.lastName || ''}`.trim()) : '';
+    } catch {
+      return '';
+    }
+  }
+
+  // Submissions made before Milestone 4 have no history. Save how they looked
+  // before the first change, so there is always a version to go back to.
+  async function ensureBaseline(submission) {
+    if (submission.revisions && submission.revisions.length > 0) return;
+    let writerName = '';
+    try {
+      const writer = GrantWriter ? await GrantWriter.findById(submission.submittedBy).select('name') : null;
+      writerName = writer?.name || '';
+    } catch { /* name is optional */ }
+    submission.revisions = [{
+      version: 1,
+      action: submission.status === 'DRAFT' ? 'DRAFT_SAVED' : 'CREATED',
+      role: 'GrantWriter',
+      editedBy: submission.submittedBy,
+      editedByName: writerName,
+      status: submission.status,
+      changedFields: [],
+      formDataSnapshot: snapshot(submission.formData),
+      note: 'Original version',
+      createdAt: submission.createdAt || new Date()
+    }];
+    submission.markModified('revisions');
+  }
+
+  // Make sure custom templates are loaded before any route runs
+  router.use(async (req, res, next) => {
+    await registry.whenLoaded();
+    next();
+  });
+
   async function sendWorkflowEmail({ to, subject, emailOptions }) {
     if (!transporter || !to || (Array.isArray(to) && to.length === 0)) return;
     try {
@@ -117,6 +219,19 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       name: cfg.label,
       defaults: cfg.defaults
     }));
+    // Milestone 5: custom templates published by ORSP
+    registry.listActive().forEach((cfg) => {
+      list.push({
+        type: cfg.slug,
+        name: cfg.label,
+        defaults: cfg.defaults,
+        custom: true,
+        labels: cfg.labels,
+        fieldTypes: cfg.fieldTypes,
+        description: cfg.description,
+        category: cfg.category
+      });
+    });
     return res.json(list);
   });
 
@@ -126,6 +241,9 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       enumValue: cfg.enumValue,
       label: cfg.label
     }));
+    registry.listActive().forEach((cfg) => {
+      list.push({ slug: cfg.slug, enumValue: cfg.enumValue, label: cfg.label, custom: true });
+    });
     return res.json(list);
   });
 
@@ -224,9 +342,11 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   router.get('/my-submissions', authenticateGrantWriter, async (req, res) => {
     try {
       const submissions = await Submission.find({ submittedBy: req.user.id })
+        .select('-revisions')
         .populate('lastEditedBy', 'firstName lastName name email')
-        .sort({ project: 1, updatedAt: -1 });
-      return res.json(submissions);
+        .sort({ project: 1, updatedAt: -1 })
+        .lean();
+      return res.json(submissions.map((s) => ({ ...s, templateLabel: templateLabelFor(s.templateType) })));
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
@@ -237,10 +357,23 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     try {
       const filter = req.query.status ? { status: req.query.status } : {};
       const submissions = await Submission.find(filter)
+        .select('-revisions')
         .populate('submittedBy', 'firstName lastName name email department college')
         .populate('lastEditedBy', 'firstName lastName name email')
-        .sort({ project: 1, updatedAt: -1 });
-      return res.json(submissions);
+        .sort({ project: 1, updatedAt: -1 })
+        .lean();
+
+      // Milestone 6: open submissions with the closest sponsor deadline come first
+      submissions.sort((a, b) => {
+        const rankA = deadlineRank(a);
+        const rankB = deadlineRank(b);
+        if (rankA !== rankB) return rankA - rankB;
+        const byProject = (a.project || 'General').localeCompare(b.project || 'General');
+        if (byProject !== 0) return byProject;
+        return new Date(b.updatedAt) - new Date(a.updatedAt);
+      });
+
+      return res.json(submissions.map((s) => ({ ...s, templateLabel: templateLabelFor(s.templateType) })));
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
@@ -252,8 +385,11 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const config = getConfig(req.params.templateType);
       if (!config) return res.status(400).json({ error: 'Invalid template type' });
 
-      const { project, title, fundingAgency, description, status: requestedStatus, ...templateAnswers } = req.body || {};
+      const { project, title, fundingAgency, description, sponsorDeadline, status: requestedStatus, ...templateAnswers } = req.body || {};
       const isDraft = requestedStatus === 'DRAFT';
+
+      const deadline = parseDeadline(sponsorDeadline);
+      if (deadline.error) return res.status(400).json({ error: deadline.error });
 
       const mergedData = buildMergedData(req.params.templateType, templateAnswers);
 
@@ -271,6 +407,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const relativePath = path.join('uploads', 'submissions', filename);
       fs.writeFileSync(path.join(__dirname, '..', relativePath), docBuffer);
 
+      const status = isDraft ? 'DRAFT' : 'SUBMITTED_TO_ORSP';
       const submission = await Submission.create({
         submittedBy: req.user.id,
         templateType: config.enumValue,
@@ -278,10 +415,23 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         title: (title && title.trim()) || mergedData.projectTitle || `${config.label} - ${mergedData.piName || 'Submission'}`,
         fundingAgency: fundingAgency || '',
         description: description || '',
-        status: isDraft ? 'DRAFT' : 'SUBMITTED_TO_ORSP',
+        sponsorDeadline: deadline.skip ? null : deadline.value,
+        status,
         formData: mergedData,
         generatedFilePath: relativePath,
-        generatedFileName: filename
+        generatedFileName: filename,
+        // Milestone 4: version 1 of the audit trail
+        revisions: [{
+          version: 1,
+          action: isDraft ? 'DRAFT_SAVED' : 'CREATED',
+          role: 'GrantWriter',
+          editedBy: req.user.id,
+          editedByName: await userName(req.user),
+          status,
+          changedFields: Object.keys(templateAnswers),
+          formDataSnapshot: snapshot(mergedData),
+          note: isDraft ? 'Draft saved' : 'Submitted to ORSP'
+        }]
       });
 
       if (!isDraft && ORSP && GrantWriter) {
@@ -346,11 +496,18 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         });
       }
 
+      const deadline = parseDeadline(req.body.sponsorDeadline);
+      if (deadline.error) return res.status(400).json({ error: deadline.error });
+
+      await ensureBaseline(submission);
+      const previousStatus = submission.status;
+      const prevSnapshot = snapshot(submission.formData);
+
       const config = getConfig(submission.templateType);
       const updatedFormData = buildMergedData(submission.templateType, {
         ...submission.formData,
         ...(req.body.formData || {})
-      });
+      }) || { ...submission.formData, ...(req.body.formData || {}) };
 
       if (config) {
         const docBuffer = generateDocument(config.file, updatedFormData);
@@ -371,7 +528,23 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       submission.markModified('formData');
       if (req.body.project && req.body.project.trim()) submission.project = req.body.project.trim();
       if (req.body.title) submission.title = req.body.title;
+      if (req.body.fundingAgency !== undefined) submission.fundingAgency = req.body.fundingAgency;
+      if (req.body.description !== undefined) submission.description = req.body.description;
+      const changedFields = diffFields(prevSnapshot, updatedFormData);
+      if (!deadline.skip && String(submission.sponsorDeadline || '') !== String(deadline.value || '')) {
+        submission.sponsorDeadline = deadline.value;
+        changedFields.push('sponsorDeadline');
+      }
       submission.status = 'SUBMITTED_TO_ORSP';
+
+      pushRevision(submission, {
+        action: 'RESUBMITTED',
+        role: 'GrantWriter',
+        editedBy: req.user.id,
+        editedByName: await userName(req.user),
+        changedFields,
+        note: previousStatus === 'DRAFT' ? 'Draft sent to ORSP' : 'Fixed and resubmitted after ORSP feedback'
+      });
 
       await submission.save();
 
@@ -484,6 +657,12 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const submission = await Submission.findById(req.params.submissionId);
       if (!submission) return res.status(404).json({ error: 'Submission not found' });
 
+      const deadline = parseDeadline(req.body.sponsorDeadline);
+      if (deadline.error) return res.status(400).json({ error: deadline.error });
+
+      await ensureBaseline(submission);
+      const previousStatus = submission.status;
+
       const config = getConfig(submission.templateType);
       const changedKeys = [];
 
@@ -532,6 +711,29 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       }
       if (req.body.orspNotes !== undefined) submission.orspNotes = req.body.orspNotes;
       submission.lastEditedBy = req.user.id;
+
+      const auditFields = [...changedKeys];
+      if (!deadline.skip && String(submission.sponsorDeadline || '') !== String(deadline.value || '')) {
+        submission.sponsorDeadline = deadline.value;
+        auditFields.push('sponsorDeadline');
+      }
+
+      // Milestone 4: record what ORSP did (skip calls that changed nothing)
+      const statusChanged = submission.status !== previousStatus;
+      if (auditFields.length > 0 || statusChanged) {
+        const statusNote = statusChanged ? `Status: ${previousStatus} → ${submission.status}` : '';
+        const notes = statusChanged && ['APPROVED', 'REVISION_REQUESTED'].includes(submission.status) && submission.orspNotes
+          ? `ORSP notes: ${submission.orspNotes}`
+          : '';
+        pushRevision(submission, {
+          action: auditFields.length > 0 ? 'ORSP_EDIT' : 'STATUS_CHANGE',
+          role: 'ORSPMember',
+          editedBy: req.user.id,
+          editedByName: await userName(req.user),
+          changedFields: auditFields,
+          note: [statusNote, notes].filter(Boolean).join(' • ')
+        });
+      }
 
       console.log('[PATCH orsp-edit] orspEditedFields:', submission.orspEditedFields);
       await submission.save();
@@ -608,6 +810,387 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         downloadUrl: `/api/documents/download/${submission._id}`,
         submission
       });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // ==========================================================
+  // MILESTONE 4: REVISION HISTORY & AUDIT TRAIL
+  // ==========================================================
+
+  // Load a submission the logged-in user may see (Grant Writer: own only; ORSP: any)
+  async function loadAccessibleSubmission(req, res) {
+    const { submissionId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(submissionId)) {
+      res.status(400).json({ error: 'Invalid submission ID' });
+      return null;
+    }
+    const submission = await Submission.findById(submissionId);
+    if (!submission) {
+      res.status(404).json({ error: 'Submission not found' });
+      return null;
+    }
+    if (req.user.role === 'GrantWriter' && String(submission.submittedBy) !== req.user.id) {
+      res.status(403).json({ error: 'Access denied.' });
+      return null;
+    }
+    return submission;
+  }
+
+  // 13. GET /api/documents/:submissionId/revisions -> chronological audit trail
+  router.get('/:submissionId/revisions', authenticateAnyUser, async (req, res) => {
+    try {
+      const submission = await loadAccessibleSubmission(req, res);
+      if (!submission) return;
+
+      // Older submissions: show their current state as version 1
+      await ensureBaseline(submission);
+      const revisions = submission.revisions
+        .map((r) => (r.toObject ? r.toObject() : r))
+        .sort((a, b) => a.version - b.version);
+
+      return res.json({
+        submissionId: submission._id,
+        title: submission.title,
+        templateType: submission.templateType,
+        currentVersion: revisions.length,
+        canRestore: req.user.role === 'ORSPMember' && Boolean(getConfig(submission.templateType)),
+        revisions
+      });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // 14. GET /api/documents/:submissionId/revisions/:version/preview -> HTML of that snapshot
+  router.get('/:submissionId/revisions/:version/preview', authenticateAnyUser, async (req, res) => {
+    try {
+      const submission = await loadAccessibleSubmission(req, res);
+      if (!submission) return;
+      await ensureBaseline(submission);
+
+      const version = Number(req.params.version);
+      const revision = submission.revisions.find((r) => r.version === version);
+      if (!revision) return res.status(404).json({ error: `Version ${req.params.version} not found` });
+
+      const config = getConfig(submission.templateType);
+      if (!config) {
+        return res.json({ html: null, version, message: 'Uploaded files have no field snapshot to preview.' });
+      }
+
+      const data = buildMergedData(submission.templateType, revision.formDataSnapshot || {});
+      const html = await docxToHtml(generateDocument(config.file, data));
+      return res.json({ html, version, revision });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // 15. POST /api/documents/:submissionId/restore/:version (ORSP only)
+  router.post('/:submissionId/restore/:version', authenticateORSP, async (req, res) => {
+    try {
+      const submission = await loadAccessibleSubmission(req, res);
+      if (!submission) return;
+
+      const config = getConfig(submission.templateType);
+      if (!config) return res.status(400).json({ error: 'Only fillable templates can be restored.' });
+
+      await ensureBaseline(submission);
+      const version = Number(req.params.version);
+      const revision = submission.revisions.find((r) => r.version === version);
+      if (!revision) return res.status(404).json({ error: `Version ${req.params.version} not found` });
+
+      const prevSnapshot = snapshot(submission.formData);
+      const restoredData = buildMergedData(submission.templateType, snapshot(revision.formDataSnapshot));
+      const changedFields = diffFields(prevSnapshot, restoredData);
+      if (changedFields.length === 0) {
+        return res.status(400).json({ error: `The document already matches version ${version}.` });
+      }
+
+      // Regenerate the Word file from the old answers
+      const docBuffer = generateDocument(config.file, restoredData);
+      const fullPath = path.join(__dirname, '..', submission.generatedFilePath);
+      fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+      fs.writeFileSync(fullPath, docBuffer);
+
+      submission.formData = restoredData;
+      submission.markModified('formData');
+      // The restored values are now an ORSP change, so they show in blue
+      submission.orspEditedFields = [...new Set([...(submission.orspEditedFields || []), ...changedFields])];
+      submission.markModified('orspEditedFields');
+      submission.lastEditedBy = req.user.id;
+
+      pushRevision(submission, {
+        action: 'RESTORED',
+        role: 'ORSPMember',
+        editedBy: req.user.id,
+        editedByName: await userName(req.user),
+        changedFields,
+        note: `Restored from version ${version}`
+      });
+      await submission.save();
+
+      return res.json({
+        message: `Version ${version} restored. The Word document was regenerated.`,
+        currentVersion: submission.revisions.length,
+        submission
+      });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // ==========================================================
+  // MILESTONE 5: DYNAMIC BOILERPLATE UPLOAD & TAG AUTO-DETECTION
+  // ==========================================================
+  const customTemplateDir = path.join(__dirname, '..', 'templates', 'custom');
+  fs.mkdirSync(customTemplateDir, { recursive: true });
+
+  const templateUpload = multer({
+    storage: multer.diskStorage({
+      destination: (req, file, cb) => cb(null, customTemplateDir),
+      filename: (req, file, cb) => cb(null, `${Date.now()}-${safeFileName(file.originalname, 'template.docx')}`)
+    }),
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+      if (path.extname(file.originalname).toLowerCase() === '.docx') cb(null, true);
+      else cb(new Error('Fillable templates must be Word .docx files.'));
+    }
+  });
+
+  async function uniqueSlug(label) {
+    const base = `custom-${String(label).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'template'}`;
+    let slug = base;
+    let n = 2;
+    while (await DynamicTemplate.exists({ slug })) slug = `${base}-${n++}`;
+    return slug;
+  }
+
+  // 16. POST /api/documents/templates/upload (ORSP) -> save .docx, detect {tags}
+  // Form fields: file (.docx), label, category, description, publish ('true' to publish right away)
+  router.post('/templates/upload', authenticateORSP, (req, res) => {
+    templateUpload.single('file')(req, res, async (uploadError) => {
+      if (uploadError) return res.status(400).json({ error: uploadError.message });
+      if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+
+      const removeUpload = () => fs.unlink(req.file.path, () => {});
+      try {
+        let detectedFields;
+        try {
+          detectedFields = extractDocxPlaceholders(fs.readFileSync(req.file.path));
+        } catch (parseError) {
+          removeUpload();
+          return res.status(400).json({ error: parseError.message });
+        }
+
+        if (detectedFields.length === 0) {
+          removeUpload();
+          return res.status(400).json({
+            error: 'No {placeholder} tags were found. Add tags like {piName} to the Word file and upload it again.'
+          });
+        }
+
+        const label = (req.body.label || '').trim() ||
+          path.parse(req.file.originalname).name.replace(/[_-]+/g, ' ').trim();
+
+        const template = await DynamicTemplate.create({
+          slug: await uniqueSlug(label),
+          label,
+          category: req.body.category || 'Other Resources',
+          description: (req.body.description || '').trim(),
+          filePath: `custom/${req.file.filename}`,
+          originalName: req.file.originalname,
+          detectedFields,
+          uploadedBy: req.user.id,
+          isActive: String(req.body.publish) === 'true'
+        });
+        await registry.refresh();
+
+        return res.status(201).json({
+          message: template.isActive
+            ? `"${label}" is now a fillable template for Grant Writers.`
+            : `Found ${detectedFields.length} field(s). Check the labels, then publish.`,
+          template
+        });
+      } catch (error) {
+        removeUpload();
+        return res.status(500).json({ error: error.message });
+      }
+    });
+  });
+
+  // 17. GET /api/documents/templates/custom (ORSP) -> all uploaded fillable templates
+  router.get('/templates/custom', authenticateORSP, async (req, res) => {
+    try {
+      const templates = await DynamicTemplate.find().sort({ createdAt: -1 });
+      return res.json(templates);
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // 18. PATCH /api/documents/templates/custom/:id (ORSP) -> confirm labels, publish/unpublish
+  // Body: { label, category, description, isActive, fields: [{ key, label, fieldType }] }
+  router.patch('/templates/custom/:id', authenticateORSP, async (req, res) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid template ID' });
+      const template = await DynamicTemplate.findById(req.params.id);
+      if (!template) return res.status(404).json({ error: 'Template not found' });
+
+      const { label, category, description, isActive, fields } = req.body || {};
+      if (label !== undefined && String(label).trim()) template.label = String(label).trim();
+      if (category !== undefined) template.category = category;
+      if (description !== undefined) template.description = String(description).trim();
+      if (isActive !== undefined) template.isActive = Boolean(isActive);
+
+      if (Array.isArray(fields)) {
+        const updates = new Map(fields.map((f) => [f.key, f]));
+        template.detectedFields.forEach((field) => {
+          const update = updates.get(field.key);
+          if (!update) return;
+          if (update.label && String(update.label).trim()) field.label = String(update.label).trim();
+          // Only switch between a short and a long text box; tables/checkboxes come from the Word file
+          if (['text', 'textarea'].includes(field.fieldType) && ['text', 'textarea'].includes(update.fieldType)) {
+            field.fieldType = update.fieldType;
+          }
+        });
+        template.markModified('detectedFields');
+      }
+
+      await template.save();
+      await registry.refresh();
+      return res.json({
+        message: template.isActive ? `"${template.label}" is published.` : `"${template.label}" is saved (not published).`,
+        template
+      });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // 19. DELETE /api/documents/templates/custom/:id (ORSP)
+  // If Grant Writers already used it, it is only unpublished so their submissions keep working.
+  router.delete('/templates/custom/:id', authenticateORSP, async (req, res) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid template ID' });
+      const template = await DynamicTemplate.findById(req.params.id);
+      if (!template) return res.status(404).json({ error: 'Template not found' });
+
+      const inUse = await Submission.countDocuments({ templateType: template.slug });
+      if (inUse > 0) {
+        template.isActive = false;
+        await template.save();
+        await registry.refresh();
+        return res.json({
+          message: `"${template.label}" was unpublished. It is kept because ${inUse} submission(s) use it.`,
+          unpublished: true
+        });
+      }
+
+      const filePath = path.join(__dirname, '..', 'templates', template.filePath);
+      if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      await DynamicTemplate.findByIdAndDelete(template._id);
+      await registry.refresh();
+      return res.json({ message: `"${template.label}" was deleted.`, deleted: true });
+    } catch (error) {
+      return res.status(500).json({ error: error.message });
+    }
+  });
+
+  // ==========================================================
+  // MILESTONE 6: PROJECT PACKAGE (.zip) EXPORT
+  // ==========================================================
+
+  // 20. GET /api/documents/export-project-zip?project=<name>&approvedOnly=<bool>
+  // Grant Writers get their own submissions; ORSP gets every submission in the project.
+  router.get('/export-project-zip', authenticateAnyUser, async (req, res) => {
+    try {
+      const project = String(req.query.project || '').trim();
+      if (!project) return res.status(400).json({ error: 'Please choose a project to export.' });
+      const approvedOnly = ['true', '1', 'yes'].includes(String(req.query.approvedOnly || '').toLowerCase());
+
+      const filter = { project };
+      if (req.user.role === 'GrantWriter') filter.submittedBy = req.user.id;
+      if (approvedOnly) filter.status = 'APPROVED';
+
+      const submissions = await Submission.find(filter)
+        .select('-revisions')
+        .populate('submittedBy', 'name firstName lastName email department')
+        .sort({ createdAt: 1 });
+
+      if (submissions.length === 0) {
+        return res.status(404).json({
+          error: approvedOnly
+            ? `No approved documents in project "${project}" yet.`
+            : `No documents found in project "${project}".`
+        });
+      }
+
+      const zip = new PizZip();
+      const usedNames = new Set();
+      const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—');
+      const lines = [];
+      let included = 0;
+
+      submissions.forEach((s, i) => {
+        const rawPath = s.generatedFilePath || '';
+        const fullPath = path.isAbsolute(rawPath) ? rawPath : path.join(__dirname, '..', rawPath);
+        let fileName = 'MISSING (file not found on server)';
+
+        if (rawPath && fs.existsSync(fullPath)) {
+          const ext = path.extname(s.generatedFileName || rawPath) || '.docx';
+          let name = `${String(i + 1).padStart(2, '0')}_${safeFileName(s.title, 'Document')}${ext}`;
+          let n = 2;
+          while (usedNames.has(name)) name = name.replace(ext, `_${n++}${ext}`);
+          usedNames.add(name);
+          zip.file(name, fs.readFileSync(fullPath));
+          fileName = name;
+          included++;
+        }
+
+        const writer = s.submittedBy?.name ||
+          `${s.submittedBy?.firstName || ''} ${s.submittedBy?.lastName || ''}`.trim() || 'Grant Writer';
+        lines.push(
+          `${i + 1}. ${s.title}`,
+          `   Template:         ${templateLabelFor(s.templateType)}`,
+          `   Status:           ${s.status}`,
+          `   Submitted by:     ${writer}${s.submittedBy?.department ? ` (${s.submittedBy.department})` : ''}`,
+          `   Funding agency:   ${s.fundingAgency || '—'}`,
+          `   Sponsor deadline: ${fmtDate(s.sponsorDeadline)}`,
+          `   Last updated:     ${fmtDate(s.updatedAt)}`,
+          `   File:             ${fileName}`,
+          ''
+        );
+      });
+
+      if (included === 0) {
+        return res.status(404).json({ error: 'The Word files for this project are missing on the server.' });
+      }
+
+      const deadlines = submissions.map((s) => s.sponsorDeadline).filter(Boolean).map((d) => new Date(d));
+      const earliest = deadlines.length ? new Date(Math.min(...deadlines)) : null;
+      const manifest = [
+        'TAMIU ORSP Grant Portal - Project Package',
+        '=========================================',
+        `Project:            ${project}`,
+        `Generated:          ${new Date().toLocaleString('en-US')}`,
+        `Generated by:       ${(await userName(req.user)) || req.user.role} (${req.user.role === 'ORSPMember' ? 'ORSP Officer' : 'Grant Writer'})`,
+        `Contents:           ${approvedOnly ? 'Approved documents only' : 'All documents in the project'}`,
+        `Documents included: ${included} of ${submissions.length}`,
+        `Earliest deadline:  ${fmtDate(earliest)}`,
+        '',
+        'DOCUMENTS',
+        '---------',
+        ...lines
+      ].join('\r\n');
+      zip.file('Project_Summary.txt', manifest);
+
+      const zipBuffer = zip.generate({ type: 'nodebuffer', compression: 'DEFLATE' });
+      const zipName = `${safeFileName(project, 'Project')}_Package.zip`;
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', `attachment; filename="${zipName}"`);
+      return res.send(zipBuffer);
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }

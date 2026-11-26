@@ -5324,3 +5324,263 @@ body.dark-mode .receipt-detail-row span {
 body.dark-mode .receipt-detail-row strong {
   color: #f8fafc !important;
 }
+
+/* ===================================================================
+   Milestone 4: Revision History & Audit Trail
+   =================================================================== */
+.revision-history {
+  margin: 18px 0;
+  border: 1px solid #e5d8db;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.revision-history > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #7a0019;
+  list-style: revert;
+}
+
+.revision-count {
+  font-weight: 400;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.revision-timeline {
+  padding: 4px 16px 16px 28px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.revision-item {
+  position: relative;
+  padding: 10px 12px 10px 16px;
+  margin: 0 0 10px;
+  border-left: 3px solid #d1d5db;
+  border-radius: 0 8px 8px 0;
+  background: #fafafa;
+}
+
+.revision-item::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #9ca3af;
+}
+
+.revision-item.rev-writer { border-left-color: #eab308; }
+.revision-item.rev-writer::before { border-color: #eab308; }
+.revision-item.rev-orsp { border-left-color: #2563eb; }
+.revision-item.rev-orsp::before { border-color: #2563eb; }
+.revision-item.rev-current { background: #f5f0f1; }
+
+.revision-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.revision-version {
+  font-family: monospace;
+  font-weight: 700;
+  background: #7a0019;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 0.85rem;
+}
+
+.role-badge {
+  border-radius: 12px;
+  padding: 1px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.role-badge.role-writer { background: #fef9c3; color: #854d0e; }
+.role-badge.role-orsp { background: #dbeafe; color: #1e40af; }
+
+.revision-time {
+  color: #666;
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+
+.revision-current-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #15803d;
+  border: 1px solid #15803d;
+  border-radius: 10px;
+  padding: 0 7px;
+}
+
+.revision-detail {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.revision-note { font-style: italic; }
+
+.revision-fields {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #444;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.field-chip {
+  background: #eef2f7;
+  border: 1px solid #d5dde8;
+  border-radius: 10px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+}
+
+.revision-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.revision-actions button {
+  font-size: 0.82rem;
+  padding: 4px 10px;
+}
+
+.restore-btn { background: #1d4ed8; }
+
+.snapshot-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* ===================================================================
+   Milestone 5: Publish as Fillable Form Template
+   =================================================================== */
+.publish-template-toggle {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border: 1px dashed #c9a3ab;
+  border-radius: 10px;
+  background: #fdf8f9;
+  cursor: pointer;
+}
+
+.publish-template-toggle input { margin-top: 4px; }
+.publish-template-toggle small { display: block; color: #555; margin-top: 2px; }
+.publish-template-toggle code,
+.detected-fields-table code {
+  background: #f3e8ea;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.template-publish-panel,
+.custom-template-manager {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e5d8db;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.template-publish-panel .field { margin: 10px 0 14px; max-width: 480px; }
+.template-publish-panel .field input { width: 100%; }
+.detected-fields-table input,
+.detected-fields-table select { width: 100%; padding: 6px 8px; }
+.detected-columns { color: #666; }
+
+.custom-template-manager h3 { margin-bottom: 10px; }
+
+.publish-state {
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.publish-state.is-live { background: #d4edda; color: #155724; }
+.publish-state.is-hidden { background: #e5e7eb; color: #374151; }
+
+/* ===================================================================
+   Milestone 6: Sponsor deadlines & project package export
+   =================================================================== */
+.deadline-pill {
+  display: inline-block;
+  white-space: nowrap;
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.deadline-pill.deadline-overdue { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.deadline-pill.deadline-soon { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.deadline-pill.deadline-upcoming { background: #eef2f7; color: #1f2937; }
+.deadline-pill.deadline-closed { background: transparent; color: #6b7280; }
+.deadline-pill.deadline-none { background: transparent; color: #9ca3af; }
+
+.kpi-card.kpi-deadline { border-top-color: #b91c1c; }
+.kpi-value.kpi-alert { color: #b91c1c; }
+
+.project-export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  background: #f8f5f6;
+  border: 1px solid #eadfe2;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.project-export-bar label { font-weight: 600; }
+.project-export-bar .export-approved-toggle { font-weight: 400; display: flex; gap: 6px; align-items: center; }
+.export-project-select { min-width: 220px; }
+
+/* Dark mode */
+body.dark-mode .revision-history,
+body.dark-mode .template-publish-panel,
+body.dark-mode .custom-template-manager { background: #1f2937; border-color: #374151; }
+body.dark-mode .revision-item { background: #111827; }
+body.dark-mode .revision-item.rev-current { background: #2a1f24; }
+body.dark-mode .revision-detail,
+body.dark-mode .revision-fields,
+body.dark-mode .revision-time { color: #d1d5db; }
+body.dark-mode .field-chip { background: #374151; border-color: #4b5563; color: #e5e7eb; }
+body.dark-mode .publish-template-toggle,
+body.dark-mode .project-export-bar { background: #1f2937; border-color: #4b5563; }
+body.dark-mode .publish-template-toggle small { color: #d1d5db; }
