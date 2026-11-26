@@ -14,6 +14,13 @@ const { buildOrspEmail } = require('./utils/mailer');
 const app = express();
 const nodemailer = require('nodemailer');
 
+const MIN_PASSWORD_LENGTH = 6;
+const PASSWORD_LENGTH_ERROR = `Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`;
+
+function isValidPassword(password) {
+    return typeof password === 'string' && password.length >= MIN_PASSWORD_LENGTH;
+}
+
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
@@ -270,6 +277,7 @@ app.put('/api/GrantWriter/:id/password', authenticateGrantWriter, async (req, re
         if (req.user.id !== req.params.id) return res.status(403).json({ error: 'Unauthorized to change this password' });
         const { currentPassword, newPassword } = req.body;
         if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Current password and new password are required' });
+        if (!isValidPassword(newPassword)) return res.status(400).json({ error: PASSWORD_LENGTH_ERROR });
 
         const writer = await GrantWriter.findById(req.params.id);
         if (!writer) return res.status(404).json({ error: 'Grant Writer not found' });
@@ -298,6 +306,10 @@ app.delete('/api/GrantWriter/:id', authenticateORSP, async (req, res, next) => {
 app.post('/api/GrantWriter', async (req, res, next) => {
     try {
         const { firstName, lastName, email, phone, password, department, college } = req.body;
+        if (!isValidPassword(password)) {
+            return res.status(400).json({ error: PASSWORD_LENGTH_ERROR });
+        }
+
         const newGrantWriter = await GrantWriter.create({
             firstName,
             lastName,
@@ -518,6 +530,7 @@ app.put('/api/ORSP/:id/password', authenticateORSP, async (req, res, next) => {
         if (req.user.id !== req.params.id) return res.status(403).json({ error: 'Unauthorized to change this password' });
         const { currentPassword, newPassword } = req.body;
         if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Current password and new password are required' });
+        if (!isValidPassword(newPassword)) return res.status(400).json({ error: PASSWORD_LENGTH_ERROR });
 
         const member = await ORSP.findById(req.params.id);
         if (!member) return res.status(404).json({ error: 'ORSP member not found' });
@@ -545,9 +558,13 @@ app.delete('/api/ORSP/:id', authenticateORSP, async (req, res, next) => {
 
 app.post('/api/ORSP', async (req, res, next) => {
     try {
+        const { firstName, lastName, email, phone, password } = req.body;
+        if (!isValidPassword(password)) {
+            return res.status(400).json({ error: PASSWORD_LENGTH_ERROR });
+        }
+
         const existingCount = await ORSP.countDocuments();
         const initialStatus = existingCount === 0 ? 'approved' : 'pending';
-        const { firstName, lastName, email, phone, password } = req.body;
 
         const newORSP = await ORSP.create({
             firstName,
@@ -690,6 +707,7 @@ app.post('/api/auth/reset-password', async (req, res, next) => {
     try {
         const { token, role, newPassword } = req.body;
         if (!token || !newPassword) return res.status(400).json({ error: 'Reset token and new password are required' });
+        if (!isValidPassword(newPassword)) return res.status(400).json({ error: PASSWORD_LENGTH_ERROR });
 
         const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
         const query = { resetPasswordToken: hashedToken, resetPasswordExpires: { $gt: new Date() } };
@@ -744,11 +762,21 @@ app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
 
 app.use((err, req, res, next) => {
     logger.error({ message: err.message, stack: err.stack, method: req.method, path: req.path });
-    if (err.name === 'ValidationError' || err.code === 11000) {
+    if (err.code === 11000) {
+        const duplicateField = Object.keys(err.keyPattern || {})[0];
+        let message = 'An account with those details already exists.';
+        if (duplicateField === 'email') {
+            message = 'An account with that email address already exists.';
+        } else if (duplicateField === 'phone') {
+            message = 'An account with that phone number already exists.';
+        }
+        return res.status(400).json({ error: message });
+    }
+    if (err.name === 'ValidationError') {
         return res.status(400).json({ error: err.message });
     }
     res.status(500).json({ error: 'Internal Server Error' });
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+app.listen(PORT, () => console.log(`ORSP Grant Submission Portal is running on port ${PORT}`));
