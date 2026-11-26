@@ -476,7 +476,7 @@ async function loadFiles() {
   try {
     const category = new URLSearchParams(window.location.search).get("category");
     const filesUrl = category ? `${API_URL}/api/files?category=${encodeURIComponent(category)}` : `${API_URL}/api/files`;
-    const response = await fetch(filesUrl);
+    const response = await fetch(filesUrl, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -526,6 +526,10 @@ async function loadFiles() {
         link.href = `${API_URL}/api/files/${file._id}/download`;
         link.textContent = "Download";
         link.classList.add("download-btn");
+        link.addEventListener("click", (event) => {
+          event.preventDefault();   // stop the plain link (it has no login token)
+          downloadWithAuth(link.href, file.originalName).catch((error) => alert(error.message));
+        });
         actionCell.appendChild(link);
         row.appendChild(actionCell);
 
@@ -603,6 +607,7 @@ uploadForm?.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(`${API_URL}/api/files`, {
       method: "POST",
+      headers: authHeaders(),
       body: formData
     });
 
@@ -653,6 +658,28 @@ function statusBadge(status) {
 function authHeaders(extra = {}) {
   return { "Authorization": `Bearer ${localStorage.getItem("authToken")}`, ...extra };
 }
+// Downloads a protected file: fetch it with the login token, then save it
+async function downloadWithAuth(url, filename) {
+  const response = await fetch(url, { headers: authHeaders() });
+
+  if (!response.ok) {
+    let message = "Unable to download file.";
+    try {
+      message = (await response.json()).error || message;
+    } catch (error) {
+      // the error reply wasn't JSON; keep the default message
+    }
+    throw new Error(message);
+  }
+
+  const blob = await response.blob();            // the file itself
+  const objectUrl = URL.createObjectURL(blob);   // a temporary address for it
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;                      // save with the original name
+  link.click();
+  URL.revokeObjectURL(objectUrl);                // free the temporary address
+}
 
 // ===== ORSP: manage uploaded templates (download / delete) =====
 if (orspFileList) {
@@ -661,7 +688,7 @@ if (orspFileList) {
 
 async function loadOrspFiles() {
   try {
-    const response = await fetch(`${API_URL}/api/files`);
+    const response = await fetch(`${API_URL}/api/files`, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -690,6 +717,10 @@ async function loadOrspFiles() {
       download.href = `${API_URL}/api/files/${file._id}/download`;
       download.textContent = "Download";
       download.classList.add("download-btn");
+      download.addEventListener("click", (event) => {
+        event.preventDefault();   // stop the plain link (it has no login token)
+        downloadWithAuth(download.href, file.originalName).catch((error) => alert(error.message));
+      });
 
       const remove = document.createElement("button");
       remove.type = "button";
@@ -715,7 +746,7 @@ orspFileList?.addEventListener("click", async (event) => {
   if (!confirm(`Delete "${button.dataset.name}"? Grant Writers will no longer see it.`)) return;
 
   try {
-    const response = await fetch(`${API_URL}/api/files/${button.dataset.id}`, { method: "DELETE" });
+    const response = await fetch(`${API_URL}/api/files/${button.dataset.id}`, { method: "DELETE", headers: authHeaders() });
     const data = await response.json();
 
     if (!response.ok) {

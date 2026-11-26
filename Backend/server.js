@@ -737,7 +737,8 @@ const previewRoutes = require('./routes/preview')({
 app.use('/api/documents', documentRoutes);
 app.use('/api/documents', previewRoutes);
 
-app.use('/api/files', fileRoutes);
+// any logged-in user can list/download; files.js limits upload/edit/delete to ORSP
+app.use('/api/files', authenticateAnyUser, fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
 app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
 
