@@ -1,3 +1,45 @@
+// ===== Page access check: runs FIRST, before any page code =====
+// Logged out or expired login -> welcome page. Wrong role -> your own dashboard.
+const currentPageName = window.location.pathname.split("/").pop() || "index.html";
+
+const loginPages = [
+  "dashboard.html", "dashboardgw.html", "dashboardORSP.html", "boilerplatesgw.html",
+  "submissiongw.html", "profilegw.html", "settingsgw.html", "fill-template.html",
+  "manage-account-requests.html"
+];
+const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
+const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
+
+// Reads the expiry time stored inside the login token (the server still checks the signature)
+function isTokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return !payload.exp || payload.exp * 1000 <= Date.now();
+  } catch (error) {
+    return true;   // not a valid token
+  }
+}
+
+const savedToken = localStorage.getItem("authToken");
+let accessRedirect = null;
+
+if (loginPages.includes(currentPageName) && (!savedToken || isTokenExpired(savedToken))) {
+  localStorage.removeItem("authToken");
+  localStorage.removeItem("currentUser");
+  localStorage.removeItem("userRole");
+  accessRedirect = "index.html";
+} else if (orspOnlyPages.includes(currentPageName) && getUserRole() === "Grant Writer") {
+  accessRedirect = homePage();
+} else if (grantWriterOnlyPages.includes(currentPageName) && getUserRole() === "ORSP Officer") {
+  accessRedirect = homePage();
+}
+
+if (accessRedirect) {
+  window.location.replace(accessRedirect);
+  // Stop the rest of script.js so no page code (loaders, popups) runs
+  throw new Error(`Access check: redirecting to ${accessRedirect}`);
+}
+
 // Back button
 // Every "Back" button without its own id goes to the previous page
 document.querySelectorAll('.back-btn:not([id])').forEach((button) => {
@@ -2025,21 +2067,7 @@ function closeSideMenu() {
   if (sideMenu) sideMenu.style.left = "-250px";
 }
 
-const loginPages = [
-  "dashboard.html", "dashboardgw.html", "dashboardORSP.html", "boilerplatesgw.html",
-  "submissiongw.html", "profilegw.html", "settingsgw.html", "fill-template.html",
-  "manage-account-requests.html"
-];
-const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
-const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
 
-if (loginPages.includes(currentPage) && !localStorage.getItem("authToken")) {
-  window.location.href = "index.html";
-} else if (orspOnlyPages.includes(currentPage) && getUserRole() === "Grant Writer") {
-  window.location.href = homePage();
-} else if (grantWriterOnlyPages.includes(currentPage) && getUserRole() === "ORSP Officer") {
-  window.location.href = homePage();
-}
 
 // "Welcome, Name"
 const welcomeName = document.getElementById("welcome-name");
