@@ -909,7 +909,7 @@ uploadForm?.addEventListener("submit", async (event) => {
       if (fileLabel) fileLabel.textContent = "Drag & drop a boilerplate file here, or click to browse";
     } catch (error) {
       console.error("Fillable template upload error:", error);
-      alert(error.message);
+      showPortalAlert(error.message, "error");
     } finally {
       btn.disabled = false;
       btn.textContent = text;
@@ -1064,24 +1064,35 @@ async function savePendingTemplate(isActive) {
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "Unable to save the template.");
-  alert(data.message + (isActive ? "\nGrant Writers can now find it under Boilerplate Templates and Fill Out Template." : ""));
+  showPortalAlert(
+    data.message + (isActive ? " Grant Writers can now find it under Boilerplate Templates and Fill Out Template." : ""),
+    "success"
+  );
   pendingTemplate = null;
   publishPanel.hidden = true;
   loadCustomTemplates();
 }
 
 document.getElementById("publish-template-btn")?.addEventListener("click", () =>
-  savePendingTemplate(true).catch((e) => alert(e.message)));
+  savePendingTemplate(true).catch((e) => showPortalAlert(e.message, "error")));
 document.getElementById("save-template-draft-btn")?.addEventListener("click", () =>
-  savePendingTemplate(false).catch((e) => alert(e.message)));
+  savePendingTemplate(false).catch((e) => showPortalAlert(e.message, "error")));
 document.getElementById("discard-template-btn")?.addEventListener("click", async () => {
-  if (!pendingTemplate || !confirm("Discard this uploaded template?")) return;
+  if (!pendingTemplate) return;
+  const confirmed = await showPortalConfirm({
+    title: "Discard Template",
+    message: "Discard this uploaded template?",
+    confirmText: "Discard",
+    danger: true
+  });
+  if (!confirmed) return;
   try {
     await deleteCustomTemplate(pendingTemplate._id);
     pendingTemplate = null;
     publishPanel.hidden = true;
+    showPortalAlert("Uploaded template discarded.", "info");
   } catch (e) {
-    alert(e.message);
+    showPortalAlert(e.message, "error");
   }
 });
 
@@ -1143,8 +1154,12 @@ async function loadCustomTemplates() {
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "Unable to update.");
           loadCustomTemplates();
+          showPortalAlert(
+            data.message || (!t.isActive ? "Template published." : "Template unpublished."),
+            "success"
+          );
         } catch (e) {
-          alert(e.message);
+          showPortalAlert(e.message, "error");
         }
       });
 
@@ -1153,11 +1168,18 @@ async function loadCustomTemplates() {
       remove.classList.add("delete-btn");
       remove.textContent = "Delete";
       remove.addEventListener("click", async () => {
-        if (!confirm(`Delete "${t.label}"? If Grant Writers already used it, it will only be unpublished.`)) return;
+        const confirmed = await showPortalConfirm({
+          title: "Delete Fillable Template",
+          message: `Delete "${t.label}"? If Grant Writers already used it, it will only be unpublished.`,
+          confirmText: "Delete",
+          danger: true
+        });
+        if (!confirmed) return;
         try {
-          alert((await deleteCustomTemplate(t._id)).message);
+          const result = await deleteCustomTemplate(t._id);
+          showPortalAlert(result.message, "success");
         } catch (e) {
-          alert(e.message);
+          showPortalAlert(e.message, "error");
         }
       });
 
@@ -1280,7 +1302,7 @@ function setupProjectExport(prefix, submissions = []) {
   button.dataset.ready = "1";
   button.addEventListener("click", async () => {
     if (!select.value) {
-      alert("Choose a project to download.");
+      showPortalAlert("Choose a project to download.", "error");
       select.focus();
       return;
     }
@@ -1290,9 +1312,10 @@ function setupProjectExport(prefix, submissions = []) {
     try {
       const query = new URLSearchParams({ project: select.value, approvedOnly: approved?.checked ? "true" : "false" });
       await downloadWithAuth(`${API_URL}/api/documents/export-project-zip?${query}`, `${select.value}_Package.zip`);
+      showPortalAlert(`"${select.value}_Package.zip" downloaded.`, "success");
     } catch (error) {
       console.error("Project export error:", error);
-      alert(error.message);
+      showPortalAlert(error.message, "error");
     } finally {
       button.disabled = false;
       button.textContent = text;
@@ -1328,8 +1351,8 @@ async function loadCurrentPreview(submissionId, previewEl, legendEl) {
 }
 
 /**
- * Draw the timeline inside a review panel.
- * options: { submissionId, prefix ("review" | "gw-review"), previewEl, legendEl, onRestored }
+- Draw the timeline inside a review panel.
+- options: { submissionId, prefix ("review" | "gw-review"), previewEl, legendEl, onRestored }
  */
 async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, onRestored }) {
   const listEl = document.getElementById(`${prefix}-history-list`);
@@ -1426,7 +1449,12 @@ async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, 
         restore.classList.add("download-btn", "restore-btn");
         restore.textContent = "Restore Version";
         restore.addEventListener("click", async () => {
-          if (!confirm(`Restore version ${rev.version}? The Word document will be regenerated with those answers. A new version is added, so nothing is lost.`)) return;
+          const confirmed = await showPortalConfirm({
+            title: "Restore Version",
+            message: `Restore version ${rev.version}? The Word document will be regenerated with those answers. A new version is added, so nothing is lost.`,
+            confirmText: "Restore Version"
+          });
+          if (!confirmed) return;
           restore.disabled = true;
           restore.textContent = "Restoring...";
           try {
@@ -1439,9 +1467,9 @@ async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, 
             await loadCurrentPreview(submissionId, previewEl, legendEl);
             await loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, onRestored });
             if (onRestored) onRestored();
-            alert(result.message);
+            showPortalAlert(result.message, "success");
           } catch (error) {
-            alert(error.message);
+            showPortalAlert(error.message, "error");
             restore.disabled = false;
             restore.textContent = "Restore Version";
           }
@@ -3668,6 +3696,12 @@ changePasswordForm?.addEventListener("submit", async (event) => {
 
   if (newPassword !== confirmNewPassword) {
     showPortalAlert("The new passwords do not match.", "error");
+    return;
+  }
+
+  if (newPassword.length < 6) {
+    showPortalAlert("Password must be at least 6 characters long.", "error");
+    document.getElementById("new-password")?.focus();
     return;
   }
 
