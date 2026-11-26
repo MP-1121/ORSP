@@ -1,3 +1,283 @@
+// ===== BRANDED PORTAL ALERT, FLASH TOAST & CONFIRMATION DIALOGS =====
+function showPortalAlert(message, type = "info") {
+  const lower = String(message).toLowerCase();
+  if (type === "info") {
+    if (
+      lower.includes("unable") ||
+      lower.includes("error") ||
+      lower.includes("invalid") ||
+      lower.includes("incorrect") ||
+      lower.includes("do not match") ||
+      lower.includes("must be logged in") ||
+      lower.includes("please enter") ||
+      lower.includes("please fill") ||
+      lower.includes("please give") ||
+      lower.includes("please write") ||
+      lower.includes("please select") ||
+      lower.includes("can't be edited")
+    ) {
+      type = "error";
+    } else if (
+      lower.includes("success") ||
+      lower.includes("saved") ||
+      lower.includes("accepted") ||
+      lower.includes("updated") ||
+      lower.includes("uploaded") ||
+      lower.includes("ready") ||
+      lower.includes("sent") ||
+      lower.includes("resubmitted")
+    ) {
+      type = "success";
+    }
+  }
+
+  const titles = {
+    success: "Success",
+    error: "Action Required",
+    warning: "Notice",
+    info: "TAMIU ORSP Portal"
+  };
+
+  let stack = document.getElementById("portal-toast-stack");
+  if (!stack) {
+    stack = document.createElement("div");
+    stack.id = "portal-toast-stack";
+    stack.className = "portal-toast-stack";
+    document.body.appendChild(stack);
+  }
+
+  const toast = document.createElement("div");
+  toast.className = `portal-toast portal-toast-${type}`;
+  toast.setAttribute("role", "alert");
+  toast.innerHTML = `
+    <div class="portal-toast-content">
+      <strong>${titles[type] || titles.info}</strong>
+      <p></p>
+    </div>
+    <button type="button" class="portal-toast-close" aria-label="Dismiss">&times;</button>
+  `;
+  toast.querySelector("p").textContent = message;
+
+  const dismiss = () => {
+    toast.classList.add("portal-toast-out");
+    setTimeout(() => toast.remove(), 200);
+  };
+
+  toast.querySelector(".portal-toast-close").addEventListener("click", dismiss);
+  stack.appendChild(toast);
+
+  setTimeout(dismiss, type === "error" ? 6500 : 4200);
+}
+
+function navigateWithToast(url, message, type = "info") {
+  sessionStorage.setItem("portalFlashToast", JSON.stringify({ message, type }));
+  window.location.href = url;
+}
+
+function displayPendingFlashToast() {
+  const raw = sessionStorage.getItem("portalFlashToast");
+  if (!raw) return;
+  sessionStorage.removeItem("portalFlashToast");
+  try {
+    const { message, type } = JSON.parse(raw);
+    if (message) showPortalAlert(message, type || "info");
+  } catch {
+    // ignore malformed flash data
+  }
+}
+
+function navigateWithHelpAlert(url, options) {
+  sessionStorage.setItem("orspPendingHelpAlert", JSON.stringify(options));
+  window.location.href = url;
+}
+
+function displayPendingHelpAlert() {
+  const raw = sessionStorage.getItem("orspPendingHelpAlert");
+  if (!raw) return;
+  sessionStorage.removeItem("orspPendingHelpAlert");
+  try {
+    const opts = JSON.parse(raw);
+    if (opts && opts.message) {
+      showHelpStyledAlert(opts);
+    }
+  } catch {
+    // ignore malformed alert payload
+  }
+}
+
+function onPageStartup() {
+  displayPendingFlashToast();
+  displayPendingHelpAlert();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", onPageStartup);
+} else {
+  onPageStartup();
+}
+
+function showPortalConfirm({ title = "Confirm Action", message, confirmText = "Confirm", danger = false, showCancel = true }) {
+  return new Promise((resolve) => {
+    document.getElementById("orsp-confirm-modal")?.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "orsp-confirm-modal";
+    overlay.className = "help-modal-backdrop";
+    overlay.innerHTML = `
+      <div class="help-modal-card confirm-modal-card" role="dialog" aria-modal="true">
+        <div class="help-modal-header">
+          <div>
+            <span class="help-modal-eyebrow">TAMIU ORSP PORTAL</span>
+            <h2>${title}</h2>
+          </div>
+          <button type="button" class="help-modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="help-modal-body">
+          <p class="confirm-modal-message"></p>
+        </div>
+        <div class="help-modal-footer confirm-modal-actions">
+          ${showCancel ? '<button type="button" class="action-btn confirm-cancel-btn">Cancel</button>' : ""}
+          <button type="button" class="action-btn primary confirm-ok-btn ${danger ? "danger-btn" : ""}">${confirmText}</button>
+        </div>
+      </div>
+    `;
+    overlay.querySelector(".confirm-modal-message").textContent = message;
+
+    const cleanup = (result) => {
+      document.removeEventListener("keydown", onEsc);
+      overlay.remove();
+      resolve(result);
+    };
+
+    const onEsc = (e) => {
+      if (e.key === "Escape") cleanup(false);
+    };
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) cleanup(false);
+    });
+    overlay.querySelector(".help-modal-close").addEventListener("click", () => cleanup(false));
+    overlay.querySelector(".confirm-cancel-btn")?.addEventListener("click", () => cleanup(false));
+    overlay.querySelector(".confirm-ok-btn").addEventListener("click", () => cleanup(true));
+    document.addEventListener("keydown", onEsc);
+
+    document.body.appendChild(overlay);
+    overlay.querySelector(".confirm-ok-btn").focus();
+  });
+}
+
+function showHelpStyledAlert({
+  eyebrow = "TAMIU ORSP PORTAL",
+  title = "Notice",
+  message,
+  buttonText = "OK",
+  showCancel = false
+}) {
+  return new Promise((resolve) => {
+    document.getElementById("orsp-help-alert-modal")?.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "orsp-help-alert-modal";
+    overlay.className = "help-modal-backdrop";
+
+    overlay.innerHTML = `
+      <div class="help-modal-card" role="dialog" aria-modal="true" aria-labelledby="help-alert-title">
+        <div class="help-modal-header">
+          <div>
+            <span class="help-modal-eyebrow">${eyebrow}</span>
+            <h2 id="help-alert-title">${title}</h2>
+          </div>
+          <button type="button" class="help-modal-close" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="help-modal-body">
+          <div class="help-guide-item">
+            <p class="help-alert-message" style="white-space: pre-line;"></p>
+          </div>
+        </div>
+
+        <div class="help-modal-footer confirm-modal-actions">
+          ${showCancel ? '<button type="button" class="action-btn confirm-cancel-btn">Cancel</button>' : ""}
+          <button type="button" class="action-btn primary help-alert-ok-btn">${buttonText}</button>
+        </div>
+      </div>
+    `;
+
+    overlay.querySelector(".help-alert-message").textContent = message;
+
+    const closeWith = (result) => {
+      document.removeEventListener("keydown", onEsc);
+      overlay.remove();
+      resolve(result);
+    };
+
+    const onEsc = (e) => {
+      if (e.key === "Escape") closeWith(false);
+    };
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeWith(false);
+    });
+    overlay.querySelector(".help-modal-close").addEventListener("click", () => closeWith(false));
+    overlay.querySelector(".confirm-cancel-btn")?.addEventListener("click", () => closeWith(false));
+    overlay.querySelector(".help-alert-ok-btn").addEventListener("click", () => closeWith(true));
+    document.addEventListener("keydown", onEsc);
+
+    document.body.appendChild(overlay);
+    overlay.querySelector(".help-alert-ok-btn").focus();
+  });
+}
+
+// ===== Page access check: runs FIRST, before any page code =====
+// Logged out or expired login -> welcome page. Wrong role -> your own dashboard.
+const currentPageName = window.location.pathname.split("/").pop() || "index.html";
+
+const loginPages = [
+  "dashboard.html", "dashboardgw.html", "dashboardORSP.html", "boilerplatesgw.html",
+  "submissiongw.html", "profilegw.html", "settingsgw.html", "fill-template.html",
+  "manage-account-requests.html"
+];
+const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
+const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
+
+function getUserRole() {
+  return localStorage.getItem("userRole") || localStorage.getItem("selectedRole");
+}
+
+function homePage() {
+  return getUserRole() === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
+}
+
+// Reads the expiry time stored inside the login token (the server still checks the signature)
+function isTokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return !payload.exp || payload.exp * 1000 <= Date.now();
+  } catch (error) {
+    return true;   // not a valid token
+  }
+}
+
+const savedToken = localStorage.getItem("authToken");
+let accessRedirect = null;
+
+if (loginPages.includes(currentPageName) && (!savedToken || isTokenExpired(savedToken))) {
+  localStorage.removeItem("authToken");
+  localStorage.removeItem("currentUser");
+  localStorage.removeItem("userRole");
+  accessRedirect = "index.html";
+} else if (orspOnlyPages.includes(currentPageName) && getUserRole() === "Grant Writer") {
+  accessRedirect = homePage();
+} else if (grantWriterOnlyPages.includes(currentPageName) && getUserRole() === "ORSP Officer") {
+  accessRedirect = homePage();
+}
+
+if (accessRedirect) {
+  window.location.replace(accessRedirect);
+  // Stop the rest of script.js so no page code (loaders, popups) runs
+  throw new Error(`Access check: redirecting to ${accessRedirect}`);
+}
+
 // Back button
 // Every "Back" button without its own id goes to the previous page
 document.querySelectorAll('.back-btn:not([id])').forEach((button) => {
@@ -120,14 +400,20 @@ createAccountForm?.addEventListener("submit", async (event) => {
   const confirmPassword = document.getElementById("confirm-password").value;
 
   if (password !== confirmPassword) {
-    alert("Passwords do not match.");
+    showPortalAlert("Passwords do not match.", "error");
+    return;
+  }
+
+  if (password.length < 6) {
+    showPortalAlert("Password must be at least 6 characters long.", "error");
+    document.getElementById("password")?.focus();
     return;
   }
 
   const isOrsp = role === "ORSP Officer";
 
   if (!isOrsp && (!department || !college)) {
-    alert("Please enter your department and select your college.");
+    showPortalAlert("Please enter your department and select your college.", "error");
     return;
   }
 
@@ -156,32 +442,32 @@ createAccountForm?.addEventListener("submit", async (event) => {
 
     // The very first ORSP Officer is approved right away; everyone else waits
     if (data.status === "approved") {
-      alert("Your account is ready. You can log in now.");
-      window.location.href = "login.html";
+      navigateWithToast("index.html", "Your account is ready. You can log in now.", "success");
       return;
     }
 
     window.location.href = "pending-approval.html";
   } catch (error) {
     console.error("Account creation error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
 // Create Account: toggle Department + College fields for Grant Writers only
 const roleSelect = document.getElementById("role");
-const grantWriterFields = document.getElementById("grant-writer-fields");
+// Vanessa's design keeps each field in its own grid cell, so hide them one by one
+const grantWriterFields = document.querySelectorAll("#department-field, #college-field");
 
 function updateRoleFields() {
   const isOrsp = roleSelect.value === "ORSP Officer";
-  if (grantWriterFields) grantWriterFields.hidden = isOrsp;
+  grantWriterFields.forEach((field) => { field.hidden = isOrsp; });
   const deptInput = document.getElementById("department");
   const collegeSelect = document.getElementById("college");
   if (deptInput) deptInput.required = !isOrsp;
   if (collegeSelect) collegeSelect.required = !isOrsp;
 }
 
-if (roleSelect && grantWriterFields) {
+if (roleSelect && grantWriterFields.length) {
   const pickedRole = localStorage.getItem("selectedRole");
   if (pickedRole) roleSelect.value = pickedRole;
   updateRoleFields();
@@ -223,8 +509,7 @@ async function loadPendingAccountRequests() {
     const authToken = localStorage.getItem("authToken");
 
     if (!authToken) {
-      alert("You must be logged in as an ORSP Officer.");
-      window.location.href = "login.html";
+      navigateWithToast("index.html", "You must be logged in as an ORSP Officer.", "error");
       return;
     }
 
@@ -378,8 +663,16 @@ accountRequestList?.addEventListener("click", async (event) => {
   const button = event.target.closest(".approve-account, .deny-account");
   if (!button) return;
 
-  const status = button.classList.contains("approve-account") ? "approved" : "denied";
-  if (!confirm(`${status === "approved" ? "Approve" : "Deny"} ${button.dataset.name}'s account?`)) return;
+  const isApprove = button.classList.contains("approve-account");
+  const status = isApprove ? "approved" : "denied";
+
+  const confirmed = await showPortalConfirm({
+    title: isApprove ? "Approve Account Request" : "Deny Account Request",
+    message: `${isApprove ? "Approve" : "Deny"} ${button.dataset.name}'s account? They will receive an automated email notification.`,
+    confirmText: isApprove ? "Approve Account" : "Deny Account",
+    danger: !isApprove
+  });
+  if (!confirmed) return;
 
   try {
     const response = await fetch(
@@ -399,14 +692,15 @@ accountRequestList?.addEventListener("click", async (event) => {
       throw new Error(data.error || "Unable to update account status.");
     }
 
+    showPortalAlert(`Account ${status} successfully.`, "success");
     loadPendingAccountRequests();
   } catch (error) {
     console.error("Account status update error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
-// Login Form
+// Login Form (welcome page): the server figures out the role from the email
 const loginForm = document.getElementById("login-form");
 
 loginForm?.addEventListener("submit", async (event) => {
@@ -414,35 +708,16 @@ loginForm?.addEventListener("submit", async (event) => {
 
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
-  const selectedRole = localStorage.getItem("selectedRole");
 
   if (!email || !password) {
-    alert("Please enter your email and password.");
-    return;
-  }
-
-  if (!selectedRole) {
-    alert("Please select your role before logging in.");
-    window.location.href = "index.html";
-    return;
-  }
-
-  let loginEndpoint;
-  if (selectedRole === "Grant Writer") {
-    loginEndpoint = "http://localhost:3000/api/GrantWriter/login";
-  } else if (selectedRole === "ORSP Officer") {
-    loginEndpoint = "http://localhost:3000/api/ORSP/login";
-  } else {
-    alert("Invalid role selected.");
+    showPortalAlert("Please enter your email and password.", "error");
     return;
   }
 
   try {
-    const response = await fetch(loginEndpoint, {
+    const response = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
     });
 
@@ -451,41 +726,19 @@ loginForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to log in.");
     }
 
+    // The server says "ORSPMember" / "GrantWriter"; the rest of the site uses these labels
+    const roleLabel = data.user.role === "ORSPMember" ? "ORSP Officer" : "Grant Writer";
+
     localStorage.setItem("authToken", data.token);
     localStorage.setItem("currentUser", JSON.stringify(data.user));
-    localStorage.setItem("userRole", selectedRole);
+    localStorage.setItem("userRole", roleLabel);
+    localStorage.setItem("selectedRole", roleLabel);
 
-    window.location.href = selectedRole === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
+    window.location.href = roleLabel === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
   } catch (error) {
     console.error("Login error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
-});
-
-// Role Selection
-const orspRoleButton = document.getElementById("orsp-role-btn");
-const grantWriterRoleButton = document.getElementById("grant-writer-role-btn");
-
-orspRoleButton?.addEventListener("click", () => {
-  localStorage.setItem("selectedRole", "ORSP Officer");
-  window.location.href = "entering.html";
-});
-
-grantWriterRoleButton?.addEventListener("click", () => {
-  localStorage.setItem("selectedRole", "Grant Writer");
-  window.location.href = "entering.html";
-});
-
-// Entering Page Navigation
-const createAccountButton = document.getElementById("create-account-btn");
-const loginButton = document.getElementById("login-btn");
-
-createAccountButton?.addEventListener("click", () => {
-  window.location.href = "create-account.html";
-});
-
-loginButton?.addEventListener("click", () => {
-  window.location.href = "login.html";
 });
 
 // Manage Account Requests Navigation
@@ -515,7 +768,7 @@ async function loadFiles() {
   try {
     const category = new URLSearchParams(window.location.search).get("category");
     const filesUrl = category ? `${API_URL}/api/files?category=${encodeURIComponent(category)}` : `${API_URL}/api/files`;
-    const response = await fetch(filesUrl);
+    const response = await fetch(filesUrl, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -565,6 +818,15 @@ async function loadFiles() {
         link.href = `${API_URL}/api/files/${file._id}/download`;
         link.textContent = "Download";
         link.classList.add("download-btn");
+        link.addEventListener("click", async (event) => {
+          event.preventDefault();   // stop the plain link (it has no login token)
+          try {
+            await downloadWithAuth(link.href, file.originalName);
+            showPortalAlert(`"${file.originalName}" (${name}) downloaded.`, "success");
+          } catch (error) {
+            showPortalAlert(error.message, "error");
+          }
+        });
         actionCell.appendChild(link);
         row.appendChild(actionCell);
 
@@ -642,6 +904,7 @@ uploadForm?.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(`${API_URL}/api/files`, {
       method: "POST",
+      headers: authHeaders(),
       body: formData
     });
 
@@ -650,7 +913,7 @@ uploadForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Upload failed.");
     }
 
-    alert(`Uploaded: ${data.originalName}`);
+    showPortalAlert(`Uploaded: ${data.originalName}`, "success");
     uploadForm.reset();
     const fileLabel = document.getElementById("dropzone-file-label");
     if (fileLabel) fileLabel.textContent = "Drag & drop a boilerplate file here, or click to browse";
@@ -659,7 +922,7 @@ uploadForm?.addEventListener("submit", async (event) => {
     if (orspFileList) loadOrspFiles();
   } catch (error) {
     console.error("Upload error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -693,6 +956,29 @@ function authHeaders(extra = {}) {
   return { "Authorization": `Bearer ${localStorage.getItem("authToken")}`, ...extra };
 }
 
+// Downloads a protected file: fetch it with the login token, then save it
+async function downloadWithAuth(url, filename) {
+  const response = await fetch(url, { headers: authHeaders() });
+
+  if (!response.ok) {
+    let message = "Unable to download file.";
+    try {
+      message = (await response.json()).error || message;
+    } catch (error) {
+      // the error reply wasn't JSON; keep the default message
+    }
+    throw new Error(message);
+  }
+
+  const blob = await response.blob();            // the file itself
+  const objectUrl = URL.createObjectURL(blob);   // a temporary address for it
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;                      // save with the original name
+  link.click();
+  URL.revokeObjectURL(objectUrl);                // free the temporary address
+}
+
 // ===== ORSP: manage uploaded templates (download / delete) =====
 if (orspFileList) {
   loadOrspFiles();
@@ -700,7 +986,7 @@ if (orspFileList) {
 
 async function loadOrspFiles() {
   try {
-    const response = await fetch(`${API_URL}/api/files`);
+    const response = await fetch(`${API_URL}/api/files`, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -729,6 +1015,10 @@ async function loadOrspFiles() {
       download.href = `${API_URL}/api/files/${file._id}/download`;
       download.textContent = "Download";
       download.classList.add("download-btn");
+      download.addEventListener("click", (event) => {
+        event.preventDefault();   // stop the plain link (it has no login token)
+        downloadWithAuth(download.href, file.originalName).catch((error) => showPortalAlert(error.message, "error"));
+      });
 
       const remove = document.createElement("button");
       remove.type = "button";
@@ -751,20 +1041,27 @@ orspFileList?.addEventListener("click", async (event) => {
   const button = event.target.closest(".delete-file");
   if (!button) return;
 
-  if (!confirm(`Delete "${button.dataset.name}"? Grant Writers will no longer see it.`)) return;
+  const confirmed = await showPortalConfirm({
+    title: "Delete Boilerplate Template",
+    message: `Delete "${button.dataset.name}"? Grant Writers will no longer see it.`,
+    confirmText: "Delete File",
+    danger: true
+  });
+  if (!confirmed) return;
 
   try {
-    const response = await fetch(`${API_URL}/api/files/${button.dataset.id}`, { method: "DELETE" });
+    const response = await fetch(`${API_URL}/api/files/${button.dataset.id}`, { method: "DELETE", headers: authHeaders() });
     const data = await response.json();
 
     if (!response.ok) {
       throw new Error(data.error || "Unable to delete file.");
     }
 
+    showPortalAlert(`Deleted "${button.dataset.name}".`, "success");
     loadOrspFiles();
   } catch (error) {
     console.error("Delete file error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -886,8 +1183,7 @@ function renderOrspKpis(submissions = []) {
 
 async function loadSubmissions() {
   if (!localStorage.getItem("authToken")) {
-    alert("You must be logged in as an ORSP Officer.");
-    window.location.href = "login.html";
+    navigateWithToast("index.html", "You must be logged in as an ORSP Officer.", "error");
     return;
   }
 
@@ -1111,22 +1407,25 @@ async function saveReview(status) {
   const orspNotes = document.getElementById("review-feedback").value.trim();
 
   if (status === "REVISION_REQUESTED" && !orspNotes) {
-    alert("Please write feedback so the Grant Writer knows what to fix.");
+    showPortalAlert("Please write feedback so the Grant Writer knows what to fix.", "error");
     document.getElementById("review-feedback").focus();
     return;
   }
 
   try {
     await updateSubmission(reviewingId, { status, orspNotes });
-    alert(status === "APPROVED"
-      ? "Submission accepted. The Grant Writer will be notified."
-      : "Submission rejected. The Grant Writer will see your feedback and can fix it.");
+    showPortalAlert(
+      status === "APPROVED"
+        ? "Submission accepted. The Grant Writer has been notified."
+        : "Revisions requested. The Grant Writer will see your feedback and can resubmit.",
+      status === "APPROVED" ? "success" : "warning"
+    );
     resetOrspInlineEditor();
     reviewPanel.hidden = true;
     loadSubmissions();
   } catch (error) {
     console.error("Save review error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 }
 
@@ -1164,7 +1463,7 @@ toggleOrspEditBtn?.addEventListener("click", async () => {
     const keys = Object.keys(formData).filter((k) => typeof formData[k] !== "object");
 
     if (keys.length === 0) {
-      alert("This submission has no editable structured template fields.");
+      showPortalAlert("This submission has no editable structured template fields.", "warning");
       return;
     }
 
@@ -1188,7 +1487,7 @@ toggleOrspEditBtn?.addEventListener("click", async () => {
 
     orspInlineEditor.hidden = false;
   } catch (err) {
-    alert(err.message);
+    showPortalAlert(err.message, "error");
   }
 });
 
@@ -1221,9 +1520,9 @@ document.getElementById("save-orsp-edits-btn")?.addEventListener("click", async 
       document.getElementById("review-legend").hidden = false;
     }
     loadSubmissions();
-    alert("ORSP edits saved and Word document regenerated!");
+    showPortalAlert("ORSP edits saved and Word document regenerated!", "success");
   } catch (err) {
-    alert(err.message);
+    showPortalAlert(err.message, "error");
   } finally {
     btn.disabled = false;
     btn.textContent = "Save Edits & Regenerate .docx";
@@ -1232,7 +1531,13 @@ document.getElementById("save-orsp-edits-btn")?.addEventListener("click", async 
 
 // ===== Delete a submission (ORSP table and Grant Writer History) =====
 async function deleteSubmission(id, title) {
-  if (!confirm(`Delete "${title}"? This also deletes its Word file.`)) return false;
+  const confirmed = await showPortalConfirm({
+    title: "Delete Submission",
+    message: `Delete "${title}"? This will also permanently remove its generated Word file.`,
+    confirmText: "Delete Submission",
+    danger: true
+  });
+  if (!confirmed) return false;
 
   const response = await fetch(`${API_URL}/api/documents/${id}`, {
     method: "DELETE",
@@ -1253,11 +1558,12 @@ submissionList?.addEventListener("click", async (event) => {
         resetOrspInlineEditor();
         reviewPanel.hidden = true;
       }
+      showPortalAlert(`Deleted "${button.dataset.title}".`, "success");
       loadSubmissions();
     }
   } catch (error) {
     console.error("Delete submission error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -1285,7 +1591,7 @@ submissionList?.addEventListener("click", async (event) => {
     URL.revokeObjectURL(url);
   } catch (error) {
     console.error("Submission download error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -1443,11 +1749,12 @@ mySubmissionList?.addEventListener("click", async (event) => {
 
   try {
     if (await deleteSubmission(button.dataset.id, button.dataset.title)) {
+      showPortalAlert(`"${button.dataset.title}" removed from your History.`, "success");
       loadMySubmissions();
     }
   } catch (error) {
     console.error("Delete submission error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -1709,6 +2016,34 @@ function collectTemplateAnswers() {
   return answers;
 }
 
+function clearFilledTemplateForm() {
+  if (currentTemplate) {
+    const defaults = currentTemplate.defaults || {};
+
+    templateFields.querySelectorAll('[data-kind="text"]').forEach((input) => {
+      input.value = "";
+    });
+
+    templateFields.querySelectorAll('[data-kind="boolean"]').forEach((box) => {
+      box.checked = Boolean(defaults[box.name]);
+    });
+
+    templateFields.querySelectorAll(".table-field").forEach((wrapper) => {
+      const key = wrapper.dataset.key;
+      if (Array.isArray(defaults[key])) {
+        wrapper.replaceWith(buildTableField(key, defaults[key]));
+      }
+    });
+  }
+
+  ["send-project", "send-title", "send-agency", "send-notes"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+
+  if (previewSection) previewSection.hidden = true;
+}
+
 // Preview button
 const previewTemplateBtn = document.getElementById("preview-template-btn");
 
@@ -1735,7 +2070,7 @@ previewTemplateBtn?.addEventListener("click", async () => {
     previewSection.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
     console.error("Preview error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   } finally {
     previewTemplateBtn.disabled = false;
     previewTemplateBtn.textContent = "👁 Preview";
@@ -1759,16 +2094,22 @@ fillTemplateForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to fill the template.");
     }
 
+    const filename = `${currentTemplate.name.replace(/[^A-Za-z0-9]+/g, "_")}.docx`;
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${currentTemplate.name.replace(/[^A-Za-z0-9]+/g, "_")}.docx`;
+    link.download = filename;
     link.click();
     URL.revokeObjectURL(url);
+
+    showPortalAlert(
+      `"${filename}" downloaded. Downloading a local copy does not send it to ORSP.`,
+      "info"
+    );
   } catch (error) {
     console.error("Fill template error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -1780,8 +2121,18 @@ document.getElementById("preview-close-btn")?.addEventListener("click", () => {
   previewSection.hidden = true;
 });
 
-document.getElementById("reset-template-btn")?.addEventListener("click", () => {
+document.getElementById("reset-template-btn")?.addEventListener("click", async () => {
+  const confirmed = await showPortalConfirm({
+    title: "Clear Form Fields",
+    message: "Reset all custom entries back to the default ORSP template values?",
+    confirmText: "Clear Fields",
+    danger: true
+  });
+  if (!confirmed) return;
+
+  if (currentTemplate) localStorage.removeItem(`orsp_autobackup_${currentTemplate.type}`);
   showTemplateFields();
+  showPortalAlert("Form fields reset to default template values.", "info");
 });
 
 // ===== Send the filled template to ORSP =====
@@ -1853,7 +2204,7 @@ async function loadResubmission() {
     document.getElementById("preview-send-btn").textContent = "📤 Resubmit to ORSP";
   } catch (error) {
     console.error("Resubmit load error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 }
 
@@ -1893,11 +2244,14 @@ saveDraftBtn?.addEventListener("click", async () => {
     if (!response.ok) throw new Error(data.error || "Unable to save draft.");
 
     localStorage.removeItem(`orsp_autobackup_${currentTemplate.type}`);
-    alert("Draft saved! You can resume or submit it anytime from History.");
-    window.location.href = "submissiongw.html";
+    clearFilledTemplateForm();
+    showPortalAlert(
+      "Draft saved! You can resume or submit it anytime from History.",
+      "success"
+    );
   } catch (error) {
     console.error("Save draft error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   } finally {
     saveDraftBtn.disabled = false;
     saveDraftBtn.textContent = origText;
@@ -1917,18 +2271,35 @@ if (fillTemplateForm && !resubmitId) {
     }
   }, 10000);
 
-  templateSelect?.addEventListener("change", () => {
+  templateSelect?.addEventListener("change", async () => {
     if (!currentTemplate) return;
     const raw = localStorage.getItem(`orsp_autobackup_${currentTemplate.type}`);
     if (!raw) return;
     try {
       const { savedAt, answers } = JSON.parse(raw);
       const minsAgo = Math.max(1, Math.round((Date.now() - savedAt) / 60000));
-      if (confirm(`Found an unsaved local backup from ~${minsAgo} min ago. Restore your entries?`)) {
+      let timeLabel;
+      if (minsAgo < 60) {
+        timeLabel = `${minsAgo} min`;
+      } else if (minsAgo < 1440) {
+        const hrs = Math.round(minsAgo / 60);
+        timeLabel = `${hrs} ${hrs === 1 ? "hr" : "hrs"}`;
+      } else {
+        const days = (minsAgo / 1440).toFixed(1).replace(/\.0$/, "");
+        timeLabel = `${days} ${days === "1" ? "day" : "days"}`;
+      }
+
+      const restore = await showPortalConfirm({
+        title: "Restore Unsaved Backup",
+        message: `Found an unsaved local backup from ~${timeLabel} ago. Would you like to restore your previous entries?`,
+        confirmText: "Restore Entries"
+      });
+      if (restore) {
         Object.entries(answers).forEach(([key, val]) => {
           const input = document.getElementById(`field-${key}`);
           if (input && typeof val !== "object") input.value = val;
         });
+        showPortalAlert("Previous entries restored from local backup.", "success");
       } else {
         localStorage.removeItem(`orsp_autobackup_${currentTemplate.type}`);
       }
@@ -1944,14 +2315,14 @@ sendToOrspBtn?.addEventListener("click", async () => {
   const projectInput = document.getElementById("send-project");
   const project = projectInput ? projectInput.value.trim() : "General";
   if (projectInput && !project) {
-    alert("Please enter a project name to group your templates.");
+    showPortalAlert("Please enter a project name to group your templates.", "error");
     projectInput.focus();
     return;
   }
 
   const title = document.getElementById("send-title").value.trim();
   if (!title) {
-    alert("Please give your submission a title.");
+    showPortalAlert("Please give your submission a title.", "error");
     document.getElementById("send-title").focus();
     return;
   }
@@ -1997,11 +2368,14 @@ sendToOrspBtn?.addEventListener("click", async () => {
     }
 
     localStorage.removeItem(`orsp_autobackup_${currentTemplate.type}`);
-    alert(data.message + "\nYou can follow its status in History.");
-    window.location.href = "submissiongw.html";
+    clearFilledTemplateForm();
+    showPortalAlert(
+      `${data.message} You can follow its status in History.`,
+      "success"
+    );
   } catch (error) {
     console.error("Send to ORSP error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   } finally {
     sendToOrspBtn.disabled = false;
     sendToOrspBtn.textContent = buttonText;
@@ -2009,13 +2383,9 @@ sendToOrspBtn?.addEventListener("click", async () => {
 });
 
 // ===================================================================
-// ===== Navigation: top bar, sidebar, login check =====
+// ===== Navigation: top bar, sidebar, user helpers =====
 // ===================================================================
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-function getUserRole() {
-  return localStorage.getItem("userRole") || localStorage.getItem("selectedRole");
-}
 
 function getCurrentUser() {
   try {
@@ -2025,28 +2395,8 @@ function getCurrentUser() {
   }
 }
 
-function homePage() {
-  return getUserRole() === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
-}
-
 function closeSideMenu() {
   if (sideMenu) sideMenu.style.left = "-250px";
-}
-
-const loginPages = [
-  "dashboard.html", "dashboardgw.html", "dashboardORSP.html", "boilerplatesgw.html",
-  "submissiongw.html", "profilegw.html", "settingsgw.html", "fill-template.html",
-  "manage-account-requests.html"
-];
-const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
-const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
-
-if (loginPages.includes(currentPage) && !localStorage.getItem("authToken")) {
-  window.location.href = "login.html";
-} else if (orspOnlyPages.includes(currentPage) && getUserRole() === "Grant Writer") {
-  window.location.href = homePage();
-} else if (grantWriterOnlyPages.includes(currentPage) && getUserRole() === "ORSP Officer") {
-  window.location.href = homePage();
 }
 
 // "Welcome, Name"
@@ -2066,19 +2416,102 @@ function logout() {
 }
 
 function showHelp() {
-  if (getUserRole() === "ORSP Officer") {
-    alert("ORSP Officer help:\n\n" +
-      "• Upload Template: add a new boilerplate file for Grant Writers.\n" +
-      "• Manage Templates: download or delete uploaded templates.\n" +
-      "• Review Submissions: search by Grant Writer name, review, download, or delete documents.\n" +
-      "• Review Accounts: approve or deny new Grant Writer and ORSP Officer accounts.");
-  } else {
-    alert("Grant Writer help:\n\n" +
-      "• Boilerplate Templates: download the latest approved templates.\n" +
-      "• Fill Out Template: group templates by project, fill fields, preview, and submit to ORSP.\n" +
-      "• History: review your templates (including ORSP edits), check status, and fix rejected items.\n" +
-      "• Profile / Settings: update your information and password.");
-  }
+  document.getElementById("orsp-help-modal")?.remove();
+
+  const isOrsp = getUserRole() === "ORSP Officer";
+
+  const overlay = document.createElement("div");
+  overlay.id = "orsp-help-modal";
+  overlay.className = "help-modal-backdrop";
+
+  const sections = isOrsp
+    ? [
+        {
+          title: "Upload & Manage Boilerplate Templates",
+          desc: "Upload official TAMIU .docx, .doc, or .pdf boilerplates by category, or download and remove outdated files."
+        },
+        {
+          title: "Review & Edit Submissions",
+          desc: "Filter submissions by status or search by Grant Writer or project. Open Review to inspect highlighted changes, edit template fields inline, or accept/request revisions."
+        },
+        {
+          title: "Document Diff Highlight Legend",
+          desc: "Yellow highlights indicate edits made by the Grant Writer; blue highlights indicate direct edits made by an ORSP Officer."
+        },
+        {
+          title: "Review User Accounts",
+          desc: "Approve or deny pending Grant Writer and ORSP Officer registration requests from the Review Accounts page."
+        }
+      ]
+    : [
+        {
+          title: "Boilerplate Templates",
+          desc: "Browse and download the latest ORSP-approved institutional documents grouped by category."
+        },
+        {
+          title: "Fill Out Template & Auto-Save",
+          desc: "Group templates under a Project Name, customize only the fields you need, preview the formatted Word document, or save a draft. Entries auto-backup locally every 10 seconds."
+        },
+        {
+          title: "Submission History & Revisions",
+          desc: "Track review statuses, read ORSP feedback, download approved .docx files, or use Fix & Resubmit when revisions are requested."
+        },
+        {
+          title: "Document Highlight Legend",
+          desc: "When previewing a reviewed submission, yellow highlights show your changes and blue highlights show edits made directly by ORSP."
+        }
+      ];
+
+  const cardsHtml = sections
+    .map(
+      (item) => `
+      <div class="help-guide-item">
+        <strong>${item.title}</strong>
+        <p>${item.desc}</p>
+      </div>`
+    )
+    .join("");
+
+  overlay.innerHTML = `
+    <div class="help-modal-card" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="help-modal-header">
+        <div>
+          <span class="help-modal-eyebrow">TAMIU ORSP PORTAL GUIDE</span>
+          <h2 id="help-modal-title">${isOrsp ? "ORSP Officer Quick Help" : "Grant Writer Quick Help"}</h2>
+        </div>
+        <button type="button" class="help-modal-close" aria-label="Close help">&times;</button>
+      </div>
+
+      <div class="help-modal-body">
+        ${cardsHtml}
+        <div class="help-contact-box">
+          <strong>Need Direct Assistance?</strong>
+          <p>Portal email notifications are sent from an automated, unmonitored account. For policy or grant questions, contact the Texas A&amp;M International University Office of Research &amp; Sponsored Projects directly.</p>
+        </div>
+      </div>
+
+      <div class="help-modal-footer">
+        <button type="button" class="action-btn primary help-modal-done">Got It</button>
+      </div>
+    </div>
+  `;
+
+  const closeModal = () => {
+    document.removeEventListener("keydown", onEsc);
+    overlay.remove();
+  };
+  const onEsc = (e) => {
+    if (e.key === "Escape") closeModal();
+  };
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeModal();
+  });
+  overlay.querySelector(".help-modal-close").addEventListener("click", closeModal);
+  overlay.querySelector(".help-modal-done").addEventListener("click", closeModal);
+  document.addEventListener("keydown", onEsc);
+
+  document.body.appendChild(overlay);
 }
 
 // ===== Notifications =====
@@ -2271,7 +2704,7 @@ async function showNotifications() {
     panel.hidden = false;
   } catch (error) {
     console.error("Notifications error:", error);
-    alert("Unable to load notifications.");
+    showPortalAlert("Unable to load notifications.", "error");
   }
 }
 
@@ -2349,6 +2782,7 @@ document.querySelectorAll(".nav-btn").forEach((button) => {
   else if (text.includes("Home")) button.addEventListener("click", () => { window.location.href = homePage(); });
   else if (text.includes("Help")) button.addEventListener("click", showHelp);
   else if (text.includes("Notifications")) button.addEventListener("click", showNotifications);
+  else if (text.includes("Settings")) button.addEventListener("click", () => { window.location.href = "settingsgw.html"; });
 });
 
 document.querySelectorAll(".logo-placeholder").forEach((button) => {
@@ -2412,11 +2846,10 @@ forgotPasswordForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to send the reset link.");
     }
 
-    alert(data.message + "\nCheck your inbox (and the spam folder).");
-    window.location.href = "login.html";
+    navigateWithToast("index.html", `${data.message} Check your inbox (and spam folder).`, "success");
   } catch (error) {
     console.error("Forgot password error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
@@ -2430,7 +2863,7 @@ resetPasswordForm?.addEventListener("submit", async (event) => {
   const confirmPassword = document.getElementById("reset-confirm-password").value;
 
   if (newPassword !== confirmPassword) {
-    alert("The passwords do not match.");
+    showPortalAlert("The passwords do not match.", "error");
     return;
   }
 
@@ -2450,17 +2883,16 @@ resetPasswordForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to reset the password.");
     }
 
-    alert(data.message);
     localStorage.setItem("selectedRole", params.get("role"));
-    window.location.href = "login.html";
+    navigateWithToast("index.html", data.message, "success");
   } catch (error) {
     console.error("Reset password error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 
 document.getElementById("reset-go-login-btn")?.addEventListener("click", () => {
-  window.location.href = "login.html";
+  window.location.href = "index.html";
 });
 
 // ===================================================================
@@ -2568,7 +3000,7 @@ if (profileCard && editProfileBtn) {
     });
 
     if (Object.values(updates).some((value) => value === "")) {
-      alert("Please fill in every field.");
+      showPortalAlert("Please fill in every field.", "error");
       return;
     }
 
@@ -2576,10 +3008,10 @@ if (profileCard && editProfileBtn) {
       await updateAccount(updates);
       editingProfile = false;
       renderProfile();
-      alert("Profile updated.");
+      showPortalAlert("Your profile information has been saved.", "success");
     } catch (error) {
       console.error("Profile update error:", error);
-      alert(error.message);
+      showPortalAlert(error.message, "error");
     }
   });
 }
@@ -2592,10 +3024,10 @@ async function promptAndUpdate(key, label) {
 
   try {
     await updateAccount({ [key]: value.trim() });
-    alert(`Your ${label} was updated.`);
+    showPortalAlert(`Your ${label} has been updated.`, "success");
   } catch (error) {
     console.error("Settings update error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 }
 
@@ -2616,7 +3048,7 @@ changePasswordForm?.addEventListener("submit", async (event) => {
   const confirmNewPassword = document.getElementById("confirm-new-password").value;
 
   if (newPassword !== confirmNewPassword) {
-    alert("The new passwords do not match.");
+    showPortalAlert("The new passwords do not match.", "error");
     return;
   }
 
@@ -2635,12 +3067,12 @@ changePasswordForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to change password.");
     }
 
-    alert(data.message);
     changePasswordForm.reset();
     changePasswordForm.hidden = true;
+    showPortalAlert(data.message, "success");
   } catch (error) {
     console.error("Change password error:", error);
-    alert(error.message);
+    showPortalAlert(error.message, "error");
   }
 });
 

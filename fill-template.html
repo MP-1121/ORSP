@@ -1,85 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fill Out Template</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main class="fill-page">
+    <main class="fill-page">
 
-    <!-- HEADER: title + template picker -->
-    <section class="fill-card fill-header">
-        <div>
-            <h1>📝 Fill Out a Boilerplate Template</h1>
-            <p>Pick a template and type only what you want to change. Any box you leave empty keeps the standard ORSP wording (shown in gray).</p>
-        </div>
-        <div class="template-picker">
-            <label for="template-select">Template</label>
-            <select id="template-select">
-                <option value="">Loading templates...</option>
-            </select>
-        </div>
-    </section>
-
-    <!-- THE FORM: built by script.js for the selected template -->
-    <form id="fill-template-form" class="fill-form">
-        <div id="template-fields"></div>
-
-        <div class="fill-actions">
-            <button type="button" class="action-btn primary" id="preview-template-btn">👁 Preview</button>
-            <button type="submit" class="action-btn">⬇ Download Word File</button>
-            <button type="button" class="action-btn" id="reset-template-btn">↺ Clear Fields</button>
-        </div>
-    </form>
-
-    <!-- PREVIEW -->
-    <section id="template-preview-section" class="fill-card template-preview-section" hidden>
-        <div class="fill-card-title">
-            <h2>Preview</h2>
-            <p class="preview-legend"><mark>Highlighted text</mark> = what you edited. Everything else is the standard ORSP wording.</p>
-        </div>
-        <div id="template-preview" class="template-preview"></div>
-        <div class="fill-actions inline">
-            <button type="button" class="action-btn primary" id="preview-send-btn">📤 Send to ORSP</button>
-            <button type="button" class="action-btn" id="preview-download-btn">⬇ Download Word File</button>
-            <button type="button" class="action-btn" id="preview-close-btn">✕ Close Preview</button>
-        </div>
-    </section>
-
-    <!-- SEND THE FILLED TEMPLATE TO ORSP -->
-    <section class="fill-card send-section" id="send-section">
-        <div class="fill-card-title">
-            <h2>📤 Send to ORSP for Review</h2>
-            <p>When your template looks good, send it to ORSP. You will get a notification when it is accepted or rejected.</p>
-        </div>
-
-        <div class="field-grid">
-            <div class="field">
-                <label for="send-project">Project Name *</label>
-                <input type="text" id="send-project" placeholder="e.g., Smart Sensors NSF Grant">
+        <!-- HEADER: title + template picker -->
+        <section class="fill-card fill-header">
+            <div>
+                <h1>📝 Fill Out a Boilerplate Template</h1>
+                <p>Pick a template and type only what you want to change. Any box you leave empty keeps the standard
+                    ORSP wording (shown in gray).</p>
             </div>
-            <div class="field">
-                <label for="send-title">Submission Title *</label>
-                <input type="text" id="send-title" placeholder="e.g., NSF Facilities - Smart Sensors Lab">
+            <div class="template-picker">
+                <label for="template-select">Template</label>
+                <select id="template-select">
+                    <option value="">Loading templates...</option>
+                </select>
             </div>
-            <div class="field">
-                <label for="send-agency">Funding Agency</label>
-                <input type="text" id="send-agency" placeholder="e.g., NSF">
-            </div>
-            <div class="field wide">
-                <label for="send-notes">Notes for ORSP</label>
-                <textarea id="send-notes" rows="3" placeholder="Anything ORSP should know (optional)"></textarea>
-            </div>
-        </div>
+        </section>
 
-       <div class="fill-actions inline">
-            <button type="button" class="action-btn primary send-btn" id="send-to-orsp-btn">Send to ORSP</button>
-            <button type="button" class="action-btn send-btn" id="save-draft-btn">Save Draft</button>
-        </div>
-    </section>
-</main>
-<script src="script.js"></script>
+        <!-- THE FORM: built by script.js for the selected template -->
+        <form id="fill-template-form" class="fill-form">
+            <div id="template-fields"></div>
+
+            <div class="fill-actions">
+                <button type="button" class="action-btn primary" id="preview-template-btn">👁 Preview</button>
+                <button type="submit" class="action-btn">⬇ Download Word File</button>
+                <button type="button" class="action-btn" id="reset-template-btn">↺ Clear Fields</button>
+            </div>
+        </form>
+
+        <!-- PREVIEW -->
+        <section id="template-preview-section" class="fill-card template-preview-section" hidden>
+            <div class="fill-card-title">
+                <h2>Preview</h2>
+                <p class="preview-legend"><mark>Highlighted text</mark> = what you edited. Everything else is the
+                    standard ORSP wording.</p>
+            </div>
+            <div class="preview-view-toggle">
+                <button type="button" class="action-btn primary" id="view-highlighted-btn">🖍 Highlighted
+                    changes</button>
+                <button type="button" class="action-btn" id="view-word-btn">📄 Word layout</button>
+            </div>
+            <div id="template-preview" class="template-preview"></div>
+            <div id="word-preview" hidden></div>
+            <p id="word-preview-status" hidden></p>
+            <div class="fill-actions inline">
+                <button type="button" class="action-btn primary" id="preview-send-btn">📤 Send to ORSP</button>
+                <button type="button" class="action-btn" id="preview-download-btn">⬇ Download Word File</button>
+                <button type="button" class="action-btn" id="preview-close-btn">✕ Close Preview</button>
+            </div>
+        </section>
+
+        <!-- SEND THE FILLED TEMPLATE TO ORSP -->
+        <section class="fill-card send-section" id="send-section">
+            <div class="fill-card-title">
+                <h2>📤 Send to ORSP for Review</h2>
+                <p>When your template looks good, send it to ORSP. You will get a notification when it is accepted or
+                    rejected.</p>
+            </div>
+
+            <div class="field-grid">
+                <div class="field">
+                    <label for="send-project">Project Name *</label>
+                    <input type="text" id="send-project" placeholder="e.g., Smart Sensors NSF Grant">
+                </div>
+                <div class="field">
+                    <label for="send-title">Submission Title *</label>
+                    <input type="text" id="send-title" placeholder="e.g., NSF Facilities - Smart Sensors Lab">
+                </div>
+                <div class="field">
+                    <label for="send-agency">Funding Agency</label>
+                    <input type="text" id="send-agency" placeholder="e.g., NSF">
+                </div>
+                <div class="field wide">
+                    <label for="send-notes">Notes for ORSP</label>
+                    <textarea id="send-notes" rows="3" placeholder="Anything ORSP should know (optional)"></textarea>
+                </div>
+            </div>
+
+            <div class="fill-actions inline">
+                <button type="button" class="action-btn primary send-btn" id="send-to-orsp-btn">Send to ORSP</button>
+                <button type="button" class="action-btn send-btn" id="save-draft-btn">Save Draft</button>
+            </div>
+        </section>
+    </main>
+    <script src="vendor/jszip.min.js"></script>
+    <script src="vendor/docx-preview.min.js"></script>
+    <script src="script.js?v=8"></script>
+    <script src="word-preview.js?v=8"></script>
 </body>
+
 </html>

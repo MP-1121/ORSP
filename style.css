@@ -1,5 +1,5 @@
 :root {
-  --color-primary: #800000;
+  --color-primary: #681327;
   --color-secondary: #333;
   --color-light: #f5f5f5;
   --color-dark: #111;
@@ -158,7 +158,7 @@ body {
 }
 
 .back-btn {
-  background: #800000;
+  background: #681327;
   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
@@ -172,7 +172,7 @@ body {
 }
 
 .back-btn:hover {
-  background: #6a0000;
+  background: #4a0b1a;
 }
 
 .create-form {
@@ -184,7 +184,7 @@ body {
 }
 
 .btn-primary {
-  background: #800000;
+  background: #681327;
   color: #fff;
   border: none;
   padding: 0.5rem 1rem;
@@ -197,12 +197,12 @@ body {
 }
 
 .btn-primary:hover {
-  background: #6a0000;
+  background: #4a0b1a;
 }
 
 .forgot {
   font-size: 0.85rem;
-  color: #800000;
+  color: #681327;
   margin-top: 5px;
   margin-bottom: 10px;
   cursor: pointer;
@@ -212,13 +212,13 @@ body {
   display: flex;
   gap: 10px;
   padding: 10px;
-  background: #800000;
+  background: #681327;
 }
 
 .nav-btn {
   background: #fff;
-  color: #800000;
-  border: 2px solid #800000;
+  color: #681327;
+  border: 2px solid #681327;
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
@@ -226,7 +226,7 @@ body {
 }
 
 .nav-btn:hover {
-  background: #800000;
+  background: #681327;
   color: #fff;
 }
 
@@ -236,26 +236,29 @@ body {
   left: -250px;
   width: 250px;
   height: 100%;
-  background: #800000;
+  background: linear-gradient(180deg, #520d1d 0%, #681327 55%, #4a0b1a 100%);
+  border-right: 3px solid #c5a059;
   padding: 20px;
   transition: left 0.3s ease;
   display: flex;
   flex-direction: column;
   gap: 15px;
+  z-index: 1000;
 }
 
 .side-btn {
   background: #fff;
-  color: #800000;
+  color: #681327;
   border: none;
   padding: 0.7rem 1rem;
   font-size: 1rem;
+  font-weight: 600;
   border-radius: 4px;
   cursor: pointer;
 }
 
 .side-btn:hover {
-  background: #6a0000;
+  background: #4a0b1a;
   color: #fff;
 }
 
@@ -265,16 +268,17 @@ body {
 
 .back-sidebar {
   background: #fff;
-  color: #800000;
+  color: #681327;
   border: none;
   padding: 0.7rem 1rem;
   font-size: 1rem;
+  font-weight: 600;
   border-radius: 4px;
   cursor: pointer;
 }
 
 .back-sidebar:hover {
-  background: #6a0000;
+  background: #4a0b1a;
   color: #fff;
 }
 
@@ -738,9 +742,20 @@ body.compact-view .subpage-back-bar {
   color: #333;
 }
 
-.status-in_review { background: #fff3cd; color: #7a5d00; }
-.status-approved { background: #d4edda; color: #155724; }
-.status-revisions_requested { background: #f8d7da; color: #721c24; }
+.status-in_review {
+  background: #fff3cd;
+  color: #7a5d00;
+}
+
+.status-approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-revisions_requested {
+  background: #f8d7da;
+  color: #721c24;
+}
 
 /* ===================================================================
    Layout for the dashboard pages (top bar, sections, tables)
@@ -795,7 +810,7 @@ body.compact-view .subpage-back-bar {
 
 .boilerplates-header {
   background: #fff;
-  border-left: 6px solid #800000;
+  border-left: 6px solid #681327;
   border-radius: var(--radius-md);
   padding: 24px 28px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
@@ -803,7 +818,7 @@ body.compact-view .subpage-back-bar {
 
 .boilerplates-header h1 {
   margin: 0 0 8px;
-  color: #800000;
+  color: #681327;
 }
 
 .boilerplates-header p {
@@ -827,7 +842,7 @@ body.compact-view .subpage-back-bar {
 
 .section-title h2 {
   margin: 0;
-  color: #800000;
+  color: #681327;
 }
 
 .section-title p {
@@ -850,7 +865,7 @@ body.compact-view .subpage-back-bar {
   gap: 10px;
   padding: 18px;
   border: 1px solid #e3e3e3;
-  border-top: 4px solid #800000;
+  border-top: 4px solid #681327;
   border-radius: var(--radius-sm);
   background: #fafafa;
 }
@@ -883,7 +898,7 @@ body.compact-view .subpage-back-bar {
 .file-group h3 {
   margin: 0 0 10px;
   font-size: 1rem;
-  color: #800000;
+  color: #681327;
 }
 
 .empty-note {
@@ -905,8 +920,8 @@ body.compact-view .subpage-back-bar {
 
 .boilerplates-table th {
   text-align: left;
-  background: #f6eeee;
-  color: #800000;
+  background: #fdf2f5;
+  color: #681327;
   padding: 10px 12px;
   border-bottom: 2px solid #e6d3d3;
 }
@@ -924,7 +939,7 @@ body.compact-view .subpage-back-bar {
 /* Small maroon button used for Download / Preview / links */
 .download-btn {
   display: inline-block;
-  background: #800000;
+  background: #681327;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -936,7 +951,7 @@ body.compact-view .subpage-back-bar {
 }
 
 .download-btn:hover {
-  background: #6a0000;
+  background: #4a0b1a;
 }
 
 /* ===== Review panel (ORSP) ===== */
@@ -948,17 +963,17 @@ body.compact-view .subpage-back-bar {
 
 .secondary-btn {
   background: #fff;
-  color: #800000;
-  border: 1px solid #800000;
+  color: #681327;
+  border: 1px solid #681327;
 }
 
 .secondary-btn:hover {
-  background: #f6eeee;
-  color: #800000;
+  background: #fdf2f5;
+  color: #681327;
 }
 
 .review-panel {
-  border-top: 5px solid #800000;
+  border-top: 5px solid #681327;
 }
 
 .review-panel textarea {
@@ -987,13 +1002,31 @@ body.compact-view .subpage-back-bar {
   margin-top: 0;
 }
 
-.accept-btn { background: #2e7d32; }
-.accept-btn:hover { background: #1b5e20; }
-.reject-btn { background: #c62828; }
-.reject-btn:hover { background: #8e0000; }
+.accept-btn {
+  background: #2e7d32;
+}
 
-.status-submitted { background: #e3ecf8; color: #1f4e8c; }
-.status-rejected { background: #f8d7da; color: #721c24; }
+.accept-btn:hover {
+  background: #1b5e20;
+}
+
+.reject-btn {
+  background: #c62828;
+}
+
+.reject-btn:hover {
+  background: #8e0000;
+}
+
+.status-submitted {
+  background: #e3ecf8;
+  color: #1f4e8c;
+}
+
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
 
 /* ===== Send to ORSP (Fill Out Template page) ===== */
 .send-section {
@@ -1001,13 +1034,13 @@ body.compact-view .subpage-back-bar {
   padding: 20px 24px;
   background: #fff;
   border: 1px solid #e3e3e3;
-  border-top: 4px solid #800000;
+  border-top: 4px solid #681327;
   border-radius: var(--radius-md);
 }
 
 .send-section h3 {
   margin-top: 0;
-  color: #800000;
+  color: #681327;
 }
 
 .send-section input,
@@ -1065,7 +1098,7 @@ body.compact-view .subpage-back-bar {
 
 .notification-header h3 {
   margin: 6px 0;
-  color: #800000;
+  color: #681327;
 }
 
 .notification-close {
@@ -1100,11 +1133,22 @@ body.compact-view .subpage-back-bar {
   white-space: pre-wrap;
 }
 
-.notification-approved { border-left-color: #2e7d32; }
+.notification-approved {
+  border-left-color: #2e7d32;
+}
+
 .notification-rejected,
-.notification-revisions_requested { border-left-color: #c62828; }
-.notification-in_review { border-left-color: #f9a825; }
-.notification-submitted { border-left-color: #1f4e8c; }
+.notification-revisions_requested {
+  border-left-color: #c62828;
+}
+
+.notification-in_review {
+  border-left-color: #f9a825;
+}
+
+.notification-submitted {
+  border-left-color: #1f4e8c;
+}
 
 .notification-toast {
   position: fixed;
@@ -1129,8 +1173,15 @@ body.compact-view .subpage-back-bar {
 }
 
 @keyframes toast-in {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* ===================================================================
@@ -1158,13 +1209,13 @@ body.compact-view .subpage-back-bar {
   align-items: flex-end;
   gap: 24px;
   flex-wrap: wrap;
-  border-left: 6px solid #800000;
+  border-left: 6px solid #681327;
 }
 
 .fill-header h1 {
   margin: 0 0 6px;
   font-size: 1.5rem;
-  color: #800000;
+  color: #681327;
 }
 
 .fill-header p {
@@ -1181,13 +1232,13 @@ body.compact-view .subpage-back-bar {
   display: block;
   font-weight: 600;
   font-size: 0.85rem;
-  color: #800000;
+  color: #681327;
   margin-bottom: 4px;
 }
 
 #template-select {
   margin: 0;
-  border: 2px solid #800000;
+  border: 2px solid #681327;
   font-weight: 600;
   background: #fff;
 }
@@ -1218,7 +1269,7 @@ body.compact-view .subpage-back-bar {
 .fill-card-title h2 {
   margin: 0;
   font-size: 1.15rem;
-  color: #800000;
+  color: #681327;
 }
 
 .fill-card-title p {
@@ -1279,8 +1330,8 @@ body.compact-view .subpage-back-bar {
 .field textarea:focus,
 .table-field input:focus {
   outline: none;
-  border-color: #800000;
-  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.14);
   background: #fff;
 }
 
@@ -1315,7 +1366,7 @@ body.compact-view .subpage-back-bar {
 }
 
 .checkbox-field input {
-  accent-color: #800000;
+  accent-color: #681327;
   width: 16px;
   height: 16px;
 }
@@ -1362,9 +1413,9 @@ body.compact-view .subpage-back-bar {
   margin: 0;
   padding: 10px 18px;
   border-radius: var(--radius-sm);
-  border: 1px solid #800000;
+  border: 1px solid #681327;
   background: #fff;
-  color: #800000;
+  color: #681327;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -1372,16 +1423,16 @@ body.compact-view .subpage-back-bar {
 }
 
 .fill-page .action-btn:hover {
-  background: #f6eeee;
+  background: #fdf2f5;
 }
 
 .fill-page .action-btn.primary {
-  background: #800000;
+  background: #681327;
   color: #fff;
 }
 
 .fill-page .action-btn.primary:hover {
-  background: #6a0000;
+  background: #4a0b1a;
 }
 
 .fill-page .action-btn:disabled {
@@ -1396,7 +1447,7 @@ body.compact-view .subpage-back-bar {
 .fill-page .send-section {
   margin-top: 0;
   border: none;
-  border-top: 4px solid #800000;
+  border-top: 4px solid #681327;
 }
 
 .fill-page .template-preview-section {
@@ -1442,8 +1493,8 @@ body.compact-view .subpage-back-bar {
 .history-search:focus,
 .history-filter:focus {
   outline: none;
-  border-color: #800000;
-  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.14);
 }
 
 /* ===== Account Management ===== */
@@ -1468,12 +1519,12 @@ body.compact-view .subpage-back-bar {
 }
 
 .status-tab:hover {
-  border-color: #800000;
+  border-color: #681327;
 }
 
 .status-tab.active {
-  background: #800000;
-  border-color: #800000;
+  background: #681327;
+  border-color: #681327;
   color: #fff;
 }
 
@@ -1490,9 +1541,20 @@ body.compact-view .subpage-back-bar {
   color: #555;
 }
 
-.account-pending { background: #fff3cd; color: #7a5d00; }
-.account-approved { background: #d4edda; color: #155724; }
-.account-denied { background: #f8d7da; color: #721c24; }
+.account-pending {
+  background: #fff3cd;
+  color: #7a5d00;
+}
+
+.account-approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.account-denied {
+  background: #f8d7da;
+  color: #721c24;
+}
 
 .accounts-page .accounts-back {
   width: auto;
@@ -1515,9 +1577,9 @@ body.compact-view .subpage-back-bar {
   margin: 0;
   padding: 10px 18px;
   border-radius: var(--radius-sm);
-  border: 1px solid #800000;
+  border: 1px solid #681327;
   background: #fff;
-  color: #800000;
+  color: #681327;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -1525,16 +1587,16 @@ body.compact-view .subpage-back-bar {
 }
 
 .page-actions .action-btn:hover {
-  background: #f6eeee;
+  background: #fdf2f5;
 }
 
 .page-actions .action-btn.primary {
-  background: #800000;
+  background: #681327;
   color: #fff;
 }
 
 .page-actions .action-btn.primary:hover {
-  background: #6a0000;
+  background: #4a0b1a;
 }
 
 /* ===== Profile ===== */
@@ -1565,7 +1627,7 @@ body.compact-view .subpage-back-bar {
 
 .profile-label {
   font-weight: 600;
-  color: #800000;
+  color: #681327;
   font-size: 0.9rem;
 }
 
@@ -1586,8 +1648,8 @@ body.compact-view .subpage-back-bar {
 
 .profile-card .profile-input:focus {
   outline: none;
-  border-color: #800000;
-  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.14);
 }
 
 /* ===== Settings ===== */
@@ -1599,16 +1661,46 @@ body.compact-view .subpage-back-bar {
 }
 
 /* ===== Submission status badges ===== */
-.status-SUBMITTED_TO_ORSP { background: #e3ecf8; color: #1f4e8c; }
-.status-UNDER_REVIEW { background: #fff3cd; color: #7a5d00; }
-.status-APPROVED { background: #d4edda; color: #155724; }
-.status-REVISION_REQUESTED { background: #f8d7da; color: #721c24; }
-.status-DRAFT { background: #eee; color: #444; }
+.status-SUBMITTED_TO_ORSP {
+  background: #e3ecf8;
+  color: #1f4e8c;
+}
 
-.notification-APPROVED { border-left-color: #2e7d32; }
-.notification-REVISION_REQUESTED { border-left-color: #c62828; }
-.notification-UNDER_REVIEW { border-left-color: #f9a825; }
-.notification-SUBMITTED_TO_ORSP { border-left-color: #1f4e8c; }
+.status-UNDER_REVIEW {
+  background: #fff3cd;
+  color: #7a5d00;
+}
+
+.status-APPROVED {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-REVISION_REQUESTED {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-DRAFT {
+  background: #eee;
+  color: #444;
+}
+
+.notification-APPROVED {
+  border-left-color: #2e7d32;
+}
+
+.notification-REVISION_REQUESTED {
+  border-left-color: #c62828;
+}
+
+.notification-UNDER_REVIEW {
+  border-left-color: #f9a825;
+}
+
+.notification-SUBMITTED_TO_ORSP {
+  border-left-color: #1f4e8c;
+}
 
 .feedback-cell {
   max-width: 280px;
@@ -1618,7 +1710,7 @@ body.compact-view .subpage-back-bar {
 /* "Fixing a rejected submission" banner on the Fill Out Template page */
 .resubmit-banner {
   border-left: 6px solid #c62828;
-  background: #fff5f5;
+  background: #fdf2f5;
 }
 
 .resubmit-banner h2 {
@@ -1740,7 +1832,7 @@ body.compact-view .subpage-back-bar {
 .kpi-card {
   background: #fff;
   border: 1px solid #e5d8db;
-  border-top: 4px solid #7a0019;
+  border-top: 4px solid #681327;
   border-radius: 10px;
   padding: 14px 16px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
@@ -1758,7 +1850,7 @@ body.compact-view .subpage-back-bar {
 
 .kpi-value {
   font-size: 1.25rem;
-  color: #5c0013;
+  color: #4a0b1a;
 }
 
 mark.changed-field {
@@ -1786,7 +1878,7 @@ mark.orsp-changed-field {
 .orsp-inline-editor {
   background: #ffffff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #7a0000;
+  border-left: 4px solid #681327;
   border-radius: 12px;
   padding: 22px 24px;
   margin: 16px 0 20px;
@@ -1806,7 +1898,7 @@ mark.orsp-changed-field {
 }
 
 .orsp-top-nav {
-  background: linear-gradient(135deg, #5c0000 0%, #7a0000 60%, #4d0000 100%);
+  background: linear-gradient(135deg, #520d1d 0%, #681327 55%, #4a0b1a 100%);
   border-bottom: 3px solid #c5a059;
   padding-bottom: 24px;
   display: flex;
@@ -1872,7 +1964,7 @@ mark.orsp-changed-field {
   gap: 16px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
-  border-left: 5px solid #8b0029;
+  border-left: 5px solid #681327;
   border-radius: 12px;
   padding: 20px 24px;
   margin-bottom: 22px;
@@ -1885,7 +1977,7 @@ mark.orsp-changed-field {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #8b0029;
+  color: #681327;
   margin-bottom: 4px;
 }
 
@@ -1918,13 +2010,13 @@ mark.orsp-changed-field {
 }
 
 .hero-cta-primary {
-  background: #8b0029;
+  background: #681327;
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(139, 0, 41, 0.25);
+  box-shadow: 0 2px 6px rgba(104, 19, 39, 0.25);
 }
 
 .hero-cta-primary:hover {
-  background: #6e0020;
+  background: #4a0b1a;
   transform: translateY(-1px);
 }
 
@@ -1972,17 +2064,37 @@ mark.orsp-changed-field {
   background: #f3f4f6;
 }
 
-.kpi-amber { border-top: 4px solid #d97706 !important; }
-.kpi-amber .kpi-icon-badge { background: #fef3c7; }
+.kpi-amber {
+  border-top: 4px solid #d97706 !important;
+}
 
-.kpi-emerald { border-top: 4px solid #059669 !important; }
-.kpi-emerald .kpi-icon-badge { background: #d1fae5; }
+.kpi-amber .kpi-icon-badge {
+  background: #fef3c7;
+}
 
-.kpi-maroon { border-top: 4px solid #8b0029 !important; }
-.kpi-maroon .kpi-icon-badge { background: #fce7f3; }
+.kpi-emerald {
+  border-top: 4px solid #059669 !important;
+}
 
-.kpi-indigo { border-top: 4px solid #4f46e5 !important; }
-.kpi-indigo .kpi-icon-badge { background: #e0e7ff; }
+.kpi-emerald .kpi-icon-badge {
+  background: #d1fae5;
+}
+
+.kpi-maroon {
+  border-top: 4px solid #681327 !important;
+}
+
+.kpi-maroon .kpi-icon-badge {
+  background: #fce7f3;
+}
+
+.kpi-indigo {
+  border-top: 4px solid #4f46e5 !important;
+}
+
+.kpi-indigo .kpi-icon-badge {
+  background: #e0e7ff;
+}
 
 .kpi-caption {
   font-size: 0.78rem;
@@ -2036,9 +2148,17 @@ mark.orsp-changed-field {
   margin-right: 5px;
 }
 
-.dot-approved { background: #10b981; }
-.dot-pending { background: #f59e0b; }
-.dot-revision { background: #ef4444; }
+.dot-approved {
+  background: #10b981;
+}
+
+.dot-pending {
+  background: #f59e0b;
+}
+
+.dot-revision {
+  background: #ef4444;
+}
 
 .pipeline-track {
   height: 11px;
@@ -2053,9 +2173,17 @@ mark.orsp-changed-field {
   transition: width 0.4s ease;
 }
 
-.seg-approved { background: #10b981; }
-.seg-pending { background: #f59e0b; }
-.seg-revision { background: #ef4444; }
+.seg-approved {
+  background: #10b981;
+}
+
+.seg-pending {
+  background: #f59e0b;
+}
+
+.seg-revision {
+  background: #ef4444;
+}
 
 /* Quick Action Cards */
 .orsp-quick-actions .quick-card {
@@ -2144,8 +2272,8 @@ mark.orsp-changed-field {
 
 .dropzone-box:hover,
 .dropzone-box.drag-over {
-  border-color: #8b0029;
-  background: #fff5f7;
+  border-color: #681327;
+  background: #fdf2f5;
 }
 
 .dropzone-icon {
@@ -2207,9 +2335,9 @@ mark.orsp-changed-field {
 }
 
 .filter-pill.active {
-  background: #8b0029;
+  background: #681327;
   color: #ffffff;
-  border-color: #8b0029;
+  border-color: #681327;
 }
 
 .styled-table thead th {
@@ -2303,8 +2431,8 @@ mark.orsp-changed-field {
 }
 
 .gw-tpl-item:hover {
-  border-color: #8b0029;
-  background: #fff5f7;
+  border-color: #681327;
+  background: #fdf2f5;
   transform: translateX(3px);
 }
 
@@ -2316,7 +2444,7 @@ mark.orsp-changed-field {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.5px;
-  background: #8b0029;
+  background: #681327;
   color: #ffffff;
 }
 
@@ -2357,9 +2485,9 @@ mark.orsp-changed-field {
 }
 
 .subpage-back-link:hover {
-  border-color: #7a0000;
-  color: #7a0000;
-  background: #fff5f5;
+  border-color: #681327;
+  color: #681327;
+  background: #fdf2f5;
 }
 
 /* ===== AUTH PORTAL CARD LAYOUT (LOGIN / CREATE ACCOUNT) ===== */
@@ -2485,8 +2613,8 @@ body.auth-portal-page {
 .auth-field input:focus,
 .auth-field select:focus {
   outline: none;
-  border-color: #7a0000;
-  box-shadow: 0 0 0 3px rgba(122, 0, 0, 0.12);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.14);
 }
 
 .auth-actions {
@@ -2501,7 +2629,7 @@ body.auth-portal-page {
   height: 45px;
   border: none;
   border-radius: 9px;
-  background: #7a0000;
+  background: #681327;
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -2510,7 +2638,7 @@ body.auth-portal-page {
 }
 
 .auth-btn-primary:hover {
-  background: #5c0000;
+  background: #4a0b1a;
 }
 
 .auth-btn-secondary {
@@ -2582,8 +2710,8 @@ body.auth-portal-page {
 .upload-meta-grid select:focus,
 .upload-meta-grid input[type="text"]:focus {
   outline: none;
-  border-color: #7a0000;
-  box-shadow: 0 0 0 3px rgba(122, 0, 0, 0.12);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.14);
 }
 
 #submissions-section .section-header-row {
@@ -2620,7 +2748,7 @@ body.auth-portal-page {
 #review-panel.review-panel {
   background: #ffffff;
   border: 1px solid #e5e7eb;
-  border-top: 4px solid #7a0000;
+  border-top: 4px solid #681327;
   border-radius: 12px;
   padding: 24px 28px;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
@@ -2654,7 +2782,7 @@ body.auth-portal-page {
 .orsp-inline-editor {
   background: #fffafa;
   border: 1px solid #ebd4d4;
-  border-left: 4px solid #7a0000;
+  border-left: 4px solid #681327;
   border-radius: 10px;
   padding: 20px 22px;
   margin: 18px 0;
@@ -2665,7 +2793,7 @@ body.auth-portal-page {
   margin: 0 0 4px;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #7a0000;
+  color: #681327;
 }
 
 .orsp-inline-editor-head {
@@ -2723,8 +2851,8 @@ body.auth-portal-page {
 #orsp-inline-fields input:focus,
 #orsp-inline-fields textarea:focus {
   outline: none;
-  border-color: #7a0000;
-  box-shadow: 0 0 0 3px rgba(122, 0, 0, 0.1);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.12);
 }
 
 .orsp-inline-editor .review-actions {
@@ -2779,8 +2907,8 @@ body.auth-portal-page {
 
 .review-feedback-group textarea:focus {
   outline: none;
-  border-color: #7a0000;
-  box-shadow: 0 0 0 3px rgba(122, 0, 0, 0.12);
+  border-color: #681327;
+  box-shadow: 0 0 0 3px rgba(104, 19, 39, 0.14);
 }
 
 .review-panel .review-actions {
@@ -2790,11 +2918,11 @@ body.auth-portal-page {
   gap: 10px;
 }
 
-/* ===== MAROON "EDIT DOCUMENT FIELDS" BUTTON ===== */
+/* ===== BURGUNDY "EDIT DOCUMENT FIELDS" BUTTON ===== */
 #toggle-orsp-edit-btn.orsp-edit-btn {
-  background-color: #7a0000;
+  background-color: #681327;
   color: #ffffff;
-  border: 1px solid #5c0000;
+  border: 1px solid #4a0b1a;
   border-radius: 8px;
   padding: 10px 18px;
   font-size: 0.92rem;
@@ -2804,12 +2932,12 @@ body.auth-portal-page {
 }
 
 #toggle-orsp-edit-btn.orsp-edit-btn:hover {
-  background-color: #5c0000;
-  box-shadow: 0 3px 10px rgba(122, 0, 0, 0.22);
+  background-color: #4a0b1a;
+  box-shadow: 0 3px 10px rgba(104, 19, 39, 0.22);
 }
 
 #toggle-orsp-edit-btn.orsp-edit-btn:active {
-  background-color: #460000;
+  background-color: #3a0814;
 }
 
 .review-edit-trigger-row {
@@ -2826,9 +2954,9 @@ body.auth-portal-page {
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  background-color: #7a0000;
+  background-color: #681327;
   color: #ffffff;
-  border: 1px solid #5c0000;
+  border: 1px solid #4a0b1a;
   border-radius: 6px;
   padding: 6px 12px;
   line-height: 1.25;
@@ -2837,12 +2965,12 @@ body.auth-portal-page {
 }
 
 .review-edit-trigger-row #toggle-orsp-edit-btn.orsp-edit-btn:hover {
-  background-color: #5c0000;
-  box-shadow: 0 2px 6px rgba(122, 0, 0, 0.2);
+  background-color: #4a0b1a;
+  box-shadow: 0 2px 6px rgba(104, 19, 39, 0.2);
 }
 
 .review-edit-trigger-row #toggle-orsp-edit-btn.orsp-edit-btn:active {
-  background-color: #460000;
+  background-color: #3a0814;
 }
 
 /* ===== FINAL HIGH-SPECIFICITY TWO-COLOR DIFF HIGHLIGHTS ===== */
@@ -3149,9 +3277,2050 @@ body.dark-mode .fill-actions {
   border-top-color: #2d3548;
 }
 
+/* Fix white #template-select dropdown on Fill Out Template page */
+body.dark-mode #template-select {
+  background: #141821;
+  color: #f8fafc;
+  border-color: #f87171;
+}
+
+/* Darken the Grant Writer "Action Needed" alert banner */
+body.dark-mode .gw-action-banner {
+  background: #2a161b;
+  border-color: #7f1d1d;
+  border-left-color: #ef4444;
+}
+
+body.dark-mode .gw-action-banner-text strong {
+  color: #fca5a5;
+}
+
+body.dark-mode .gw-action-banner-text p {
+  color: #fecaca;
+}
+
+/* Soften top-nav buttons & KPI icon badges in Dark Mode */
+body.dark-mode .nav-btn {
+  background: #1e2433;
+  color: #f8fafc;
+  border-color: rgba(243, 210, 142, 0.45);
+}
+
+body.dark-mode .nav-btn:hover {
+  background: #681327;
+  color: #ffffff;
+  border-color: #f3d28e;
+}
+
+body.dark-mode .kpi-icon-badge {
+  background: #252c3d !important;
+}
+
+body.dark-mode .orsp-quick-actions .qc-icon {
+  background: #2a1d24;
+}
+
+/* Crisp separation for sticky bottom action bar & resubmission banner */
+body.dark-mode .fill-actions {
+  background: rgba(20, 24, 33, 0.96);
+  border: 1px solid #334155;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .resubmit-banner {
+  background: #2a161b;
+  border-left-color: #ef4444;
+}
+
+body.dark-mode .resubmit-banner h2 {
+  color: #fca5a5;
+}
+
 /* Keep the .docx preview looking like white paper */
 body.dark-mode .template-preview {
   background: #ffffff;
   color: #1f2937;
   border-color: #334155;
+}
+
+/* ===== Vanessa: welcome, create-account, pending-approval, reset-password pages ===== */
+/* ==========================================
+   LOGIN PAGE DESIGN
+   ========================================== */
+
+/* Background and page layout */
+body.login-page {
+  background: #f3f0ee;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+/* White login card */
+.login-page .create-container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Welcome Back heading */
+.login-page .create-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #252525;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* Subtitle */
+.login-page .login-subtitle {
+  color: #777777;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* Login form */
+.login-page .create-form {
+  width: 100%;
+  text-align: left;
+}
+
+/* Labels */
+.login-page .create-form label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* Email and password fields */
+.login-page .create-form input {
+  width: 100%;
+  height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Input focus effect */
+.login-page .create-form input:focus {
+  outline: none;
+  border-color: #890606;
+  box-shadow: 0 0 0 3px rgba(137, 6, 6, 0.12);
+}
+
+/* Forgot password */
+.login-page .forgot {
+  text-align: right;
+  color: #890606;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/* Login button */
+.login-page .login-btn {
+  width: 100%;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.login-page .login-btn:hover {
+  background: #6a0000;
+  transform: translateY(-1px);
+}
+
+/* Back button */
+.login-page .back-btn {
+  width: 100%;
+  background: #ffffff;
+  color: #555555;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s;
+}
+
+.login-page .back-btn:hover {
+  background: #f5f5f5;
+}
+
+/* Footer */
+.login-page footer {
+  margin-top: 24px;
+  text-align: center;
+  color: #777777;
+  font-size: 0.85rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .login-page .create-container {
+    padding: 28px 22px;
+  }
+
+  .login-page .create-container h2 {
+    font-size: 1.7rem;
+  }
+}
+
+/* Login page background image with maroon gradient */
+body.login-page {
+  background-image: linear-gradient(135deg, rgba(128, 0, 0, 0.45), rgba(128, 0, 0, 0.05), rgba(128, 0, 0, 0.40)), url("Images/login-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Copyright text in bottom-right corner */
+.login-page footer {
+  position: fixed;
+  bottom: 20px;
+  left: 30px;
+  margin-top: 0;
+  text-align: right;
+  color: black;
+  font-size: 0.85rem;
+}
+
+/* TAMIU university logo */
+.login-page .login-logo {
+  width: 100px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+/* ==========================================
+   WELCOMING PAGE LAYOUT
+   ========================================== */
+
+/* Overall page layout */
+body.welcome-page {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: #65132e;
+}
+
+/* University photograph banner */
+.welcome-page .welcome-banner {
+  width: 100%;
+  height: 550px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* TAMIU campus sunset photograph */
+.welcome-page .welcome-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
+}
+
+/* Main maroon welcoming section */
+.welcome-page .welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 40px 30px 50px;
+  text-align: center;
+  background: #65132e;
+}
+
+/* University logo */
+.welcome-page .welcome-logo {
+  width: 110px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* Welcome heading */
+.welcome-page .welcome-container h1 {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+/* Department name */
+.welcome-page .welcome-subtitle {
+  color: #ead6dc;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* Gold divider */
+.welcome-page .gold-divider {
+  width: 80px;
+  height: 3px;
+  background: #b5a16b;
+  border-radius: 5px;
+  margin: 20px auto 25px;
+}
+
+/* Website purpose */
+.welcome-page .welcome-purpose {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Purpose heading */
+.welcome-page .purpose-heading {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Purpose description */
+.welcome-page .purpose-description {
+  color: #ead6dc;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Copyright footer */
+.welcome-page footer {
+  position: static;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  background: #65132e;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .welcome-page .welcome-banner {
+    height: 220px;
+  }
+
+  .welcome-page .welcome-container {
+    padding: 30px 20px;
+  }
+
+  .welcome-page .welcome-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-page .purpose-heading {
+    font-size: 1rem;
+  }
+
+  .welcome-page .purpose-description {
+    font-size: 0.95rem;
+  }
+}
+
+/* ==========================================
+   INTEGRATED SIGN-IN SECTION
+   ========================================== */
+
+/* Combined webpage layout */
+body.welcome-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.welcome-page>main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* Sign-in section background */
+.welcome-page .login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 550px;
+  padding: 60px 20px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* White sign-in card */
+.welcome-page .login-section .create-container {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+/* Sign-in heading */
+.welcome-page .login-section h2 {
+  color: #65132e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+/* Sign-in subtitle */
+.welcome-page .login-section .login-subtitle {
+  color: #666666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Login form layout */
+.welcome-page .login-section .create-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+/* Email and password labels */
+.welcome-page .login-section label {
+  color: #333333;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Email and password fields */
+.welcome-page .login-section input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Input field focus animation */
+.welcome-page .login-section input:focus {
+  outline: none;
+  border-color: #65132e;
+  box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+}
+
+/* Forgot password */
+.welcome-page .login-section .forgot {
+  color: #890606;
+  font-size: 0.85rem;
+  text-align: right;
+  margin: 0 0 25px;
+  cursor: pointer;
+}
+
+.welcome-page .login-section .forgot:hover {
+  text-decoration: underline;
+}
+
+/* Login button */
+.welcome-page .login-section .login-btn {
+  width: 100%;
+  padding: 14px;
+  margin: 0;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Login button hover animation */
+.welcome-page .login-section .login-btn:hover {
+  background: #65132e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+}
+
+/* Prevent horizontal overflow */
+.welcome-page .welcome-container,
+.welcome-page footer {
+  box-sizing: border-box;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .welcome-page .login-section {
+    min-height: auto;
+    padding: 40px 20px;
+  }
+
+  .welcome-page .login-section .create-container {
+    padding: 30px 25px;
+  }
+}
+
+/* Create account button */
+.welcome-page .login-section .create-account-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #890606;
+  border: 1.5px solid #890606;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s,
+    transform 0.3s;
+}
+
+/* Create account button hover animation */
+.welcome-page .login-section .create-account-btn:hover {
+  background: #890606;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESET PASSWORD PAGE LAYOUT
+========================================= */
+
+/* Overall webpage layout */
+body.reset-password-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #65132e;
+  box-sizing: border-box;
+}
+
+/* University header */
+.reset-password-page .account-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 30px 20px;
+  margin: 0;
+  background: #65132e;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* TAMIU logo */
+.reset-password-page .account-logo {
+  display: block;
+  width: 90px;
+  height: auto;
+  padding: 10px;
+  margin: 0 auto 15px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* Website title */
+.reset-password-page .account-header h1 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+/* Office name */
+.reset-password-page .account-header p {
+  color: #ead6dc;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Gold decorative divider */
+.reset-password-page .gold-divider {
+  width: 65px;
+  height: 3px;
+  background: #b5a16b;
+  border-radius: 5px;
+  margin: 18px auto;
+}
+
+/* Reset password background section */
+.reset-password-page .reset-password-section {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 50px 20px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
+
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* White reset password card */
+.reset-password-page .create-container {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  padding: 40px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+/* Security lock icon */
+.reset-password-page .security-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  background: #f5e8ec;
+  color: #65132e;
+  border-radius: 50%;
+}
+
+/* Reset Password title */
+.reset-password-page .create-container h2 {
+  color: #65132e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Gold divider inside the card */
+.reset-password-page .create-container .gold-divider {
+  width: 50px;
+  margin: 15px auto;
+}
+
+/* Reset password description */
+.reset-password-page .reset-subtitle {
+  color: #666666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 30px;
+}
+
+/* Reset password form */
+.reset-password-page .create-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+/* Input labels */
+.reset-password-page .create-form label {
+  color: #333333;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Password input fields */
+.reset-password-page .create-form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Input field focus effect */
+.reset-password-page .create-form input:focus {
+  outline: none;
+  border-color: #65132e;
+  box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+}
+
+/* Reset Password button */
+.reset-password-page .btn-primary {
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0 0;
+  box-sizing: border-box;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Reset Password button hover */
+.reset-password-page .btn-primary:hover {
+  background: #65132e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+}
+
+/* Back to Login button */
+.reset-password-page .back-btn {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #890606;
+  border: 1.5px solid #890606;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+
+/* Back to Login button hover */
+.reset-password-page .back-btn:hover {
+  background: #890606;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Keyboard focus for both buttons */
+.reset-password-page button:focus-visible {
+  outline: 3px solid #b5a16b;
+  outline-offset: 3px;
+}
+
+/* Website footer */
+.reset-password-page footer {
+  position: static;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #65132e;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.reset-password-page footer p {
+  margin: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .reset-password-page .account-header {
+    padding: 25px 15px;
+  }
+
+  .reset-password-page .account-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .reset-password-page .account-header p {
+    font-size: 0.9rem;
+  }
+
+  .reset-password-page .reset-password-section {
+    padding: 35px 20px;
+  }
+
+  .reset-password-page .create-container {
+    padding: 30px 25px;
+  }
+
+  .reset-password-page .create-container h2 {
+    font-size: 1.7rem;
+  }
+}
+
+/* =========================================
+   PENDING APPROVAL PAGE LAYOUT
+========================================= */
+
+/* Overall webpage layout */
+body.pending-approval-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #65132e;
+  box-sizing: border-box;
+}
+
+/* University header */
+.pending-approval-page .account-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 30px 20px;
+  margin: 0;
+  background: #65132e;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* TAMIU logo */
+.pending-approval-page .account-logo {
+  display: block;
+  width: 90px;
+  height: auto;
+  padding: 10px;
+  margin: 0 auto 15px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* Website title */
+.pending-approval-page .account-header h1 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+/* Office name */
+.pending-approval-page .account-header p {
+  color: #ead6dc;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Gold decorative divider */
+.pending-approval-page .gold-divider {
+  width: 65px;
+  height: 3px;
+  background: #b5a16b;
+  border-radius: 5px;
+  margin: 18px auto;
+}
+
+/* Pending approval background section */
+.pending-approval-page .approval-section {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 50px 20px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
+
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* White pending approval card */
+.pending-approval-page .approval-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  min-height: 0;
+  padding: 40px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+/* Successful submission icon */
+.pending-approval-page .submission-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: #eaf4ed;
+  color: #36834c;
+  border-radius: 50%;
+}
+
+/* Account Submitted title */
+.pending-approval-page .approval-container h2 {
+  color: #65132e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Gold divider inside the card */
+.pending-approval-page .approval-container .gold-divider {
+  width: 55px;
+  margin: 15px auto 20px;
+}
+
+/* Approval messages */
+.pending-approval-page .approval-message {
+  color: #666666;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+/* Registered user's name */
+.pending-approval-page #pending-account-name {
+  color: #65132e;
+  font-weight: 700;
+}
+
+/* Pending Approval status indicator */
+.pending-approval-page .approval-status {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  margin: 0 auto 20px;
+  background: #fff3d6;
+  color: #946511;
+  border: 1px solid #ecd8a6;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* What happens next section */
+.pending-approval-page .approval-process {
+  width: 100%;
+  padding: 25px;
+  margin: 5px 0 25px;
+  box-sizing: border-box;
+  background: #f8f4f5;
+  border: 1px solid #eadfe3;
+  border-radius: 12px;
+}
+
+/* What happens next title */
+.pending-approval-page .approval-process h3 {
+  color: #65132e;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+/* Individual approval stages */
+.pending-approval-page .approval-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  text-align: left;
+}
+
+/* Divider between approval stages */
+.pending-approval-page .approval-step:not(:last-child) {
+  border-bottom: 1px solid #e5dce0;
+}
+
+/* General approval step icon */
+.pending-approval-page .step-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* Account submitted icon */
+.pending-approval-page .step-icon.completed {
+  background: #eaf4ed;
+  color: #36834c;
+}
+
+/* ORSP review icon */
+.pending-approval-page .step-icon.pending {
+  background: #fff3d6;
+  color: #946511;
+}
+
+/* Dashboard access icon */
+.pending-approval-page .step-icon.locked {
+  background: #e9e9e9;
+  color: #777777;
+}
+
+/* Approval step text container */
+.pending-approval-page .step-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Approval step titles */
+.pending-approval-page .step-content h4 {
+  color: #333333;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+/* Approval step descriptions */
+.pending-approval-page .step-content p {
+  color: #666666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Back to Login button */
+.pending-approval-page .back-btn {
+  width: 100%;
+  padding: 14px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #890606;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Back to Login button hover */
+.pending-approval-page .back-btn:hover {
+  background: #65132e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(101, 19, 46, 0.25);
+}
+
+/* Keyboard focus effect */
+.pending-approval-page .back-btn:focus-visible {
+  outline: 3px solid #b5a16b;
+  outline-offset: 3px;
+}
+
+/* Website footer */
+.pending-approval-page footer {
+  position: static;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #65132e;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.pending-approval-page footer p {
+  margin: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .pending-approval-page .account-header {
+    padding: 25px 15px;
+  }
+
+  .pending-approval-page .account-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .pending-approval-page .account-header p {
+    font-size: 0.9rem;
+  }
+
+  .pending-approval-page .approval-section {
+    padding: 35px 20px;
+  }
+
+  .pending-approval-page .approval-container {
+    padding: 30px 20px;
+  }
+
+  .pending-approval-page .approval-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .pending-approval-page .approval-process {
+    padding: 15px;
+  }
+
+  .pending-approval-page .approval-step {
+    gap: 10px;
+  }
+
+  .pending-approval-page .approval-message {
+    font-size: 0.95rem;
+  }
+}
+
+/* ==================================================
+   CREATE ACCOUNT PAGE
+================================================== */
+
+body.create-account-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   UNIVERSITY HEADER
+================================================== */
+
+.create-account-page .account-header {
+  background-color: #65132e;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.create-account-page .account-logo {
+  display: block;
+  width: 90px;
+  height: auto;
+  background-color: white;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 0 auto 15px;
+}
+
+.create-account-page .account-header h1 {
+  font-size: 1.8rem;
+  color: white;
+  margin: 0 0 10px;
+}
+
+.create-account-page .account-header p {
+  font-size: 1rem;
+  color: #ead6dc;
+  margin: 0;
+}
+
+/* ==================================================
+   GOLD DIVIDER
+================================================== */
+
+.create-account-page .gold-divider {
+  width: 65px;
+  height: 3px;
+  background-color: #b5a16b;
+  border-radius: 5px;
+  margin: 18px auto;
+}
+
+/* ==================================================
+   REGISTRATION BACKGROUND
+================================================== */
+
+.create-account-page .registration-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 50px 20px;
+
+  background:
+    linear-gradient(rgba(101, 19, 46, 0.25),
+      rgba(101, 19, 46, 0.45)),
+    url("images/login-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   WHITE REGISTRATION CARD
+================================================== */
+
+.create-account-page .create-container {
+  width: 100%;
+  max-width: 740px;
+  margin: 0;
+  padding: 40px;
+
+  background-color: white;
+  border-radius: 20px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   REGISTRATION ICON
+================================================== */
+
+.create-account-page .registration-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 70px;
+  height: 70px;
+
+  background-color: #f5e8ec;
+  color: #65132e;
+
+  border-radius: 50%;
+  margin: 0 auto 20px;
+}
+
+/* ==================================================
+   REGISTRATION TITLE AND SUBTITLE
+================================================== */
+
+.create-account-page .create-container h2 {
+  color: #65132e;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.create-account-page .registration-subtitle {
+  color: #666666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 auto 30px;
+  max-width: 500px;
+}
+
+/* ==================================================
+   REGISTRATION FORM
+================================================== */
+
+.create-account-page .create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   FORM SECTION TITLES
+================================================== */
+
+.create-account-page .form-section-title {
+  color: #65132e;
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  margin: 25px 0 20px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid #e5dce0;
+}
+
+.create-account-page .form-section-title:first-child {
+  margin-top: 0;
+}
+
+/* ==================================================
+   TWO-COLUMN FORM LAYOUT
+================================================== */
+
+.create-account-page .registration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* Individual form fields */
+.create-account-page .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Fields that occupy both columns */
+.create-account-page .form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Preserve hidden conditional fields */
+.create-account-page [hidden] {
+  display: none !important;
+}
+
+/* ==================================================
+   FORM LABELS
+================================================== */
+
+.create-account-page .create-form label {
+  color: #333333;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+
+/* ==================================================
+   INPUT FIELDS AND DROPDOWN MENUS
+================================================== */
+
+.create-account-page .create-form input,
+.create-account-page .create-form select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 12px 14px;
+  margin: 0;
+
+  background-color: white;
+  color: #333333;
+
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Input placeholder text */
+.create-account-page .create-form input::placeholder {
+  color: #888888;
+}
+
+/* Dropdown menus */
+.create-account-page .create-form select {
+  cursor: pointer;
+  padding-right: 25px;
+}
+
+/* Input and dropdown focus effect */
+.create-account-page .create-form input:focus,
+.create-account-page .create-form select:focus {
+  outline: none;
+  border-color: #65132e;
+  box-shadow: 0 0 0 3px rgba(101, 19, 46, 0.12);
+}
+
+/* ==================================================
+   GRANT WRITER APPROVAL NOTICE
+================================================== */
+
+.create-account-page .registration-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  background-color: #f8f4f5;
+  color: #65132e;
+
+  padding: 15px;
+  margin-top: 20px;
+
+  border: 1px solid #ead6dc;
+  border-radius: 8px;
+}
+
+.create-account-page .registration-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.create-account-page .registration-notice p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==================================================
+   CREATE ACCOUNT BUTTON
+================================================== */
+
+.create-account-page .btn-primary {
+  display: block;
+
+  width: 100%;
+  padding: 14px;
+  margin: 30px 0 0;
+
+  background-color: #890606;
+  color: white;
+
+  border: 2px solid #890606;
+  border-radius: 8px;
+
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+  box-sizing: border-box;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.create-account-page .btn-primary:hover {
+  background-color: #65132e;
+  border-color: #65132e;
+
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(101, 19, 46, 0.2);
+}
+
+/* ==================================================
+   BACK TO LOGIN BUTTON
+================================================== */
+
+.create-account-page .back-btn {
+  display: block;
+
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0 0;
+
+  background-color: transparent;
+  color: #890606;
+
+  border: 2px solid #890606;
+  border-radius: 8px;
+
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+  box-sizing: border-box;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.create-account-page .back-btn:hover {
+  background-color: #890606;
+  color: white;
+
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(101, 19, 46, 0.2);
+}
+
+/* Keyboard focus for buttons */
+.create-account-page .btn-primary:focus-visible,
+.create-account-page .back-btn:focus-visible {
+  outline: 3px solid #b5a16b;
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   LOGIN REMINDER
+================================================== */
+
+.create-account-page .registration-login-note {
+  color: #666666;
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  text-align: center;
+  margin: 20px 0 0;
+}
+
+/* ==================================================
+   WEBSITE FOOTER
+================================================== */
+
+.create-account-page footer {
+  position: static;
+
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+
+  background-color: #65132e;
+  color: white;
+
+  font-size: 0.85rem;
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.create-account-page footer p {
+  margin: 0;
+}
+
+/* ==================================================
+   MOBILE RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 600px) {
+  .create-account-page .account-header {
+    padding: 25px 15px;
+  }
+
+  .create-account-page .account-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .create-account-page .account-header p {
+    font-size: 0.9rem;
+  }
+
+  .create-account-page .registration-section {
+    padding: 35px 20px;
+  }
+
+  .create-account-page .create-container {
+    padding: 30px 25px;
+  }
+
+  .create-account-page .create-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .create-account-page .registration-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .create-account-page .registration-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .create-account-page .form-section-title {
+    font-size: 1rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .create-account-page .btn-primary,
+  .create-account-page .back-btn,
+  .create-account-page .create-form input,
+  .create-account-page .create-form select {
+    transition: none;
+  }
+
+  .create-account-page .btn-primary:hover,
+  .create-account-page .back-btn:hover {
+    transform: none;
+  }
+}
+
+/* Keep the "Forgot password?" link in Vanessa's maroon instead of default link blue */
+.forgot a {
+  color: inherit;
+}
+
+/* ===================================================================
+   BRANDED HELP GUIDE MODAL (Light & Dark Mode)
+   =================================================================== */
+.help-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.help-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 14px;
+  border-top: 5px solid #681327;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  animation: toast-in 0.2s ease;
+}
+
+.help-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.help-modal-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #681327;
+  margin-bottom: 2px;
+}
+
+.help-modal-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #111827;
+}
+
+.help-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.help-modal-close:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.help-modal-body {
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-guide-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid #681327;
+  border-radius: 8px;
+  padding: 11px 14px;
+}
+
+.help-guide-item strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #681327;
+  margin-bottom: 3px;
+}
+
+.help-guide-item p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.help-contact-box {
+  background: #fdf2f5;
+  border: 1px solid #f3d1da;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 4px;
+}
+
+.help-contact-box strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #681327;
+  margin-bottom: 3px;
+}
+
+.help-contact-box p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #4b5563;
+  line-height: 1.45;
+}
+
+.help-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 24px 18px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.help-modal-footer .action-btn {
+  width: auto;
+  margin: 0;
+  padding: 9px 22px;
+  border-radius: 8px;
+  background: #681327;
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-modal-footer .action-btn:hover {
+  background: #4a0b1a;
+}
+
+/* Dark Mode support for Help Modal */
+body.dark-mode .help-modal-card {
+  background: #1a1f2b;
+  color: #e2e8f0;
+  border-top-color: #f87171;
+}
+
+body.dark-mode .help-modal-header,
+body.dark-mode .help-modal-footer {
+  border-color: #2d3548;
+}
+
+body.dark-mode .help-modal-eyebrow,
+body.dark-mode .help-guide-item strong,
+body.dark-mode .help-contact-box strong {
+  color: #fca5a5;
+}
+
+body.dark-mode .help-modal-header h2 {
+  color: #f8fafc;
+}
+
+body.dark-mode .help-guide-item {
+  background: #212736;
+  border-color: #323c52;
+  border-left-color: #f87171;
+}
+
+body.dark-mode .help-guide-item p,
+body.dark-mode .help-contact-box p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .help-contact-box {
+  background: #2a161b;
+  border-color: #7f1d1d;
+}
+
+body.dark-mode .help-modal-close:hover {
+  background: #252c3d;
+  color: #ffffff;
+}
+
+/* ===================================================================
+   BRANDED PORTAL TOAST ALERTS & CONFIRMATION MODAL
+   =================================================================== */
+.portal-toast-stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  z-index: 2100;
+}
+
+.portal-toast {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  border-left: 5px solid #681327;
+  border-radius: 10px;
+  padding: 13px 15px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  animation: toast-in 0.22s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.portal-toast-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.portal-toast-success { border-left-color: #15803d; }
+.portal-toast-error   { border-left-color: #b91c1c; }
+.portal-toast-warning { border-left-color: #d97706; }
+.portal-toast-info    { border-left-color: #681327; }
+
+.portal-toast-content strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.portal-toast-success .portal-toast-content strong { color: #15803d; }
+.portal-toast-error .portal-toast-content strong   { color: #b91c1c; }
+.portal-toast-warning .portal-toast-content strong { color: #b45309; }
+
+.portal-toast-content p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #4b5563;
+  white-space: pre-line;
+}
+
+.portal-toast-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.portal-toast-close:hover {
+  color: #111827;
+}
+
+.confirm-modal-card {
+  max-width: 440px;
+}
+
+.confirm-modal-message {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.confirm-modal-actions {
+  gap: 10px;
+}
+
+.confirm-cancel-btn {
+  background: #ffffff !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.confirm-cancel-btn:hover {
+  background: #f3f4f6 !important;
+}
+
+.danger-btn {
+  background: #b91c1c !important;
+}
+
+.danger-btn:hover {
+  background: #991b1b !important;
+}
+
+/* Dark Mode for Portal Toasts & Confirm Modal */
+body.dark-mode .portal-toast {
+  background: #1a1f2b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+body.dark-mode .portal-toast-content strong {
+  color: #f8fafc;
+}
+
+body.dark-mode .portal-toast-success .portal-toast-content strong { color: #4ade80; }
+body.dark-mode .portal-toast-error .portal-toast-content strong   { color: #fca5a5; }
+body.dark-mode .portal-toast-warning .portal-toast-content strong { color: #fbbf24; }
+
+body.dark-mode .portal-toast-content p,
+body.dark-mode .confirm-modal-message {
+  color: #cbd5e1;
+}
+
+body.dark-mode .confirm-cancel-btn {
+  background: #252c3d !important;
+  color: #f1f5f9 !important;
+  border-color: #3b465e !important;
+}
+
+/* ===================================================================
+   ACTION RECEIPT MODAL DETAIL ROWS (Light & Dark Mode)
+   =================================================================== */
+.receipt-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.receipt-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.86rem;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.receipt-detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.receipt-detail-row span {
+  color: #6b7280;
+}
+
+.receipt-detail-row strong {
+  color: #111827 !important;
+  margin: 0 !important;
+  text-align: right;
+}
+
+body.dark-mode .receipt-detail-row {
+  border-bottom-color: #323c52;
+}
+
+body.dark-mode .receipt-detail-row span {
+  color: #94a3b8;
+}
+
+body.dark-mode .receipt-detail-row strong {
+  color: #f8fafc !important;
 }
