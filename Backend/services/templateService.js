@@ -136,7 +136,12 @@ function listTemplates() {
     if (type === 'nasa-biosketch' && 'piName' in t.defaults && !('piName' in defaults)) {
       defaults.piName = t.defaults.piName;
     }
-    return { type, name: t.name, defaults };
+    const item = { type, name: t.name, defaults };
+    if (t.custom) Object.assign(item, { custom: true, labels: t.labels, fieldTypes: t.fieldTypes, description: t.description });
+    return item;
+  }).filter((item, i) => {
+    const t = Object.values(TEMPLATES)[i];
+    return !t.custom || t.isActive; // unpublished custom templates stay hidden
   });
 }
 
