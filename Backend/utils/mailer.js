@@ -1,7 +1,7 @@
 // Backend/utils/mailer.js
 function buildOrspEmail({ recipientName, title, badgeText, badgeColor = '#7a0000', intro, details = [], ctaText, ctaUrl }) {
     const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
-    const buttonUrl = ctaUrl || `${frontendUrl}/login.html`;
+    const buttonUrl = ctaUrl || `${frontendUrl}/index.html`;
     const buttonLabel = ctaText || 'Open TAMIU ORSP Portal';
 
     const detailRowsHtml = details

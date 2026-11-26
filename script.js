@@ -1,3 +1,45 @@
+// ===== Page access check: runs FIRST, before any page code =====
+// Logged out or expired login -> welcome page. Wrong role -> your own dashboard.
+const currentPageName = window.location.pathname.split("/").pop() || "index.html";
+
+const loginPages = [
+  "dashboard.html", "dashboardgw.html", "dashboardORSP.html", "boilerplatesgw.html",
+  "submissiongw.html", "profilegw.html", "settingsgw.html", "fill-template.html",
+  "manage-account-requests.html"
+];
+const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
+const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
+
+// Reads the expiry time stored inside the login token (the server still checks the signature)
+function isTokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return !payload.exp || payload.exp * 1000 <= Date.now();
+  } catch (error) {
+    return true;   // not a valid token
+  }
+}
+
+const savedToken = localStorage.getItem("authToken");
+let accessRedirect = null;
+
+if (loginPages.includes(currentPageName) && (!savedToken || isTokenExpired(savedToken))) {
+  localStorage.removeItem("authToken");
+  localStorage.removeItem("currentUser");
+  localStorage.removeItem("userRole");
+  accessRedirect = "index.html";
+} else if (orspOnlyPages.includes(currentPageName) && getUserRole() === "Grant Writer") {
+  accessRedirect = homePage();
+} else if (grantWriterOnlyPages.includes(currentPageName) && getUserRole() === "ORSP Officer") {
+  accessRedirect = homePage();
+}
+
+if (accessRedirect) {
+  window.location.replace(accessRedirect);
+  // Stop the rest of script.js so no page code (loaders, popups) runs
+  throw new Error(`Access check: redirecting to ${accessRedirect}`);
+}
+
 // Back button
 // Every "Back" button without its own id goes to the previous page
 document.querySelectorAll('.back-btn:not([id])').forEach((button) => {
@@ -157,7 +199,7 @@ createAccountForm?.addEventListener("submit", async (event) => {
     // The very first ORSP Officer is approved right away; everyone else waits
     if (data.status === "approved") {
       alert("Your account is ready. You can log in now.");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
       return;
     }
 
@@ -170,18 +212,19 @@ createAccountForm?.addEventListener("submit", async (event) => {
 
 // Create Account: toggle Department + College fields for Grant Writers only
 const roleSelect = document.getElementById("role");
-const grantWriterFields = document.getElementById("grant-writer-fields");
+// Vanessa's design keeps each field in its own grid cell, so hide them one by one
+const grantWriterFields = document.querySelectorAll("#department-field, #college-field");
 
 function updateRoleFields() {
   const isOrsp = roleSelect.value === "ORSP Officer";
-  if (grantWriterFields) grantWriterFields.hidden = isOrsp;
+  grantWriterFields.forEach((field) => { field.hidden = isOrsp; });
   const deptInput = document.getElementById("department");
   const collegeSelect = document.getElementById("college");
   if (deptInput) deptInput.required = !isOrsp;
   if (collegeSelect) collegeSelect.required = !isOrsp;
 }
 
-if (roleSelect && grantWriterFields) {
+if (roleSelect && grantWriterFields.length) {
   const pickedRole = localStorage.getItem("selectedRole");
   if (pickedRole) roleSelect.value = pickedRole;
   updateRoleFields();
@@ -224,7 +267,7 @@ async function loadPendingAccountRequests() {
 
     if (!authToken) {
       alert("You must be logged in as an ORSP Officer.");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
       return;
     }
 
@@ -406,7 +449,7 @@ accountRequestList?.addEventListener("click", async (event) => {
   }
 });
 
-// Login Form
+// Login Form (welcome page): the server figures out the role from the email
 const loginForm = document.getElementById("login-form");
 
 loginForm?.addEventListener("submit", async (event) => {
@@ -414,35 +457,16 @@ loginForm?.addEventListener("submit", async (event) => {
 
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
-  const selectedRole = localStorage.getItem("selectedRole");
 
   if (!email || !password) {
     alert("Please enter your email and password.");
     return;
   }
 
-  if (!selectedRole) {
-    alert("Please select your role before logging in.");
-    window.location.href = "index.html";
-    return;
-  }
-
-  let loginEndpoint;
-  if (selectedRole === "Grant Writer") {
-    loginEndpoint = "http://localhost:3000/api/GrantWriter/login";
-  } else if (selectedRole === "ORSP Officer") {
-    loginEndpoint = "http://localhost:3000/api/ORSP/login";
-  } else {
-    alert("Invalid role selected.");
-    return;
-  }
-
   try {
-    const response = await fetch(loginEndpoint, {
+    const response = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
     });
 
@@ -451,42 +475,21 @@ loginForm?.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Unable to log in.");
     }
 
+    // The server says "ORSPMember" / "GrantWriter"; the rest of the site uses these labels
+    const roleLabel = data.user.role === "ORSPMember" ? "ORSP Officer" : "Grant Writer";
+
     localStorage.setItem("authToken", data.token);
     localStorage.setItem("currentUser", JSON.stringify(data.user));
-    localStorage.setItem("userRole", selectedRole);
+    localStorage.setItem("userRole", roleLabel);
+    localStorage.setItem("selectedRole", roleLabel);
 
-    window.location.href = selectedRole === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
+    window.location.href = roleLabel === "ORSP Officer" ? "dashboardORSP.html" : "dashboardgw.html";
   } catch (error) {
     console.error("Login error:", error);
     alert(error.message);
   }
 });
 
-// Role Selection
-const orspRoleButton = document.getElementById("orsp-role-btn");
-const grantWriterRoleButton = document.getElementById("grant-writer-role-btn");
-
-orspRoleButton?.addEventListener("click", () => {
-  localStorage.setItem("selectedRole", "ORSP Officer");
-  window.location.href = "entering.html";
-});
-
-grantWriterRoleButton?.addEventListener("click", () => {
-  localStorage.setItem("selectedRole", "Grant Writer");
-  window.location.href = "entering.html";
-});
-
-// Entering Page Navigation
-const createAccountButton = document.getElementById("create-account-btn");
-const loginButton = document.getElementById("login-btn");
-
-createAccountButton?.addEventListener("click", () => {
-  window.location.href = "create-account.html";
-});
-
-loginButton?.addEventListener("click", () => {
-  window.location.href = "login.html";
-});
 
 // Manage Account Requests Navigation
 const manageAccountRequestsButton = document.getElementById("manage-account-requests-btn");
@@ -515,7 +518,7 @@ async function loadFiles() {
   try {
     const category = new URLSearchParams(window.location.search).get("category");
     const filesUrl = category ? `${API_URL}/api/files?category=${encodeURIComponent(category)}` : `${API_URL}/api/files`;
-    const response = await fetch(filesUrl);
+    const response = await fetch(filesUrl, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -565,6 +568,10 @@ async function loadFiles() {
         link.href = `${API_URL}/api/files/${file._id}/download`;
         link.textContent = "Download";
         link.classList.add("download-btn");
+        link.addEventListener("click", (event) => {
+          event.preventDefault();   // stop the plain link (it has no login token)
+          downloadWithAuth(link.href, file.originalName).catch((error) => alert(error.message));
+        });
         actionCell.appendChild(link);
         row.appendChild(actionCell);
 
@@ -642,6 +649,7 @@ uploadForm?.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(`${API_URL}/api/files`, {
       method: "POST",
+      headers: authHeaders(),
       body: formData
     });
 
@@ -692,6 +700,28 @@ function statusBadge(status) {
 function authHeaders(extra = {}) {
   return { "Authorization": `Bearer ${localStorage.getItem("authToken")}`, ...extra };
 }
+// Downloads a protected file: fetch it with the login token, then save it
+async function downloadWithAuth(url, filename) {
+  const response = await fetch(url, { headers: authHeaders() });
+
+  if (!response.ok) {
+    let message = "Unable to download file.";
+    try {
+      message = (await response.json()).error || message;
+    } catch (error) {
+      // the error reply wasn't JSON; keep the default message
+    }
+    throw new Error(message);
+  }
+
+  const blob = await response.blob();            // the file itself
+  const objectUrl = URL.createObjectURL(blob);   // a temporary address for it
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;                      // save with the original name
+  link.click();
+  URL.revokeObjectURL(objectUrl);                // free the temporary address
+}
 
 // ===== ORSP: manage uploaded templates (download / delete) =====
 if (orspFileList) {
@@ -700,7 +730,7 @@ if (orspFileList) {
 
 async function loadOrspFiles() {
   try {
-    const response = await fetch(`${API_URL}/api/files`);
+    const response = await fetch(`${API_URL}/api/files`, { headers: authHeaders() });
     const files = await response.json();
 
     if (!response.ok) {
@@ -729,6 +759,10 @@ async function loadOrspFiles() {
       download.href = `${API_URL}/api/files/${file._id}/download`;
       download.textContent = "Download";
       download.classList.add("download-btn");
+      download.addEventListener("click", (event) => {
+        event.preventDefault();   // stop the plain link (it has no login token)
+        downloadWithAuth(download.href, file.originalName).catch((error) => alert(error.message));
+      });
 
       const remove = document.createElement("button");
       remove.type = "button";
@@ -754,7 +788,7 @@ orspFileList?.addEventListener("click", async (event) => {
   if (!confirm(`Delete "${button.dataset.name}"? Grant Writers will no longer see it.`)) return;
 
   try {
-    const response = await fetch(`${API_URL}/api/files/${button.dataset.id}`, { method: "DELETE" });
+    const response = await fetch(`${API_URL}/api/files/${button.dataset.id}`, { method: "DELETE", headers: authHeaders() });
     const data = await response.json();
 
     if (!response.ok) {
@@ -887,7 +921,7 @@ function renderOrspKpis(submissions = []) {
 async function loadSubmissions() {
   if (!localStorage.getItem("authToken")) {
     alert("You must be logged in as an ORSP Officer.");
-    window.location.href = "login.html";
+    window.location.href = "index.html";
     return;
   }
 
@@ -1967,15 +2001,15 @@ sendToOrspBtn?.addEventListener("click", async () => {
 
     const request = resubmitId
       ? {
-          url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
-          method: "PUT",
-          body: { title, project, formData: { ...currentTemplate.defaults, ...answers } }
-        }
+        url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
+        method: "PUT",
+        body: { title, project, formData: { ...currentTemplate.defaults, ...answers } }
+      }
       : {
-          url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
-          method: "POST",
-          body: { ...answers, title, project, fundingAgency, description }
-        };
+        url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
+        method: "POST",
+        body: { ...answers, title, project, fundingAgency, description }
+      };
 
     const response = await fetch(request.url, {
       method: request.method,
@@ -2033,21 +2067,7 @@ function closeSideMenu() {
   if (sideMenu) sideMenu.style.left = "-250px";
 }
 
-const loginPages = [
-  "dashboard.html", "dashboardgw.html", "dashboardORSP.html", "boilerplatesgw.html",
-  "submissiongw.html", "profilegw.html", "settingsgw.html", "fill-template.html",
-  "manage-account-requests.html"
-];
-const orspOnlyPages = ["dashboardORSP.html", "manage-account-requests.html"];
-const grantWriterOnlyPages = ["dashboardgw.html", "submissiongw.html"];
 
-if (loginPages.includes(currentPage) && !localStorage.getItem("authToken")) {
-  window.location.href = "login.html";
-} else if (orspOnlyPages.includes(currentPage) && getUserRole() === "Grant Writer") {
-  window.location.href = homePage();
-} else if (grantWriterOnlyPages.includes(currentPage) && getUserRole() === "ORSP Officer") {
-  window.location.href = homePage();
-}
 
 // "Welcome, Name"
 const welcomeName = document.getElementById("welcome-name");
@@ -2093,8 +2113,8 @@ function getNotificationPanel() {
 
     document.addEventListener("click", (event) => {
       if (!notificationPanel.hidden &&
-          !notificationPanel.contains(event.target) &&
-          !event.target.closest(".nav-btn")) {
+        !notificationPanel.contains(event.target) &&
+        !event.target.closest(".nav-btn")) {
         notificationPanel.hidden = true;
       }
     });
@@ -2413,7 +2433,7 @@ forgotPasswordForm?.addEventListener("submit", async (event) => {
     }
 
     alert(data.message + "\nCheck your inbox (and the spam folder).");
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   } catch (error) {
     console.error("Forgot password error:", error);
     alert(error.message);
@@ -2452,7 +2472,7 @@ resetPasswordForm?.addEventListener("submit", async (event) => {
 
     alert(data.message);
     localStorage.setItem("selectedRole", params.get("role"));
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   } catch (error) {
     console.error("Reset password error:", error);
     alert(error.message);
@@ -2460,7 +2480,7 @@ resetPasswordForm?.addEventListener("submit", async (event) => {
 });
 
 document.getElementById("reset-go-login-btn")?.addEventListener("click", () => {
-  window.location.href = "login.html";
+  window.location.href = "index.html";
 });
 
 // ===================================================================

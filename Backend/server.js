@@ -409,6 +409,64 @@ app.post('/api/ORSP/login', async (req, res, next) => {
     }
 });
 
+
+// LOGIN FOR EITHER ROLE: the user only types email + password,
+// and the server finds out whether they are a Grant Writer or an ORSP Officer
+app.post('/api/auth/login', async (req, res, next) => {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
+
+        const normalizedEmail = email.trim().toLowerCase();
+        let account = null;
+        let role = null;
+
+        // 1. Is it a Grant Writer with this password?
+        const writer = await GrantWriter.findOne({ email: normalizedEmail });
+        if (writer && await bcrypt.compare(password, writer.password)) {
+            account = writer;
+            role = 'GrantWriter';
+        } else {
+            // 2. Otherwise, is it an ORSP Officer with this password?
+            const officer = await ORSP.findOne({ email: normalizedEmail });
+            if (officer && await bcrypt.compare(password, officer.password)) {
+                account = officer;
+                role = 'ORSPMember';
+            }
+        }
+
+        if (!account) return res.status(401).json({ error: 'Invalid email or password' });
+        if (account.status === 'pending') return res.status(403).json({ error: 'Your account is still pending approval' });
+        if (account.status === 'denied') return res.status(403).json({ error: 'Your account has been denied' });
+
+        const token = jwt.sign(
+            { id: account._id, role, email: account.email },
+            process.env.JWT_SECRET || 'default_secret',
+            { expiresIn: '3h' }
+        );
+
+        res.json({
+            message: 'Login successful',
+            token,
+            user: {
+                id: account._id,
+                firstName: account.firstName,
+                lastName: account.lastName,
+                name: account.name || `${account.firstName} ${account.lastName}`.trim(),
+                email: account.email,
+                phone: account.phone,
+                department: account.department,
+                college: account.college,
+                role,
+                status: account.status
+            }
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
+
 app.get('/api/auth/ORSP/me', authenticateORSP, async (req, res, next) => {
     try {
         const ORSPMember = await ORSP.findById(req.user.id).select('-password');
@@ -679,7 +737,8 @@ const previewRoutes = require('./routes/preview')({
 app.use('/api/documents', documentRoutes);
 app.use('/api/documents', previewRoutes);
 
-app.use('/api/files', fileRoutes);
+// any logged-in user can list/download; files.js limits upload/edit/delete to ORSP
+app.use('/api/files', authenticateAnyUser, fileRoutes);
 app.use('/api/submissions', authenticateGrantWriter, submissionRoutes);
 app.use('/api/orsp/submissions', authenticateORSP, orspSubmissionRoutes);
 

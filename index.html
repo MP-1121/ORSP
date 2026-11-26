@@ -4,25 +4,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome Page</title>
+  <title>ORSP Grant Submission Portal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
-  <main class="welcome-container">
-    <h1>Welcome</h1>
-    <h2>Select Your Role</h2>
-    <div class="welcome-buttons">
-      <button type="button" class="btn-primary" id="orsp-role-btn">ORSP Officer</button>
-      <button type="button" class="btn-primary" id="grant-writer-role-btn">Grant Writer</button>
-    </div>
+<body class="welcome-page">
+
+  <!-- University photograph -->
+  <div class="welcome-banner">
+    <img src="images/tamiu-library.jpg" alt="TAMIU Sue and Radcliffe Killam Library" />
+  </div>
+
+  <main>
+
+    <!-- Welcoming section -->
+    <section class="welcome-container">
+
+      <img src="images/tamiu-logo.png" alt="Texas A&M International University" class="welcome-logo" />
+
+      <h1>Welcome to the ORSP Grant Submission Portal</h1>
+
+      <p class="welcome-subtitle">
+        Office of Research and Sponsored Projects
+      </p>
+
+      <div class="gold-divider"></div>
+
+      <div class="welcome-purpose">
+
+        <p class="purpose-heading">
+          Supporting research, innovation, and academic excellence
+          at Texas A&M International University.
+        </p>
+
+        <p class="purpose-description">
+          The ORSP grant submission portal provides a centralized platform for preparing,
+          submitting, reviewing, and managing boilerplate templates,
+          simplifying the grant submission process for our
+          university community.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- Sign-in section -->
+    <section class="login-section" id="sign-in">
+
+      <div class="create-container">
+
+        <h2>Sign In</h2>
+
+        <p class="login-subtitle">
+          Please enter your credentials
+          to access the portal.
+        </p>
+
+        <form class="create-form" id="login-form">
+
+          <label for="login-email">Email Address</label>
+
+          <input id="login-email" type="email" placeholder="Enter your email" autocomplete="username" required />
+
+          <label for="login-password">Password</label>
+
+          <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password"
+            required />
+
+          <p class="forgot"><a href="forgot-password.html">Forgot password?</a></p>
+
+          <button type="submit" class="btn-primary login-btn">
+            Login
+          </button>
+
+          <a href="create-account.html" class="create-account-btn">
+            Create account
+          </a>
+
+        </form>
+
+      </div>
+
+    </section>
+
   </main>
 
+  <!-- Copyright footer -->
   <footer>
-    <p>© 2026 University Research Portal</p>
+    <p>© ORSP Grant Submission Portal</p>
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 
 </html>
