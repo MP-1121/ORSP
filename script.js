@@ -611,7 +611,7 @@ async function loadFillableTemplates() {
       title.textContent = t.name;
 
       const description = document.createElement("p");
-      description.textContent = TEMPLATE_DESCRIPTIONS[t.type] || "Boilerplate template.";
+      description.textContent = TEMPLATE_DESCRIPTIONS[t.type] || t.description || "Boilerplate template.";
 
       const link = document.createElement("a");
       link.href = `fill-template.html?type=${t.type}`;
@@ -633,6 +633,29 @@ const orspFileList = document.getElementById("orsp-file-list");
 
 uploadForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  // Milestone 5: "Publish as Fillable Form Template" is checked
+  if (document.getElementById("publish-as-form")?.checked) {
+    const btn = document.getElementById("upload-submit-btn");
+    const text = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Detecting fields...";
+    try {
+      await uploadFillableTemplate();
+      uploadForm.reset();
+      const fileLabel = document.getElementById("dropzone-file-label");
+      if (fileLabel) fileLabel.textContent = "Drag & drop a boilerplate file here, or click to browse";
+    } catch (error) {
+      console.error("Fillable template upload error:", error);
+      alert(error.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = text;
+      // After a reset the box is unchecked again; update the button and file filter
+      document.getElementById("publish-as-form").dispatchEvent(new Event("change"));
+    }
+    return;
+  }
 
   const formData = new FormData();
   formData.append("file", document.getElementById("upload-file").files[0]);
@@ -663,6 +686,229 @@ uploadForm?.addEventListener("submit", async (event) => {
   }
 });
 
+// ===================================================================
+// ===== Milestone 5: publish an uploaded .docx as a fillable form =====
+// ===================================================================
+const publishAsForm = document.getElementById("publish-as-form");
+const publishPanel = document.getElementById("template-publish-panel");
+const detectedFieldsList = document.getElementById("detected-fields-list");
+const customTemplateList = document.getElementById("custom-template-list");
+let pendingTemplate = null; // the template waiting for label confirmation
+
+const FIELD_TYPE_NAMES = { text: "Short text", textarea: "Long text", boolean: "Checkbox", table: "Table" };
+
+publishAsForm?.addEventListener("change", () => {
+  const fileInput = document.getElementById("upload-file");
+  if (fileInput) fileInput.accept = publishAsForm.checked ? ".docx" : ".pdf,.doc,.docx";
+  const btn = document.getElementById("upload-submit-btn");
+  if (btn) btn.textContent = publishAsForm.checked ? " Upload & Detect Fields" : " Upload Template";
+});
+
+async function uploadFillableTemplate() {
+  const file = document.getElementById("upload-file").files[0];
+  if (!file) throw new Error("Choose a .docx file first.");
+  if (!/\.docx$/i.test(file.name)) throw new Error("Fillable form templates must be Word .docx files.");
+
+  const description = document.getElementById("upload-description").value.trim();
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("category", document.getElementById("upload-category").value);
+  formData.append("description", description);
+  formData.append("label", file.name.replace(/\.docx$/i, "").replace(/[_-]+/g, " ").trim());
+
+  const response = await fetch(`${API_URL}/api/documents/templates/upload`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: formData
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Upload failed.");
+  showPublishPanel(data.template);
+  loadCustomTemplates();
+}
+
+function showPublishPanel(template) {
+  if (!publishPanel) return;
+  pendingTemplate = template;
+  document.getElementById("publish-template-label").value = template.label;
+  document.getElementById("publish-panel-summary").textContent =
+    `Found ${template.detectedFields.length} field(s) in ${template.originalName || "the file"}. ` +
+    "Rename any label so Grant Writers understand it, then publish.";
+
+  detectedFieldsList.innerHTML = "";
+  template.detectedFields.forEach((field) => {
+    const row = document.createElement("tr");
+    row.dataset.key = field.key;
+
+    const tagCell = document.createElement("td");
+    const code = document.createElement("code");
+    code.textContent = field.fieldType === "table" ? `{#${field.key}}…{/${field.key}}` : field.fieldType === "boolean" ? `{#${field.key}}` : `{${field.key}}`;
+    tagCell.appendChild(code);
+    if (field.columns?.length) {
+      const cols = document.createElement("small");
+      cols.classList.add("detected-columns");
+      cols.textContent = `Columns: ${field.columns.join(", ")}`;
+      tagCell.append(document.createElement("br"), cols);
+    }
+
+    const typeCell = document.createElement("td");
+    if (["text", "textarea"].includes(field.fieldType)) {
+      const select = document.createElement("select");
+      select.classList.add("detected-type");
+      ["text", "textarea"].forEach((t) => {
+        const option = document.createElement("option");
+        option.value = t;
+        option.textContent = FIELD_TYPE_NAMES[t];
+        select.appendChild(option);
+      });
+      select.value = field.fieldType;
+      typeCell.appendChild(select);
+    } else {
+      typeCell.textContent = FIELD_TYPE_NAMES[field.fieldType];
+    }
+
+    const labelCell = document.createElement("td");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.classList.add("detected-label");
+    input.value = field.label || field.key;
+    labelCell.appendChild(input);
+
+    row.append(tagCell, typeCell, labelCell);
+    detectedFieldsList.appendChild(row);
+  });
+
+  publishPanel.hidden = false;
+  publishPanel.scrollIntoView({ behavior: "smooth" });
+}
+
+async function savePendingTemplate(isActive) {
+  if (!pendingTemplate) return;
+  const fields = [...detectedFieldsList.querySelectorAll("tr[data-key]")].map((row) => ({
+    key: row.dataset.key,
+    label: row.querySelector(".detected-label").value.trim(),
+    fieldType: row.querySelector(".detected-type")?.value
+  }));
+
+  const response = await fetch(`${API_URL}/api/documents/templates/custom/${pendingTemplate._id}`, {
+    method: "PATCH",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({
+      label: document.getElementById("publish-template-label").value.trim(),
+      isActive,
+      fields
+    })
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Unable to save the template.");
+  alert(data.message + (isActive ? "\nGrant Writers can now find it under Boilerplate Templates and Fill Out Template." : ""));
+  pendingTemplate = null;
+  publishPanel.hidden = true;
+  loadCustomTemplates();
+}
+
+document.getElementById("publish-template-btn")?.addEventListener("click", () =>
+  savePendingTemplate(true).catch((e) => alert(e.message)));
+document.getElementById("save-template-draft-btn")?.addEventListener("click", () =>
+  savePendingTemplate(false).catch((e) => alert(e.message)));
+document.getElementById("discard-template-btn")?.addEventListener("click", async () => {
+  if (!pendingTemplate || !confirm("Discard this uploaded template?")) return;
+  try {
+    await deleteCustomTemplate(pendingTemplate._id);
+    pendingTemplate = null;
+    publishPanel.hidden = true;
+  } catch (e) {
+    alert(e.message);
+  }
+});
+
+async function deleteCustomTemplate(id) {
+  const response = await fetch(`${API_URL}/api/documents/templates/custom/${id}`, {
+    method: "DELETE",
+    headers: authHeaders()
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Unable to delete.");
+  loadCustomTemplates();
+  return data;
+}
+
+async function loadCustomTemplates() {
+  if (!customTemplateList) return;
+  try {
+    const response = await fetch(`${API_URL}/api/documents/templates/custom`, { headers: authHeaders() });
+    const templates = await response.json();
+    if (!response.ok) throw new Error(templates.error || "Unable to load fillable templates.");
+
+    document.getElementById("custom-template-manager").hidden = templates.length === 0;
+    customTemplateList.innerHTML = "";
+    templates.forEach((t) => {
+      const row = document.createElement("tr");
+      [t.label, t.category || "—", `${t.detectedFields.length} field(s)`].forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      const stateCell = document.createElement("td");
+      const state = document.createElement("span");
+      state.classList.add("publish-state", t.isActive ? "is-live" : "is-hidden");
+      state.textContent = t.isActive ? "Published" : "Not published";
+      stateCell.appendChild(state);
+      row.appendChild(stateCell);
+
+      const actionCell = document.createElement("td");
+      actionCell.classList.add("action-cell");
+
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.classList.add("download-btn");
+      edit.textContent = "Edit Labels";
+      edit.addEventListener("click", () => showPublishPanel(t));
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.classList.add("download-btn", "secondary-btn");
+      toggle.textContent = t.isActive ? "Unpublish" : "Publish";
+      toggle.addEventListener("click", async () => {
+        try {
+          const res = await fetch(`${API_URL}/api/documents/templates/custom/${t._id}`, {
+            method: "PATCH",
+            headers: authHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ isActive: !t.isActive })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Unable to update.");
+          loadCustomTemplates();
+        } catch (e) {
+          alert(e.message);
+        }
+      });
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.classList.add("delete-btn");
+      remove.textContent = "Delete";
+      remove.addEventListener("click", async () => {
+        if (!confirm(`Delete "${t.label}"? If Grant Writers already used it, it will only be unpublished.`)) return;
+        try {
+          alert((await deleteCustomTemplate(t._id)).message);
+        } catch (e) {
+          alert(e.message);
+        }
+      });
+
+      actionCell.append(edit, toggle, remove);
+      row.appendChild(actionCell);
+      customTemplateList.appendChild(row);
+    });
+  } catch (error) {
+    console.error("Custom template list error:", error);
+  }
+}
+
+if (customTemplateList) loadCustomTemplates();
+
 // ===== Submissions: shared labels =====
 const STATUS_LABELS = {
   DRAFT: "Draft",
@@ -691,6 +937,313 @@ function statusBadge(status) {
 
 function authHeaders(extra = {}) {
   return { "Authorization": `Bearer ${localStorage.getItem("authToken")}`, ...extra };
+}
+
+// Name of the template for tables (custom templates come with templateLabel from the server)
+function templateNameOf(submission) {
+  return submission.templateLabel || TEMPLATE_NAMES[submission.templateType] || submission.templateType || "—";
+}
+
+// ===================================================================
+// ===== Milestone 6: sponsor deadlines =====
+// ===================================================================
+const DUE_SOON_MS = 3 * 24 * 60 * 60 * 1000; // 72 hours
+const OPEN_STATUSES = ["SUBMITTED_TO_ORSP", "UNDER_REVIEW", "REVISION_REQUESTED", "DRAFT"];
+
+// level: "none" | "overdue" | "soon" | "upcoming" | "closed"
+function deadlineInfo(deadline, status) {
+  if (!deadline) return { level: "none", text: "—" };
+  const date = new Date(deadline);
+  const text = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  if (!OPEN_STATUSES.includes(status)) return { level: "closed", text };
+  const left = date.getTime() - Date.now();
+  if (left < 0) return { level: "overdue", text: `Overdue · ${text}` };
+  if (left <= DUE_SOON_MS) {
+    const hours = Math.max(1, Math.round(left / 36e5));
+    return { level: "soon", text: `Due Soon · ${hours < 24 ? `${hours} hrs` : `${Math.ceil(hours / 24)} days`}` };
+  }
+  return { level: "upcoming", text };
+}
+
+function deadlinePill(deadline, status) {
+  const info = deadlineInfo(deadline, status);
+  const pill = document.createElement("span");
+  pill.classList.add("deadline-pill", `deadline-${info.level}`);
+  pill.textContent = info.text;
+  if (deadline) pill.title = `Sponsor deadline: ${new Date(deadline).toLocaleString("en-US")}`;
+  return pill;
+}
+
+function deadlineCounts(submissions = []) {
+  let overdue = 0;
+  let soon = 0;
+  submissions.forEach((s) => {
+    const level = deadlineInfo(s.sponsorDeadline, s.status).level;
+    if (level === "overdue") overdue++;
+    if (level === "soon") soon++;
+  });
+  return { overdue, soon };
+}
+
+// Date -> "2026-12-15" for <input type="date">
+function toDateInputValue(value) {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+// Download a file from a route that needs the login token
+async function downloadWithAuth(url, fallbackName) {
+  const response = await fetch(url, { headers: authHeaders() });
+  if (!response.ok) {
+    let message = "Unable to download.";
+    try { message = (await response.json()).error || message; } catch { /* not JSON */ }
+    throw new Error(message);
+  }
+  const disposition = response.headers.get("Content-Disposition") || "";
+  const match = disposition.match(/filename="?([^";]+)"?/);
+  const blob = await response.blob();
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = match ? match[1] : fallbackName;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+// Fill the project dropdown and wire the "Download Project Package (.zip)" button
+function setupProjectExport(prefix, submissions = []) {
+  const select = document.getElementById(`${prefix}-export-project`);
+  const button = document.getElementById(`${prefix}-export-btn`);
+  const approved = document.getElementById(`${prefix}-export-approved`);
+  if (!select || !button) return;
+
+  const previous = select.value;
+  const projects = [...new Set(submissions.map((s) => s.project || "General"))].sort();
+  select.innerHTML = '<option value="">Choose a project</option>';
+  projects.forEach((p) => {
+    const count = submissions.filter((s) => (s.project || "General") === p).length;
+    const option = document.createElement("option");
+    option.value = p;
+    option.textContent = `${p} (${count})`;
+    select.appendChild(option);
+  });
+  if (projects.includes(previous)) select.value = previous;
+
+  if (button.dataset.ready) return;
+  button.dataset.ready = "1";
+  button.addEventListener("click", async () => {
+    if (!select.value) {
+      alert("Choose a project to download.");
+      select.focus();
+      return;
+    }
+    const text = button.textContent;
+    button.disabled = true;
+    button.textContent = "Preparing .zip...";
+    try {
+      const query = new URLSearchParams({ project: select.value, approvedOnly: approved?.checked ? "true" : "false" });
+      await downloadWithAuth(`${API_URL}/api/documents/export-project-zip?${query}`, `${select.value}_Package.zip`);
+    } catch (error) {
+      console.error("Project export error:", error);
+      alert(error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = text;
+    }
+  });
+}
+
+// ===================================================================
+// ===== Milestone 4: Revision History & Audit Trail =====
+// ===================================================================
+const REVISION_ACTIONS = {
+  CREATED: "Submitted to ORSP",
+  DRAFT_SAVED: "Draft saved",
+  RESUBMITTED: "Resubmitted",
+  ORSP_EDIT: "ORSP edited fields",
+  STATUS_CHANGE: "Status changed",
+  RESTORED: "Version restored"
+};
+
+// Show the current version of a submission in a preview box
+async function loadCurrentPreview(submissionId, previewEl, legendEl) {
+  previewEl.innerHTML = "<p>Loading preview...</p>";
+  const response = await fetch(`${API_URL}/api/documents/review-preview/${submissionId}`, { headers: authHeaders() });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Unable to load preview.");
+  if (data.html) {
+    previewEl.innerHTML = data.html;
+    if (legendEl) legendEl.hidden = !data.highlighted;
+  } else {
+    previewEl.innerHTML = `<p class="empty-note">${data.message}</p>`;
+    if (legendEl) legendEl.hidden = true;
+  }
+}
+
+/**
+ * Draw the timeline inside a review panel.
+ * options: { submissionId, prefix ("review" | "gw-review"), previewEl, legendEl, onRestored }
+ */
+async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, onRestored }) {
+  const listEl = document.getElementById(`${prefix}-history-list`);
+  const countEl = document.getElementById(`${prefix}-history-count`);
+  if (!listEl) return;
+  listEl.innerHTML = "<p>Loading history...</p>";
+  if (countEl) countEl.textContent = "";
+
+  try {
+    const response = await fetch(`${API_URL}/api/documents/${submissionId}/revisions`, { headers: authHeaders() });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Unable to load history.");
+
+    const revisions = data.revisions || [];
+    if (countEl) countEl.textContent = `(${revisions.length} version${revisions.length === 1 ? "" : "s"})`;
+    listEl.innerHTML = "";
+
+    // Newest on top
+    [...revisions].reverse().forEach((rev) => {
+      const isCurrent = rev.version === data.currentVersion;
+      const item = document.createElement("div");
+      item.classList.add("revision-item", rev.role === "ORSPMember" ? "rev-orsp" : "rev-writer");
+      if (isCurrent) item.classList.add("rev-current");
+
+      const head = document.createElement("div");
+      head.classList.add("revision-head");
+
+      const version = document.createElement("span");
+      version.classList.add("revision-version");
+      version.textContent = `v${rev.version}`;
+
+      const role = document.createElement("span");
+      role.classList.add("role-badge", rev.role === "ORSPMember" ? "role-orsp" : "role-writer");
+      role.textContent = rev.role === "ORSPMember" ? "ORSP Officer" : "Grant Writer";
+
+      const action = document.createElement("strong");
+      action.textContent = REVISION_ACTIONS[rev.action] || rev.action;
+
+      const time = document.createElement("time");
+      time.classList.add("revision-time");
+      time.dateTime = rev.createdAt;
+      time.textContent = new Date(rev.createdAt).toLocaleString("en-US", {
+        month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit"
+      });
+
+      head.append(version, role, action, time);
+      if (isCurrent) {
+        const tag = document.createElement("span");
+        tag.classList.add("revision-current-tag");
+        tag.textContent = "Current";
+        head.appendChild(tag);
+      }
+      item.appendChild(head);
+
+      const by = document.createElement("p");
+      by.classList.add("revision-detail");
+      by.textContent = `By ${rev.editedByName || (rev.role === "ORSPMember" ? "an ORSP Officer" : "the Grant Writer")}` +
+        (rev.status ? ` • Status: ${STATUS_LABELS[rev.status] || rev.status}` : "");
+      item.appendChild(by);
+
+      if (rev.changedFields && rev.changedFields.length > 0) {
+        const fields = document.createElement("div");
+        fields.classList.add("revision-fields");
+        fields.append("Changed: ");
+        rev.changedFields.forEach((key) => {
+          const chip = document.createElement("span");
+          chip.classList.add("field-chip");
+          chip.textContent = toLabel(key);
+          fields.appendChild(chip);
+        });
+        item.appendChild(fields);
+      }
+
+      if (rev.note) {
+        const note = document.createElement("p");
+        note.classList.add("revision-detail", "revision-note");
+        note.textContent = rev.note;
+        item.appendChild(note);
+      }
+
+      const actions = document.createElement("div");
+      actions.classList.add("revision-actions");
+
+      const view = document.createElement("button");
+      view.type = "button";
+      view.classList.add("download-btn", "secondary-btn");
+      view.textContent = "View Snapshot";
+      view.addEventListener("click", () => showRevisionSnapshot(submissionId, rev.version, previewEl, legendEl));
+      actions.appendChild(view);
+
+      if (data.canRestore && !isCurrent) {
+        const restore = document.createElement("button");
+        restore.type = "button";
+        restore.classList.add("download-btn", "restore-btn");
+        restore.textContent = "Restore Version";
+        restore.addEventListener("click", async () => {
+          if (!confirm(`Restore version ${rev.version}? The Word document will be regenerated with those answers. A new version is added, so nothing is lost.`)) return;
+          restore.disabled = true;
+          restore.textContent = "Restoring...";
+          try {
+            const res = await fetch(`${API_URL}/api/documents/${submissionId}/restore/${rev.version}`, {
+              method: "POST",
+              headers: authHeaders()
+            });
+            const result = await res.json();
+            if (!res.ok) throw new Error(result.error || "Unable to restore.");
+            await loadCurrentPreview(submissionId, previewEl, legendEl);
+            await loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, onRestored });
+            if (onRestored) onRestored();
+            alert(result.message);
+          } catch (error) {
+            alert(error.message);
+            restore.disabled = false;
+            restore.textContent = "Restore Version";
+          }
+        });
+        actions.appendChild(restore);
+      }
+
+      item.appendChild(actions);
+      listEl.appendChild(item);
+    });
+  } catch (error) {
+    console.error("Revision history error:", error);
+    listEl.innerHTML = `<p class="empty-note">Unable to load history (${error.message}).</p>`;
+  }
+}
+
+// Show an older version in the preview box, with a way back to the current one
+async function showRevisionSnapshot(submissionId, version, previewEl, legendEl) {
+  previewEl.innerHTML = "<p>Loading snapshot...</p>";
+  previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    const response = await fetch(`${API_URL}/api/documents/${submissionId}/revisions/${version}/preview`, {
+      headers: authHeaders()
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Unable to load snapshot.");
+
+    const banner = document.createElement("div");
+    banner.classList.add("snapshot-banner");
+    banner.append(`Viewing version ${version} (read-only snapshot). `);
+    const back = document.createElement("button");
+    back.type = "button";
+    back.classList.add("download-btn");
+    back.textContent = "Back to current version";
+    back.addEventListener("click", () => {
+      loadCurrentPreview(submissionId, previewEl, legendEl).catch((e) => {
+        previewEl.innerHTML = `<p class="empty-note">${e.message}</p>`;
+      });
+    });
+    banner.appendChild(back);
+
+    previewEl.innerHTML = data.html || `<p class="empty-note">${data.message}</p>`;
+    previewEl.prepend(banner);
+    if (legendEl) legendEl.hidden = true;
+  } catch (error) {
+    previewEl.innerHTML = `<p class="empty-note">Unable to load snapshot (${error.message}).</p>`;
+  }
 }
 
 // ===== ORSP: manage uploaded templates (download / delete) =====
@@ -842,8 +1395,18 @@ function renderOrspKpis(submissions = []) {
     active.map((s) => s.submittedBy?.department)
   );
   document.getElementById("kpi-template").textContent = countTop(
-    active.map((s) => TEMPLATE_NAMES[s.templateType] || s.templateType)
+    active.map((s) => templateNameOf(s))
   );
+
+  // Milestone 6: sponsor deadlines
+  const { overdue, soon } = deadlineCounts(active);
+  const overdueEl = document.getElementById("kpi-overdue");
+  if (overdueEl) {
+    overdueEl.textContent = `${overdue} overdue`;
+    overdueEl.classList.toggle("kpi-alert", overdue > 0);
+  }
+  const soonEl = document.getElementById("kpi-due-soon");
+  if (soonEl) soonEl.textContent = `Due within 72 hrs: ${soon}`;
 
   // Update Hero Date & Summary + Pipeline Progress Bar
   const dateEl = document.getElementById("orsp-today-date");
@@ -857,10 +1420,14 @@ function renderOrspKpis(submissions = []) {
   }
   const summaryEl = document.getElementById("orsp-hero-summary");
   if (summaryEl) {
+    const { overdue: late, soon: dueSoon } = deadlineCounts(active);
+    const deadlineNote = late + dueSoon > 0
+      ? ` ${late > 0 ? `${late} overdue` : ""}${late > 0 && dueSoon > 0 ? " and " : ""}${dueSoon > 0 ? `${dueSoon} due within 72 hrs` : ""} — shown first in the table.`
+      : "";
     summaryEl.textContent =
-      pendingCount > 0
+      (pendingCount > 0
         ? `You have ${pendingCount} grant boilerplate submission${pendingCount === 1 ? "" : "s"} awaiting review.`
-        : "All caught up! No pending grant boilerplate submissions right now.";
+        : "All caught up! No pending grant boilerplate submissions right now.") + deadlineNote;
   }
 
   const approvedCnt = active.filter((s) => s.status === "APPROVED").length;
@@ -900,21 +1467,21 @@ async function loadSubmissions() {
     }
 
     renderOrspKpis(submissions);
+    setupProjectExport("orsp", submissions);
 
     submissionList.innerHTML = "";
 
     if (submissions.length === 0) {
-      submissionList.innerHTML = '<tr><td colspan="7">No submissions yet.</td></tr>';
+      submissionList.innerHTML = '<tr><td colspan="8">No submissions yet.</td></tr>';
       return;
     }
 
-    // Group/sort by project name
-    submissions.sort((a, b) => (a.project || "General").localeCompare(b.project || "General"));
+    // The server already sorted them: closest sponsor deadline first, then by project
 
     submissions.forEach((submission) => {
       const row = document.createElement("tr");
       const date = submission.updatedAt ? new Date(submission.updatedAt).toLocaleDateString() : "—";
-      const templateName = TEMPLATE_NAMES[submission.templateType] || submission.templateType || "—";
+      const templateName = templateNameOf(submission);
       const writerName = submission.submittedBy?.name ||
         `${submission.submittedBy?.firstName || ""} ${submission.submittedBy?.lastName || ""}`.trim() ||
         "Grant Writer";
@@ -928,6 +1495,10 @@ async function loadSubmissions() {
         cell.textContent = value;
         row.appendChild(cell);
       });
+
+      const deadlineCell = document.createElement("td");
+      deadlineCell.appendChild(deadlinePill(submission.sponsorDeadline, submission.status));
+      row.appendChild(deadlineCell);
 
       const statusCell = document.createElement("td");
       statusCell.appendChild(statusBadge(submission.status));
@@ -972,7 +1543,7 @@ async function loadSubmissions() {
     filterOrspSubmissions();
   } catch (error) {
     console.error("Submission list error:", error);
-    submissionList.innerHTML = `<tr><td colspan="7">${error.message || "Unable to load submissions."}</td></tr>`;
+    submissionList.innerHTML = `<tr><td colspan="8">${error.message || "Unable to load submissions."}</td></tr>`;
   }
 }
 
@@ -1094,7 +1665,24 @@ submissionList?.addEventListener("click", async (event) => {
     previewArea.innerHTML = `<p class="empty-note">Unable to load preview (${error.message}).</p>`;
     legend.hidden = true;
   }
+
+  if (targetId === reviewingId) loadOrspHistory();
 });
+
+// Milestone 4: timeline in the ORSP review panel (ORSP can restore old versions)
+function loadOrspHistory() {
+  if (!reviewingId) return;
+  loadRevisionHistory({
+    submissionId: reviewingId,
+    prefix: "review",
+    previewEl: document.getElementById("review-preview"),
+    legendEl: document.getElementById("review-legend"),
+    onRestored: () => {
+      resetOrspInlineEditor();
+      loadSubmissions();
+    }
+  });
+}
 
 async function updateSubmission(id, changes) {
   const response = await fetch(`${API_URL}/api/documents/orsp-edit/${id}`, {
@@ -1220,6 +1808,7 @@ document.getElementById("save-orsp-edits-btn")?.addEventListener("click", async 
       document.getElementById("review-preview").innerHTML = prevData.html;
       document.getElementById("review-legend").hidden = false;
     }
+    loadOrspHistory();
     loadSubmissions();
     alert("ORSP edits saved and Word document regenerated!");
   } catch (err) {
@@ -1305,9 +1894,10 @@ async function loadMySubmissions() {
   try {
     const submissions = await fetchMySubmissions();
     mySubmissionList.innerHTML = "";
+    setupProjectExport("gw", submissions);
 
     if (submissions.length === 0) {
-      mySubmissionList.innerHTML = '<tr><td colspan="7">You have not sent anything to ORSP yet.</td></tr>';
+      mySubmissionList.innerHTML = '<tr><td colspan="8">You have not sent anything to ORSP yet.</td></tr>';
       return;
     }
 
@@ -1319,7 +1909,7 @@ async function loadMySubmissions() {
       const status = submission.status || "SUBMITTED_TO_ORSP";
       row.dataset.status = status;
       const date = submission.updatedAt ? new Date(submission.updatedAt).toLocaleDateString() : "—";
-      const templateName = TEMPLATE_NAMES[submission.templateType] || submission.templateType || "—";
+      const templateName = templateNameOf(submission);
       const projectName = submission.project || "General";
 
       [projectName, submission.title, templateName, date].forEach((value) => {
@@ -1327,6 +1917,10 @@ async function loadMySubmissions() {
         cell.textContent = value;
         row.appendChild(cell);
       });
+
+      const deadlineCell = document.createElement("td");
+      deadlineCell.appendChild(deadlinePill(submission.sponsorDeadline, status));
+      row.appendChild(deadlineCell);
 
       const statusCell = document.createElement("td");
       statusCell.appendChild(statusBadge(status));
@@ -1385,7 +1979,7 @@ async function loadMySubmissions() {
     filterHistory();
   } catch (error) {
     console.error("History error:", error);
-    mySubmissionList.innerHTML = '<tr><td colspan="7">Unable to load your history.</td></tr>';
+    mySubmissionList.innerHTML = '<tr><td colspan="8">Unable to load your history.</td></tr>';
   }
 }
 
@@ -1431,6 +2025,14 @@ mySubmissionList?.addEventListener("click", async (event) => {
     previewArea.innerHTML = `<p class="empty-note">Unable to load preview (${error.message}).</p>`;
     legend.hidden = true;
   }
+
+  // Milestone 4: read-only timeline for the Grant Writer
+  loadRevisionHistory({
+    submissionId: button.dataset.id,
+    prefix: "gw-review",
+    previewEl: previewArea,
+    legendEl: legend
+  });
 });
 
 document.getElementById("gw-close-review-btn")?.addEventListener("click", () => {
@@ -1564,20 +2166,21 @@ function showTemplateFields() {
 
     textFields.forEach(([key, value]) => {
       const text = String(value ?? "");
+      const isLong = text.length > 80 || currentTemplate.fieldTypes?.[key] === "textarea";
       const field = document.createElement("div");
       field.classList.add("field");
-      if (text.length > 80) field.classList.add("wide");
+      if (isLong) field.classList.add("wide");
 
       const label = document.createElement("label");
-      label.textContent = toLabel(key);
+      label.textContent = fieldLabel(key);
       label.htmlFor = `field-${key}`;
 
-      const input = document.createElement(text.length > 80 ? "textarea" : "input");
-      if (input.tagName === "TEXTAREA") input.rows = 3;
+      const input = document.createElement(isLong ? "textarea" : "input");
+      if (input.tagName === "TEXTAREA") input.rows = isLong && !text ? 4 : 3;
       else input.type = "text";
       input.id = `field-${key}`;
       input.name = key;
-      input.placeholder = text;
+      input.placeholder = text || `Enter ${fieldLabel(key).toLowerCase()}`;
       input.dataset.kind = "text";
 
       field.append(label, input);
@@ -1601,7 +2204,7 @@ function showTemplateFields() {
       box.name = key;
       box.dataset.kind = "boolean";
       box.checked = value;
-      label.append(box, " " + toLabel(key));
+      label.append(box, " " + fieldLabel(key));
       grid.appendChild(label);
     });
 
@@ -1610,10 +2213,15 @@ function showTemplateFields() {
   }
 
   tables.forEach(([key, rows]) => {
-    const group = createFieldGroup(`📊 ${toLabel(key)}`, `${rows.length} rows`);
+    const group = createFieldGroup(`📊 ${fieldLabel(key)}`, `${rows.length} rows`);
     group.appendChild(buildTableField(key, rows));
     templateFields.appendChild(group);
   });
+}
+
+// Label for a form field: ORSP's confirmed label for custom templates, otherwise from the key
+function fieldLabel(key) {
+  return currentTemplate?.labels?.[key] || toLabel(key);
 }
 
 function createFieldGroup(title, subtitle) {
@@ -1838,6 +2446,8 @@ async function loadResubmission() {
     document.getElementById("send-title").value = submission.title || "";
     document.getElementById("send-agency").value = submission.fundingAgency || "";
     document.getElementById("send-notes").value = submission.description || "";
+    const deadlineInput = document.getElementById("send-deadline");
+    if (deadlineInput) deadlineInput.value = toDateInputValue(submission.sponsorDeadline);
 
     const banner = document.createElement("section");
     banner.classList.add("fill-card", "resubmit-banner");
@@ -1886,6 +2496,7 @@ saveDraftBtn?.addEventListener("click", async () => {
         project,
         fundingAgency,
         description,
+        sponsorDeadline: document.getElementById("send-deadline")?.value || "",
         status: "DRAFT"
       })
     });
@@ -1963,18 +2574,19 @@ sendToOrspBtn?.addEventListener("click", async () => {
   try {
     const fundingAgency = document.getElementById("send-agency").value.trim();
     const description = document.getElementById("send-notes").value.trim();
+    const sponsorDeadline = document.getElementById("send-deadline")?.value || "";
     const answers = collectTemplateAnswers();
 
     const request = resubmitId
       ? {
           url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
           method: "PUT",
-          body: { title, project, formData: { ...currentTemplate.defaults, ...answers } }
+          body: { title, project, fundingAgency, description, sponsorDeadline, formData: { ...currentTemplate.defaults, ...answers } }
         }
       : {
           url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
           method: "POST",
-          body: { ...answers, title, project, fundingAgency, description }
+          body: { ...answers, title, project, fundingAgency, description, sponsorDeadline }
         };
 
     const response = await fetch(request.url, {
@@ -2179,13 +2791,35 @@ function reviewSignature(s) {
 
 function markReviewsSeen(submissions) {
   const seen = getSeenReviews();
-  submissions.forEach((s) => { seen[s._id] = reviewSignature(s); });
+  submissions.forEach((s) => {
+    seen[s._id] = reviewSignature(s);
+    seen[`deadline_${s._id}`] = deadlineInfo(s.sponsorDeadline, s.status).level;
+  });
   localStorage.setItem(seenReviewsKey(), JSON.stringify(seen));
+}
+
+// Milestone 6: overdue / due-soon notifications (one per submission)
+function deadlineNotificationItems(submissions, seen = null) {
+  const items = [];
+  submissions.forEach((s) => {
+    const info = deadlineInfo(s.sponsorDeadline, s.status);
+    if (!["overdue", "soon"].includes(info.level)) return;
+    const when = new Date(s.sponsorDeadline).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    items.push({
+      kind: info.level === "overdue" ? "REVISION_REQUESTED" : "UNDER_REVIEW",
+      text: info.level === "overdue"
+        ? `Deadline Overdue: "${s.title}" was due ${when}.`
+        : `Deadline Soon: "${s.title}" is due ${when}.`,
+      detail: `Project: ${s.project || "General"} • Status: ${STATUS_LABELS[s.status] || s.status}`,
+      unread: seen ? seen[`deadline_${s._id}`] !== info.level : true
+    });
+  });
+  return items;
 }
 
 function writerNotificationItems(submissions) {
   const seen = getSeenReviews();
-  return submissions
+  return deadlineNotificationItems(submissions, seen).concat(submissions
     .filter((s) =>
       ["APPROVED", "REVISION_REQUESTED", "UNDER_REVIEW"].includes(s.status) ||
       (Array.isArray(s.orspEditedFields) && s.orspEditedFields.length > 0)
@@ -2211,7 +2845,7 @@ function writerNotificationItems(submissions) {
         detail: details.join(" | "),
         unread: seen[s._id] !== reviewSignature(s)
       };
-    });
+    }));
 }
 
 async function orspNotificationItems() {
@@ -2219,11 +2853,12 @@ async function orspNotificationItems() {
   const [writersRes, officersRes, submissionsRes] = await Promise.all([
     fetch(`${API_URL}/api/GrantWriter`, { headers }),
     fetch(`${API_URL}/api/ORSP`, { headers }),
-    fetch(`${API_URL}/api/documents/orsp/all?status=SUBMITTED_TO_ORSP`, { headers })
+    fetch(`${API_URL}/api/documents/orsp/all`, { headers })
   ]);
   const writers = writersRes.ok ? await writersRes.json() : [];
   const officers = officersRes.ok ? await officersRes.json() : [];
-  const waiting = submissionsRes.ok ? await submissionsRes.json() : [];
+  const allSubmissions = submissionsRes.ok ? await submissionsRes.json() : [];
+  const waiting = allSubmissions.filter((s) => s.status === "SUBMITTED_TO_ORSP");
 
   const pendingAccounts =
     writers.filter((w) => w.status === "pending").length +
@@ -2238,6 +2873,8 @@ async function orspNotificationItems() {
       unread: true
     });
   }
+  // Milestone 6: overdue / due within 72 hrs (drafts are the Grant Writer's business)
+  items.push(...deadlineNotificationItems(allSubmissions.filter((s) => s.status !== "DRAFT")));
   waiting.forEach((s) => {
     const writerName = s.submittedBy?.name || `${s.submittedBy?.firstName || ""} ${s.submittedBy?.lastName || ""}`.trim() || "a Grant Writer";
     items.push({
@@ -2349,6 +2986,7 @@ document.querySelectorAll(".nav-btn").forEach((button) => {
   else if (text.includes("Home")) button.addEventListener("click", () => { window.location.href = homePage(); });
   else if (text.includes("Help")) button.addEventListener("click", showHelp);
   else if (text.includes("Notifications")) button.addEventListener("click", showNotifications);
+  else if (text.includes("Settings")) button.addEventListener("click", () => { window.location.href = "settingsgw.html"; });
 });
 
 document.querySelectorAll(".logo-placeholder").forEach((button) => {

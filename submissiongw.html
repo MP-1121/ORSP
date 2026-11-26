@@ -61,6 +61,14 @@
             </select>
         </div>
 
+        <!-- Milestone 6: download every document in a project as one .zip -->
+        <div class="project-export-bar" data-export-scope="gw">
+            <label for="gw-export-project">Project package:</label>
+            <select id="gw-export-project" class="history-filter export-project-select"><option value="">Choose a project</option></select>
+            <label class="export-approved-toggle"><input type="checkbox" id="gw-export-approved"> Approved only</label>
+            <button type="button" class="download-btn export-zip-btn" id="gw-export-btn">⬇ Download Project Package (.zip)</button>
+        </div>
+
         <div class="boilerplates-table-wrapper">
             <table class="boilerplates-table">
                 <thead>
@@ -69,13 +77,14 @@
                         <th>Title</th>
                         <th>Template</th>
                         <th>Date</th>
+                        <th>Deadline</th>
                         <th>Status</th>
                         <th>ORSP Feedback</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="my-submission-list">
-                    <tr><td colspan="7">Loading your history...</td></tr>
+                    <tr><td colspan="8">Loading your history...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -93,6 +102,12 @@
 
         <p class="preview-legend" id="gw-review-legend"><mark>Highlighted text</mark> = customized fields in this template.</p>
         <div class="template-preview" id="gw-review-preview"></div>
+
+        <!-- Milestone 4: Revision History & Audit Trail -->
+        <details class="revision-history" id="gw-review-history">
+            <summary>🕘 Revision History &amp; Audit Trail <span class="revision-count" id="gw-review-history-count"></span></summary>
+            <div class="revision-timeline" id="gw-review-history-list"><p class="empty-note">Open a submission to see its history.</p></div>
+        </details>
 
         <div class="review-actions">
             <button type="button" class="back-btn" id="gw-close-review-btn">Close</button>
