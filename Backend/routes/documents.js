@@ -136,6 +136,63 @@ function convertDiffMarkersToHtml(html) {
     .replace(/\[\[\/ORSP\]\]/g, '</mark>');
 }
 
+function decodeXmlText(str = '') {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+function encodeXmlText(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Turns non-empty paragraphs in an untagged .docx into {section_1}, {section_2}, ...
+function convertDocxParagraphsToEditableFields(docxBuffer) {
+  const zip = new PizZip(docxBuffer);
+  const docXmlFile = zip.file('word/document.xml');
+  if (!docXmlFile) throw new Error('Invalid .docx file: missing word/document.xml');
+
+  let xml = docXmlFile.asText();
+  const detectedFields = [];
+  let index = 0;
+
+  xml = xml.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (paragraphXml) => {
+    const textChunks = [...paragraphXml.matchAll(/<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g)].map((m) =>
+      decodeXmlText(m[1])
+    );
+    const fullText = textChunks.join('').trim();
+    if (!fullText) return paragraphXml;
+
+    index += 1;
+    const key = `section_${index}`;
+    detectedFields.push({
+      key,
+      label: `Section ${index}`,
+      fieldType: 'textarea',
+      defaultValue: fullText
+    });
+
+    const pPrMatch = paragraphXml.match(/<w:pPr\b[^>]*>[\s\S]*?<\/w:pPr>/);
+    const pPr = pPrMatch ? pPrMatch[0] : '';
+    return `<w:p>${pPr}<w:r><w:t xml:space="preserve">{${encodeXmlText(key)}}</w:t></w:r></w:p>`;
+  });
+
+  if (detectedFields.length === 0) return null;
+  zip.file('word/document.xml', xml);
+  return {
+    detectedFields,
+    updatedBuffer: zip.generate({ type: 'nodebuffer', compression: 'DEFLATE' })
+  };
+}
+
 module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUser, transporter, GrantWriter, ORSP }) => {
   const router = express.Router();
 
@@ -420,7 +477,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         formData: mergedData,
         generatedFilePath: relativePath,
         generatedFileName: filename,
-        // Milestone 4: version 1 of the audit trail
         revisions: [{
           version: 1,
           action: isDraft ? 'DRAFT_SAVED' : 'CREATED',
@@ -718,7 +774,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         auditFields.push('sponsorDeadline');
       }
 
-      // Milestone 4: record what ORSP did (skip calls that changed nothing)
       const statusChanged = submission.status !== previousStatus;
       if (auditFields.length > 0 || statusChanged) {
         const statusNote = statusChanged ? `Status: ${previousStatus} → ${submission.status}` : '';
@@ -819,7 +874,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   // MILESTONE 4: REVISION HISTORY & AUDIT TRAIL
   // ==========================================================
 
-  // Load a submission the logged-in user may see (Grant Writer: own only; ORSP: any)
   async function loadAccessibleSubmission(req, res) {
     const { submissionId } = req.params;
     if (!mongoose.Types.ObjectId.isValid(submissionId)) {
@@ -844,7 +898,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const submission = await loadAccessibleSubmission(req, res);
       if (!submission) return;
 
-      // Older submissions: show their current state as version 1
       await ensureBaseline(submission);
       const revisions = submission.revisions
         .map((r) => (r.toObject ? r.toObject() : r))
@@ -908,7 +961,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         return res.status(400).json({ error: `The document already matches version ${version}.` });
       }
 
-      // Regenerate the Word file from the old answers
       const docBuffer = generateDocument(config.file, restoredData);
       const fullPath = path.join(__dirname, '..', submission.generatedFilePath);
       fs.mkdirSync(path.dirname(fullPath), { recursive: true });
@@ -916,7 +968,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
       submission.formData = restoredData;
       submission.markModified('formData');
-      // The restored values are now an ORSP change, so they show in blue
       submission.orspEditedFields = [...new Set([...(submission.orspEditedFields || []), ...changedFields])];
       submission.markModified('orspEditedFields');
       submission.lastEditedBy = req.user.id;
@@ -967,8 +1018,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     return slug;
   }
 
-  // 16. POST /api/documents/templates/upload (ORSP) -> save .docx, detect {tags}
-  // Form fields: file (.docx), label, category, description, publish ('true' to publish right away)
+  // 16. POST /api/documents/templates/upload (ORSP) -> save .docx, detect {tags} (or convert paragraphs if untagged)
   router.post('/templates/upload', authenticateORSP, (req, res) => {
     templateUpload.single('file')(req, res, async (uploadError) => {
       if (uploadError) return res.status(400).json({ error: uploadError.message });
@@ -976,19 +1026,26 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
       const removeUpload = () => fs.unlink(req.file.path, () => {});
       try {
+        let fileBuffer = fs.readFileSync(req.file.path);
         let detectedFields;
         try {
-          detectedFields = extractDocxPlaceholders(fs.readFileSync(req.file.path));
+          detectedFields = extractDocxPlaceholders(fileBuffer);
         } catch (parseError) {
           removeUpload();
           return res.status(400).json({ error: parseError.message });
         }
 
         if (detectedFields.length === 0) {
-          removeUpload();
-          return res.status(400).json({
-            error: 'No {placeholder} tags were found. Add tags like {piName} to the Word file and upload it again.'
-          });
+          const converted = convertDocxParagraphsToEditableFields(fileBuffer);
+          if (!converted || converted.detectedFields.length === 0) {
+            removeUpload();
+            return res.status(400).json({
+              error: 'No editable text or {placeholder} tags were found in this Word file.'
+            });
+          }
+          detectedFields = converted.detectedFields;
+          fileBuffer = converted.updatedBuffer;
+          fs.writeFileSync(req.file.path, fileBuffer);
         }
 
         const label = (req.body.label || '').trim() ||
@@ -1031,7 +1088,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   });
 
   // 18. PATCH /api/documents/templates/custom/:id (ORSP) -> confirm labels, publish/unpublish
-  // Body: { label, category, description, isActive, fields: [{ key, label, fieldType }] }
   router.patch('/templates/custom/:id', authenticateORSP, async (req, res) => {
     try {
       if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid template ID' });
@@ -1050,7 +1106,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
           const update = updates.get(field.key);
           if (!update) return;
           if (update.label && String(update.label).trim()) field.label = String(update.label).trim();
-          // Only switch between a short and a long text box; tables/checkboxes come from the Word file
           if (['text', 'textarea'].includes(field.fieldType) && ['text', 'textarea'].includes(update.fieldType)) {
             field.fieldType = update.fieldType;
           }
@@ -1070,7 +1125,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   });
 
   // 19. DELETE /api/documents/templates/custom/:id (ORSP)
-  // If Grant Writers already used it, it is only unpublished so their submissions keep working.
   router.delete('/templates/custom/:id', authenticateORSP, async (req, res) => {
     try {
       if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid template ID' });
@@ -1102,8 +1156,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   // MILESTONE 6: PROJECT PACKAGE (.zip) EXPORT
   // ==========================================================
 
-  // 20. GET /api/documents/export-project-zip?project=<name>&approvedOnly=<bool>
-  // Grant Writers get their own submissions; ORSP gets every submission in the project.
   router.get('/export-project-zip', authenticateAnyUser, async (req, res) => {
     try {
       const project = String(req.query.project || '').trim();

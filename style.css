@@ -5584,3 +5584,80 @@ body.dark-mode .field-chip { background: #374151; border-color: #4b5563; color: 
 body.dark-mode .publish-template-toggle,
 body.dark-mode .project-export-bar { background: #1f2937; border-color: #4b5563; }
 body.dark-mode .publish-template-toggle small { color: #d1d5db; }
+
+/* ==================================================
+   COMPACT FORGOT PASSWORD CARD
+================================================== */
+.create-account-page .registration-section {
+  padding: 32px 20px;
+}
+
+.create-account-page .create-container.forgot-password-card {
+  max-width: 460px;
+  padding: 28px 32px;
+  border-radius: 16px;
+}
+
+.create-account-page .forgot-password-card .registration-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+}
+
+.create-account-page .forgot-password-card .registration-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.create-account-page .forgot-password-card h2 {
+  font-size: 1.65rem;
+}
+
+.create-account-page .forgot-password-card .gold-divider {
+  width: 48px;
+  margin: 10px auto 12px;
+}
+
+.create-account-page .forgot-password-card .registration-subtitle {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 0 auto 18px;
+  max-width: 360px;
+}
+
+.create-account-page .forgot-password-card .create-form {
+  gap: 14px;
+}
+
+.create-account-page .forgot-password-card .registration-grid {
+  gap: 12px;
+}
+
+.create-account-page .forgot-password-card .form-field {
+  gap: 5px;
+}
+
+.create-account-page .forgot-password-card .create-form input,
+.create-account-page .forgot-password-card .create-form select {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.create-account-page .forgot-password-card .btn-primary {
+  margin-top: 6px;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+}
+
+.create-account-page .forgot-password-card .back-btn {
+  margin-top: 0;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .create-account-page .create-container.forgot-password-card {
+    padding: 24px 20px;
+  }
+}

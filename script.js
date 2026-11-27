@@ -2498,6 +2498,9 @@ function showTemplateFields() {
       input.id = `field-${key}`;
       input.name = key;
       input.placeholder = text || `Enter ${fieldLabel(key).toLowerCase()}`;
+      if (key.startsWith("section_") && text) {
+        input.value = text;
+      }
       input.dataset.kind = "text";
 
       field.append(label, input);
@@ -2612,7 +2615,10 @@ function collectTemplateAnswers() {
   const defaults = currentTemplate.defaults;
 
   templateFields.querySelectorAll('[data-kind="text"]').forEach((input) => {
-    if (input.value.trim() !== "") answers[input.name] = input.value.trim();
+    const val = input.value.trim();
+    if (!val) return;
+    if (input.name.startsWith("section_") && val === String(defaults[input.name] ?? "").trim()) return;
+    answers[input.name] = val;
   });
 
   templateFields.querySelectorAll('[data-kind="boolean"]').forEach((box) => {
@@ -2639,7 +2645,8 @@ function clearFilledTemplateForm() {
     const defaults = currentTemplate.defaults || {};
 
     templateFields.querySelectorAll('[data-kind="text"]').forEach((input) => {
-      input.value = "";
+      const defText = String(defaults[input.name] ?? "");
+      input.value = input.name.startsWith("section_") ? defText : "";
     });
 
     templateFields.querySelectorAll('[data-kind="boolean"]').forEach((box) => {

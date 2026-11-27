@@ -11,6 +11,13 @@ let loading = null;
 
 function toConfig(doc) {
   const fields = doc.detectedFields || [];
+  const defaults = { ...defaultsFromFields(fields) };
+  fields.forEach((f) => {
+    if (f.defaultValue !== undefined && f.defaultValue !== null) {
+      defaults[f.key] = f.defaultValue;
+    }
+  });
+
   return {
     slug: doc.slug,
     enumValue: doc.slug,
@@ -20,7 +27,7 @@ function toConfig(doc) {
     category: doc.category,
     description: doc.description,
     isActive: doc.isActive,
-    defaults: defaultsFromFields(fields),
+    defaults,
     labels: Object.fromEntries(fields.map((f) => [f.key, f.label || f.key])),
     fieldTypes: Object.fromEntries(fields.map((f) => [f.key, f.fieldType])),
     custom: true
