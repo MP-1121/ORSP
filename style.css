@@ -208,6 +208,17 @@ body {
   cursor: pointer;
 }
 
+header.top-nav,
+header.top-nav .nav-btn,
+header.top-nav .brand-eyebrow,
+header.top-nav .brand-title,
+.orsp-top-nav,
+.orsp-top-nav .nav-btn,
+.orsp-top-nav .brand-eyebrow,
+.orsp-top-nav .brand-title {
+  font-family: var(--font-main);
+}
+
 .top-nav {
   display: flex;
   gap: 10px;
@@ -216,13 +227,15 @@ body {
 }
 
 .nav-btn {
+  position: relative;
   background: #fff;
   color: #681327;
   border: 2px solid #681327;
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .nav-btn:hover {
@@ -1053,10 +1066,6 @@ body.compact-view .subpage-back-bar {
 }
 
 /* ===== Notifications ===== */
-.nav-btn {
-  position: relative;
-}
-
 .notif-badge {
   position: absolute;
   top: -8px;
@@ -3304,6 +3313,7 @@ body.dark-mode .nav-btn {
   background: #1e2433;
   color: #f8fafc;
   border-color: rgba(243, 210, 142, 0.45);
+  font-weight: 600;
 }
 
 body.dark-mode .nav-btn:hover {
@@ -5661,3 +5671,163 @@ body.dark-mode .publish-template-toggle small { color: #d1d5db; }
     padding: 24px 20px;
   }
 }
+
+/* ===================================================================
+   POLISHED HISTORY TABLE STYLING (#my-submission-list)
+   =================================================================== */
+.boilerplates-container:has(#my-submission-list) {
+  max-width: 1280px;
+}
+
+.boilerplates-container:has(#my-submission-list) .boilerplates-table thead th {
+  background: #f9f5f6;
+  color: #520d1d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 11px 10px;
+  border-bottom: 2px solid #e5d4d8;
+}
+
+#my-submission-list td {
+  vertical-align: middle;
+  padding: 12px 10px;
+  font-size: 0.88rem;
+  color: #374151;
+  border-bottom: 1px solid #f0ecee;
+}
+
+#my-submission-list tr:last-child td {
+  border-bottom: none;
+}
+
+/* Primary emphasis on Project (col 1) & Title (col 2), single-line metadata on cols 3-5 */
+#my-submission-list td:nth-child(1) {
+  font-weight: 600;
+  color: #681327;
+}
+
+#my-submission-list td:nth-child(2) {
+  font-weight: 600;
+  color: #111827;
+}
+
+#my-submission-list td:nth-child(3),
+#my-submission-list td:nth-child(4),
+#my-submission-list td:nth-child(5) {
+  white-space: nowrap;
+}
+
+#my-submission-list .feedback-cell {
+  max-width: 190px;
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+
+/* Uniform, well-spaced action buttons on a single line */
+#my-submission-list td.action-cell {
+  display: table-cell;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+#my-submission-list td.action-cell .download-btn,
+#my-submission-list td.action-cell .delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 11px;
+  margin: 0 5px 0 0;
+  border-radius: 6px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1;
+  box-sizing: border-box;
+  vertical-align: middle;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#my-submission-list td.action-cell .download-btn.secondary-btn {
+  background: #ffffff;
+  color: #681327;
+  border: 1px solid #d1b8bf;
+}
+
+#my-submission-list td.action-cell .download-btn.secondary-btn:hover {
+  background: #fdf2f5;
+  border-color: #681327;
+}
+
+#my-submission-list td.action-cell .delete-btn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+#my-submission-list td.action-cell .delete-btn:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+#my-submission-list td.action-cell > :last-child {
+  margin-right: 0;
+}
+
+body.dark-mode .boilerplates-container:has(#my-submission-list) .boilerplates-table thead th {
+  background: #232938;
+  color: #fca5a5;
+  border-bottom-color: #334155;
+}
+
+body.dark-mode #my-submission-list td {
+  color: #e2e8f0;
+  border-bottom-color: #262e40;
+}
+
+body.dark-mode #my-submission-list td:nth-child(1) {
+  color: #fca5a5;
+}
+
+body.dark-mode #my-submission-list td:nth-child(2) {
+  color: #f8fafc;
+}
+
+body.dark-mode #my-submission-list td.action-cell .download-btn.secondary-btn {
+  background: #252c3d;
+  color: #f1f5f9;
+  border-color: #3b465e;
+}
+
+body.dark-mode #my-submission-list td.action-cell .delete-btn {
+  background: #2a181d;
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+/* ===================================================================
+   ORSP REVIEW PANEL: WORD LAYOUT MODE
+   =================================================================== */
+#review-preview.word-layout-mode {
+  background: #6b7280;
+  padding: 24px 16px;
+  border-radius: 8px;
+}
+
+#review-preview.word-layout-mode > :not(iframe):not(.snapshot-banner) {
+  max-width: 816px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #ffffff;
+  color: #111827;
+  padding: 48px 56px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+
+body.dark-mode #review-preview.word-layout-mode {
+  background: #374151;
+}
+

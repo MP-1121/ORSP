@@ -310,7 +310,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     return res.json(config.defaults);
   });
 
-  // 3. HTML review preview (exact field-level highlighting via Docxtemplater markers)
+  // 3. HTML review preview (exact field-level highlighting via Docxtemplater markers + inline PDF support)
   router.get('/review-preview/:submissionId', authenticateAnyUser, async (req, res) => {
     try {
       if (!mongoose.Types.ObjectId.isValid(req.params.submissionId)) {
@@ -385,6 +385,22 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
           html: null,
           highlighted: false,
           message: 'No preview available for this file. Use the Download button to inspect it.'
+        });
+      }
+
+      const ext = path.extname(fullPath).toLowerCase() || path.extname(submission.generatedFileName || '').toLowerCase();
+      if (ext === '.pdf') {
+        return res.json({
+          html: null,
+          highlighted: false,
+          pdfUrl: `/api/documents/download/${submission._id}`
+        });
+      }
+      if (ext !== '.docx') {
+        return res.json({
+          html: null,
+          highlighted: false,
+          message: `Preview is only rendered in-browser for .docx and .pdf files. Use Download to view "${submission.generatedFileName || path.basename(fullPath)}".`
         });
       }
 
@@ -1280,6 +1296,126 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
+  });
+
+  // 20. GRANT WRITER DIRECT UPLOAD (for large / multi-page .docx, .doc, or .pdf files)
+  const directSubmissionDir = path.join(__dirname, '..', 'uploads', 'submissions');
+  fs.mkdirSync(directSubmissionDir, { recursive: true });
+
+  const directSubmissionUpload = multer({
+    storage: multer.diskStorage({
+      destination: (req, file, cb) => cb(null, directSubmissionDir),
+      filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname).toLowerCase() || '.docx';
+        const base = safeFileName(path.parse(file.originalname).name, 'Uploaded_Document');
+        cb(null, `Uploaded-Document_${Date.now()}_${base}${ext}`);
+      }
+    }),
+    limits: { fileSize: 25 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      if (['.docx', '.doc', '.pdf'].includes(ext)) cb(null, true);
+      else cb(new Error('Only Word (.docx, .doc) or PDF (.pdf) files are supported.'));
+    }
+  });
+
+  router.post('/upload-submission', authenticateGrantWriter, (req, res) => {
+    directSubmissionUpload.single('file')(req, res, async (uploadError) => {
+      if (uploadError) return res.status(400).json({ error: uploadError.message });
+      if (!req.file) return res.status(400).json({ error: 'Please select a .docx, .doc, or .pdf file to upload.' });
+
+      const removeUploadedFile = () => {
+        if (req.file?.path && fs.existsSync(req.file.path)) {
+          fs.unlink(req.file.path, () => {});
+        }
+      };
+
+      try {
+        const title = String(req.body.title || '').trim();
+        if (!title) {
+          removeUploadedFile();
+          return res.status(400).json({ error: 'Please provide a submission title.' });
+        }
+
+        const project = String(req.body.project || '').trim() || 'General';
+        const fundingAgency = String(req.body.fundingAgency || '').trim();
+        const description = String(req.body.description || '').trim();
+
+        const deadline = parseDeadline(req.body.sponsorDeadline);
+        if (deadline.error) {
+          removeUploadedFile();
+          return res.status(400).json({ error: deadline.error });
+        }
+
+        const relativePath = path.join('uploads', 'submissions', req.file.filename);
+        const editorName = await userName(req.user);
+
+        const submission = await Submission.create({
+          submittedBy: req.user.id,
+          templateType: 'Uploaded-Document',
+          project,
+          title,
+          fundingAgency,
+          description,
+          sponsorDeadline: deadline.skip ? null : deadline.value,
+          status: 'SUBMITTED_TO_ORSP',
+          formData: {},
+          generatedFilePath: relativePath,
+          generatedFileName: req.file.originalname,
+          revisions: [{
+            version: 1,
+            action: 'CREATED',
+            role: 'GrantWriter',
+            editedBy: req.user.id,
+            editedByName: editorName,
+            status: 'SUBMITTED_TO_ORSP',
+            changedFields: [],
+            formDataSnapshot: snapshot({}),
+            note: `Uploaded file: ${req.file.originalname}`
+          }]
+        });
+
+        if (ORSP && GrantWriter) {
+          const [writer, officers] = await Promise.all([
+            GrantWriter.findById(req.user.id).select('name email department'),
+            ORSP.find({ status: 'approved' }).select('email')
+          ]);
+          const officerEmails = officers.map((o) => o.email).filter(Boolean);
+          const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
+          await sendWorkflowEmail({
+            to: officerEmails,
+            subject: `[TAMIU ORSP] New Document Uploaded for Review: ${submission.title}`,
+            emailOptions: {
+              recipientName: 'ORSP Review Team',
+              title: 'New Uploaded Document Ready for Review',
+              badgeText: 'Uploaded File',
+              badgeColor: '#1d4ed8',
+              intro: 'A Grant Writer has uploaded a completed document to the Office of Research and Sponsored Projects for review.',
+              details: [
+                { label: 'Project', value: submission.project },
+                { label: 'Submission Title', value: submission.title },
+                { label: 'File Name', value: req.file.originalname },
+                { label: 'Funding Agency', value: submission.fundingAgency },
+                { label: 'Submitted By', value: `${writer?.name || editorName || 'Grant Writer'} (${writer?.department || 'TAMIU'})` }
+              ],
+              ctaText: 'Review Submission in ORSP Dashboard',
+              ctaUrl: `${frontendUrl}/dashboardORSP.html`
+            }
+          });
+        }
+
+        return res.status(201).json({
+          message: `"${title}" uploaded and sent to ORSP for review.`,
+          submissionId: submission._id,
+          downloadUrl: `/api/documents/download/${submission._id}`,
+          submission
+        });
+      } catch (error) {
+        removeUploadedFile();
+        console.error('Direct upload submission error:', error.message);
+        return res.status(500).json({ error: error.message });
+      }
+    });
   });
 
   return router;

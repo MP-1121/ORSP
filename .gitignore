@@ -6,3 +6,10 @@ Backend/error.log
 
 # Custom fillable templates uploaded by ORSP (local data, like uploads/)
 Backend/templates/custom/
+
+# generated uploads & runtime logs
+uploads/
+Backend/uploads/
+combined.log
+error.log
+*.log

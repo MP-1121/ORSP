@@ -101,6 +101,61 @@
                 <p class="empty-note">Loading files...</p>
             </div>
         </section>
+
+        <!-- PART 3: SUBMIT A COMPLETED DOCUMENT (MATCHES ORSP UPLOAD CARD STYLE) -->
+        <section class="boilerplates-section" id="direct-upload-section">
+            <div class="section-title">
+                <h2>Submit a Completed Document</h2>
+                <p>
+                    Edited a large or multi-page (10+ page) boilerplate offline? Upload your finished
+                    <strong>.docx</strong>, <strong>.doc</strong>, or <strong>.pdf</strong> file to send it to ORSP for review.
+                </p>
+            </div>
+
+            <div class="dropzone-box" id="gw-upload-dropzone"
+                onclick="document.getElementById('gw-upload-file').click()"
+                style="margin-top: 14px;">
+                <input type="file" id="gw-upload-file" accept=".docx,.doc,.pdf" hidden>
+                <div class="dropzone-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <strong class="dropzone-title" id="gw-dropzone-label">Drag &amp; drop your completed file here, or click to browse</strong>
+                <span class="dropzone-hint">Supports Microsoft Word (.docx, .doc) and PDF documents</span>
+            </div>
+
+            <div class="field-grid" style="margin-top: 18px;">
+                <div class="field">
+                    <label for="gw-upload-project">Project Name *</label>
+                    <input type="text" id="gw-upload-project" placeholder="e.g., Smart Sensors NSF Grant">
+                </div>
+                <div class="field">
+                    <label for="gw-upload-title">Submission Title *</label>
+                    <input type="text" id="gw-upload-title" placeholder="e.g., Full Facilities &amp; Equipment Narrative">
+                </div>
+                <div class="field">
+                    <label for="gw-upload-agency">Funding Agency</label>
+                    <input type="text" id="gw-upload-agency" placeholder="e.g., NSF">
+                </div>
+                <div class="field">
+                    <label for="gw-upload-deadline">Sponsor Deadline</label>
+                    <input type="date" id="gw-upload-deadline">
+                </div>
+                <div class="field wide">
+                    <label for="gw-upload-notes">Notes for ORSP</label>
+                    <textarea id="gw-upload-notes" rows="2" placeholder="Optional notes for the ORSP reviewer"></textarea>
+                </div>
+            </div>
+
+            <div class="upload-submit-row" style="margin-top: 18px;">
+                <button type="button" class="btn-primary upload-cta-btn" id="gw-direct-upload-btn">
+                    Upload &amp; Send to ORSP
+                </button>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>
