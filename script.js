@@ -300,11 +300,8 @@ document.querySelectorAll('.back-btn:not([id])').forEach((button) => {
   lockup.className = "nav-brand-lockup";
   lockup.innerHTML = `
     <div class="brand-emblem" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-        <path d="M2 17l10 5 10-5"/>
-        <path d="M2 12l10 5 10-5"/>
-      </svg>
+      <img src="images/tamiu-logo.png" alt="Texas A&amp;M International University"
+      class="brand-logo">
     </div>
     <div class="brand-text">
       <span class="brand-eyebrow">TEXAS A&amp;M INTERNATIONAL UNIVERSITY</span>
@@ -3116,15 +3113,15 @@ sendToOrspBtn?.addEventListener("click", async () => {
 
     const request = resubmitId
       ? {
-          url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
-          method: "PUT",
-          body: { title, project, fundingAgency, description, sponsorDeadline, formData: { ...currentTemplate.defaults, ...answers } }
-        }
+        url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
+        method: "PUT",
+        body: { title, project, fundingAgency, description, sponsorDeadline, formData: { ...currentTemplate.defaults, ...answers } }
+      }
       : {
-          url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
-          method: "POST",
-          body: { ...answers, title, project, fundingAgency, description, sponsorDeadline }
-        };
+        url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
+        method: "POST",
+        body: { ...answers, title, project, fundingAgency, description, sponsorDeadline }
+      };
 
     const response = await fetch(request.url, {
       method: request.method,
@@ -3212,41 +3209,41 @@ function showHelp() {
 
   const sections = isOrsp
     ? [
-        {
-          title: "Upload & Manage Boilerplate Templates",
-          desc: "Upload official TAMIU .docx, .doc, or .pdf boilerplates by category, or download and remove outdated files."
-        },
-        {
-          title: "Review & Edit Submissions",
-          desc: "Filter submissions by status or search by Grant Writer or project. Open Review to inspect highlighted changes, edit template fields inline, or accept/request revisions."
-        },
-        {
-          title: "Document Diff Highlight Legend",
-          desc: "Yellow highlights indicate edits made by the Grant Writer; blue highlights indicate direct edits made by an ORSP Officer."
-        },
-        {
-          title: "Review User Accounts",
-          desc: "Approve or deny pending Grant Writer and ORSP Officer registration requests from the Review Accounts page."
-        }
-      ]
+      {
+        title: "Upload & Manage Boilerplate Templates",
+        desc: "Upload official TAMIU .docx, .doc, or .pdf boilerplates by category, or download and remove outdated files."
+      },
+      {
+        title: "Review & Edit Submissions",
+        desc: "Filter submissions by status or search by Grant Writer or project. Open Review to inspect highlighted changes, edit template fields inline, or accept/request revisions."
+      },
+      {
+        title: "Document Diff Highlight Legend",
+        desc: "Yellow highlights indicate edits made by the Grant Writer; blue highlights indicate direct edits made by an ORSP Officer."
+      },
+      {
+        title: "Review User Accounts",
+        desc: "Approve or deny pending Grant Writer and ORSP Officer registration requests from the Review Accounts page."
+      }
+    ]
     : [
-        {
-          title: "Boilerplate Templates",
-          desc: "Browse and download the latest ORSP-approved institutional documents grouped by category."
-        },
-        {
-          title: "Fill Out Template & Auto-Save",
-          desc: "Group templates under a Project Name, customize only the fields you need, preview the formatted Word document, or save a draft. Entries auto-backup locally every 10 seconds."
-        },
-        {
-          title: "Submission History & Revisions",
-          desc: "Track review statuses, read ORSP feedback, download approved .docx files, or use Fix & Resubmit when revisions are requested."
-        },
-        {
-          title: "Document Highlight Legend",
-          desc: "When previewing a reviewed submission, yellow highlights show your changes and blue highlights show edits made directly by ORSP."
-        }
-      ];
+      {
+        title: "Boilerplate Templates",
+        desc: "Browse and download the latest ORSP-approved institutional documents grouped by category."
+      },
+      {
+        title: "Fill Out Template & Auto-Save",
+        desc: "Group templates under a Project Name, customize only the fields you need, preview the formatted Word document, or save a draft. Entries auto-backup locally every 10 seconds."
+      },
+      {
+        title: "Submission History & Revisions",
+        desc: "Track review statuses, read ORSP feedback, download approved .docx files, or use Fix & Resubmit when revisions are requested."
+      },
+      {
+        title: "Document Highlight Legend",
+        desc: "When previewing a reviewed submission, yellow highlights show your changes and blue highlights show edits made directly by ORSP."
+      }
+    ];
 
   const cardsHtml = sections
     .map(
@@ -3312,8 +3309,8 @@ function getNotificationPanel() {
 
     document.addEventListener("click", (event) => {
       if (!notificationPanel.hidden &&
-          !notificationPanel.contains(event.target) &&
-          !event.target.closest(".nav-btn")) {
+        !notificationPanel.contains(event.target) &&
+        !event.target.closest(".nav-btn")) {
         notificationPanel.hidden = true;
       }
     });
@@ -3404,6 +3401,14 @@ function markReviewsSeen(submissions) {
   });
   localStorage.setItem(seenReviewsKey(), JSON.stringify(seen));
 }
+// Marks a list of notifications as seen, using each item's seenKey / seenValue
+function markNotificationItemsSeen(items) {
+  const seen = getSeenReviews();
+  items.forEach((item) => {
+    if (item.seenKey) seen[item.seenKey] = item.seenValue;
+  });
+  localStorage.setItem(seenReviewsKey(), JSON.stringify(seen));
+}
 
 // Milestone 6: overdue / due-soon notifications (one per submission)
 function deadlineNotificationItems(submissions, seen = null) {
@@ -3418,6 +3423,8 @@ function deadlineNotificationItems(submissions, seen = null) {
         ? `Deadline Overdue: "${s.title}" was due ${when}.`
         : `Deadline Soon: "${s.title}" is due ${when}.`,
       detail: `Project: ${s.project || "General"} • Status: ${STATUS_LABELS[s.status] || s.status}`,
+      seenKey: `deadline_${s._id}`,
+      seenValue: info.level,
       unread: seen ? seen[`deadline_${s._id}`] !== info.level : true
     });
   });
@@ -3467,28 +3474,36 @@ async function orspNotificationItems() {
   const allSubmissions = submissionsRes.ok ? await submissionsRes.json() : [];
   const waiting = allSubmissions.filter((s) => s.status === "SUBMITTED_TO_ORSP");
 
-  const pendingAccounts =
-    writers.filter((w) => w.status === "pending").length +
-    officers.filter((o) => o.status === "pending").length;
+  // What this officer has already seen (saved in this browser, per user)
+  const seen = getSeenReviews();
+
+  const pendingAccounts = [...writers, ...officers].filter((a) => a.status === "pending");
 
   const items = [];
-  if (pendingAccounts > 0) {
+  if (pendingAccounts.length > 0) {
+    // Changes whenever the set of pending accounts changes, so a NEW request shows as unread again
+    const pendingSignature = pendingAccounts.map((a) => a._id).sort().join(",");
     items.push({
       kind: "UNDER_REVIEW",
-      text: `Account Approval Pending: ${pendingAccounts} user request(s) awaiting review.`,
+      text: `Account Approval Pending: ${pendingAccounts.length} user request(s) awaiting review.`,
       detail: "Open Review Accounts from the menu to approve or deny access.",
-      unread: true
+      seenKey: "pendingAccounts",
+      seenValue: pendingSignature,
+      unread: seen.pendingAccounts !== pendingSignature
     });
   }
   // Milestone 6: overdue / due within 72 hrs (drafts are the Grant Writer's business)
-  items.push(...deadlineNotificationItems(allSubmissions.filter((s) => s.status !== "DRAFT")));
+  items.push(...deadlineNotificationItems(allSubmissions.filter((s) => s.status !== "DRAFT"), seen));
   waiting.forEach((s) => {
     const writerName = s.submittedBy?.name || `${s.submittedBy?.firstName || ""} ${s.submittedBy?.lastName || ""}`.trim() || "a Grant Writer";
     items.push({
       kind: "SUBMITTED_TO_ORSP",
       text: `New Submission: "${s.title}"`,
       detail: `Submitted by ${writerName}. Select Review in the submissions table to inspect.`,
-      unread: true
+      // updatedAt changes when a Grant Writer resubmits, so a resubmission counts as new again
+      seenKey: `newSubmission_${s._id}`,
+      seenValue: s.updatedAt,
+      unread: seen[`newSubmission_${s._id}`] !== s.updatedAt
     });
   });
   return items;
@@ -3503,7 +3518,10 @@ async function showNotifications() {
 
   try {
     if (getUserRole() === "ORSP Officer") {
-      renderNotificationPanel(await orspNotificationItems());
+      const orspItems = await orspNotificationItems();
+      renderNotificationPanel(orspItems);          // show them (unread ones highlighted)
+      markNotificationItemsSeen(orspItems);        // remember they were seen
+      setNotificationBadge(0);                     // clear the red number
     } else {
       const submissions = await fetchMySubmissions();
       renderNotificationPanel(writerNotificationItems(submissions));
@@ -3576,20 +3594,21 @@ async function checkNewNotifications() {
   if (!document.querySelector(".nav-btn")) return;
 
   try {
-    if (getUserRole() === "ORSP Officer") {
-      setNotificationBadge((await orspNotificationItems()).length);
-      return;
-    }
+    const isOrsp = getUserRole() === "ORSP Officer";
 
-    const submissions = await fetchMySubmissions();
-    const unread = writerNotificationItems(submissions).filter((item) => item.unread);
+    // Same idea for both roles: build the list, count what's unread
+    const items = isOrsp
+      ? await orspNotificationItems()
+      : writerNotificationItems(await fetchMySubmissions());
+    const unread = items.filter((item) => item.unread);
     setNotificationBadge(unread.length);
 
-    const isGwDashboard = currentPageName === "dashboardgw.html";
+    // Popup when you land on YOUR dashboard and something is unread
+    const isMyDashboard = currentPageName === (isOrsp ? "dashboardORSP.html" : "dashboardgw.html");
     const toastKey = `toastedNotif_${getCurrentUser()?.id || "user"}`;
     const currentSig = unread.map((u) => u.text).join("|");
 
-    if (isGwDashboard && unread.length > 0 && sessionStorage.getItem(toastKey) !== currentSig) {
+    if (isMyDashboard && unread.length > 0 && sessionStorage.getItem(toastKey) !== currentSig) {
       sessionStorage.setItem(toastKey, currentSig);
       showNotificationToast(unread[0], unread.length);
     }
@@ -3597,7 +3616,6 @@ async function checkNewNotifications() {
     console.error("Notification check error:", error);
   }
 }
-
 checkNewNotifications();
 
 // Top bar buttons

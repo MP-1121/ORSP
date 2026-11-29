@@ -2675,6 +2675,7 @@ body.auth-portal-page {
 }
 
 @media (max-width: 600px) {
+
   .auth-card,
   .auth-card.auth-card-wide {
     padding: 28px 20px 24px;
@@ -2691,7 +2692,7 @@ body.auth-portal-page {
 }
 
 /* ===== ORSP UPLOAD FORM & SECTION OVERFLOW FIXES ===== */
-.upload-meta-grid > div {
+.upload-meta-grid>div {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -4952,6 +4953,7 @@ body.create-account-page {
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+
   .create-account-page .btn-primary,
   .create-account-page .back-btn,
   .create-account-page .create-form input,
@@ -5191,10 +5193,21 @@ body.dark-mode .help-modal-close:hover {
   transform: translateY(8px);
 }
 
-.portal-toast-success { border-left-color: #15803d; }
-.portal-toast-error   { border-left-color: #b91c1c; }
-.portal-toast-warning { border-left-color: #d97706; }
-.portal-toast-info    { border-left-color: #681327; }
+.portal-toast-success {
+  border-left-color: #15803d;
+}
+
+.portal-toast-error {
+  border-left-color: #b91c1c;
+}
+
+.portal-toast-warning {
+  border-left-color: #d97706;
+}
+
+.portal-toast-info {
+  border-left-color: #681327;
+}
 
 .portal-toast-content strong {
   display: block;
@@ -5203,9 +5216,17 @@ body.dark-mode .help-modal-close:hover {
   margin-bottom: 2px;
 }
 
-.portal-toast-success .portal-toast-content strong { color: #15803d; }
-.portal-toast-error .portal-toast-content strong   { color: #b91c1c; }
-.portal-toast-warning .portal-toast-content strong { color: #b45309; }
+.portal-toast-success .portal-toast-content strong {
+  color: #15803d;
+}
+
+.portal-toast-error .portal-toast-content strong {
+  color: #b91c1c;
+}
+
+.portal-toast-warning .portal-toast-content strong {
+  color: #b45309;
+}
 
 .portal-toast-content p {
   margin: 0;
@@ -5273,9 +5294,17 @@ body.dark-mode .portal-toast-content strong {
   color: #f8fafc;
 }
 
-body.dark-mode .portal-toast-success .portal-toast-content strong { color: #4ade80; }
-body.dark-mode .portal-toast-error .portal-toast-content strong   { color: #fca5a5; }
-body.dark-mode .portal-toast-warning .portal-toast-content strong { color: #fbbf24; }
+body.dark-mode .portal-toast-success .portal-toast-content strong {
+  color: #4ade80;
+}
+
+body.dark-mode .portal-toast-error .portal-toast-content strong {
+  color: #fca5a5;
+}
+
+body.dark-mode .portal-toast-warning .portal-toast-content strong {
+  color: #fbbf24;
+}
 
 body.dark-mode .portal-toast-content p,
 body.dark-mode .confirm-modal-message {
@@ -5345,7 +5374,7 @@ body.dark-mode .receipt-detail-row strong {
   background: #fff;
 }
 
-.revision-history > summary {
+.revision-history>summary {
   cursor: pointer;
   padding: 12px 16px;
   font-weight: 600;
@@ -5386,11 +5415,25 @@ body.dark-mode .receipt-detail-row strong {
   border: 3px solid #9ca3af;
 }
 
-.revision-item.rev-writer { border-left-color: #eab308; }
-.revision-item.rev-writer::before { border-color: #eab308; }
-.revision-item.rev-orsp { border-left-color: #2563eb; }
-.revision-item.rev-orsp::before { border-color: #2563eb; }
-.revision-item.rev-current { background: #f5f0f1; }
+.revision-item.rev-writer {
+  border-left-color: #eab308;
+}
+
+.revision-item.rev-writer::before {
+  border-color: #eab308;
+}
+
+.revision-item.rev-orsp {
+  border-left-color: #2563eb;
+}
+
+.revision-item.rev-orsp::before {
+  border-color: #2563eb;
+}
+
+.revision-item.rev-current {
+  background: #f5f0f1;
+}
 
 .revision-head {
   display: flex;
@@ -5416,8 +5459,15 @@ body.dark-mode .receipt-detail-row strong {
   font-weight: 600;
 }
 
-.role-badge.role-writer { background: #fef9c3; color: #854d0e; }
-.role-badge.role-orsp { background: #dbeafe; color: #1e40af; }
+.role-badge.role-writer {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.role-badge.role-orsp {
+  background: #dbeafe;
+  color: #1e40af;
+}
 
 .revision-time {
   color: #666;
@@ -5440,7 +5490,9 @@ body.dark-mode .receipt-detail-row strong {
   color: #444;
 }
 
-.revision-note { font-style: italic; }
+.revision-note {
+  font-style: italic;
+}
 
 .revision-fields {
   margin-top: 6px;
@@ -5471,7 +5523,9 @@ body.dark-mode .receipt-detail-row strong {
   padding: 4px 10px;
 }
 
-.restore-btn { background: #1d4ed8; }
+.restore-btn {
+  background: #1d4ed8;
+}
 
 .snapshot-banner {
   display: flex;
@@ -5503,8 +5557,16 @@ body.dark-mode .receipt-detail-row strong {
   cursor: pointer;
 }
 
-.publish-template-toggle input { margin-top: 4px; }
-.publish-template-toggle small { display: block; color: #555; margin-top: 2px; }
+.publish-template-toggle input {
+  margin-top: 4px;
+}
+
+.publish-template-toggle small {
+  display: block;
+  color: #555;
+  margin-top: 2px;
+}
+
 .publish-template-toggle code,
 .detected-fields-table code {
   background: #f3e8ea;
@@ -5522,13 +5584,28 @@ body.dark-mode .receipt-detail-row strong {
   background: #fff;
 }
 
-.template-publish-panel .field { margin: 10px 0 14px; max-width: 480px; }
-.template-publish-panel .field input { width: 100%; }
-.detected-fields-table input,
-.detected-fields-table select { width: 100%; padding: 6px 8px; }
-.detected-columns { color: #666; }
+.template-publish-panel .field {
+  margin: 10px 0 14px;
+  max-width: 480px;
+}
 
-.custom-template-manager h3 { margin-bottom: 10px; }
+.template-publish-panel .field input {
+  width: 100%;
+}
+
+.detected-fields-table input,
+.detected-fields-table select {
+  width: 100%;
+  padding: 6px 8px;
+}
+
+.detected-columns {
+  color: #666;
+}
+
+.custom-template-manager h3 {
+  margin-bottom: 10px;
+}
 
 .publish-state {
   border-radius: 12px;
@@ -5538,8 +5615,15 @@ body.dark-mode .receipt-detail-row strong {
   white-space: nowrap;
 }
 
-.publish-state.is-live { background: #d4edda; color: #155724; }
-.publish-state.is-hidden { background: #e5e7eb; color: #374151; }
+.publish-state.is-live {
+  background: #d4edda;
+  color: #155724;
+}
+
+.publish-state.is-hidden {
+  background: #e5e7eb;
+  color: #374151;
+}
 
 /* ===================================================================
    Milestone 6: Sponsor deadlines & project package export
@@ -5555,14 +5639,40 @@ body.dark-mode .receipt-detail-row strong {
   color: #374151;
 }
 
-.deadline-pill.deadline-overdue { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-.deadline-pill.deadline-soon { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
-.deadline-pill.deadline-upcoming { background: #eef2f7; color: #1f2937; }
-.deadline-pill.deadline-closed { background: transparent; color: #6b7280; }
-.deadline-pill.deadline-none { background: transparent; color: #9ca3af; }
+.deadline-pill.deadline-overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
 
-.kpi-card.kpi-deadline { border-top-color: #b91c1c; }
-.kpi-value.kpi-alert { color: #b91c1c; }
+.deadline-pill.deadline-soon {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.deadline-pill.deadline-upcoming {
+  background: #eef2f7;
+  color: #1f2937;
+}
+
+.deadline-pill.deadline-closed {
+  background: transparent;
+  color: #6b7280;
+}
+
+.deadline-pill.deadline-none {
+  background: transparent;
+  color: #9ca3af;
+}
+
+.kpi-card.kpi-deadline {
+  border-top-color: #b91c1c;
+}
+
+.kpi-value.kpi-alert {
+  color: #b91c1c;
+}
 
 .project-export-bar {
   display: flex;
@@ -5577,23 +5687,58 @@ body.dark-mode .receipt-detail-row strong {
   font-size: 0.92rem;
 }
 
-.project-export-bar label { font-weight: 600; }
-.project-export-bar .export-approved-toggle { font-weight: 400; display: flex; gap: 6px; align-items: center; }
-.export-project-select { min-width: 220px; }
+.project-export-bar label {
+  font-weight: 600;
+}
+
+.project-export-bar .export-approved-toggle {
+  font-weight: 400;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.export-project-select {
+  min-width: 220px;
+}
 
 /* Dark mode */
 body.dark-mode .revision-history,
 body.dark-mode .template-publish-panel,
-body.dark-mode .custom-template-manager { background: #1f2937; border-color: #374151; }
-body.dark-mode .revision-item { background: #111827; }
-body.dark-mode .revision-item.rev-current { background: #2a1f24; }
+body.dark-mode .custom-template-manager {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body.dark-mode .revision-item {
+  background: #111827;
+}
+
+body.dark-mode .revision-item.rev-current {
+  background: #2a1f24;
+}
+
 body.dark-mode .revision-detail,
 body.dark-mode .revision-fields,
-body.dark-mode .revision-time { color: #d1d5db; }
-body.dark-mode .field-chip { background: #374151; border-color: #4b5563; color: #e5e7eb; }
+body.dark-mode .revision-time {
+  color: #d1d5db;
+}
+
+body.dark-mode .field-chip {
+  background: #374151;
+  border-color: #4b5563;
+  color: #e5e7eb;
+}
+
 body.dark-mode .publish-template-toggle,
-body.dark-mode .project-export-bar { background: #1f2937; border-color: #4b5563; }
-body.dark-mode .publish-template-toggle small { color: #d1d5db; }
+body.dark-mode .project-export-bar {
+  background: #1f2937;
+  border-color: #4b5563;
+}
+
+body.dark-mode .publish-template-toggle small {
+  color: #d1d5db;
+}
 
 /* ==================================================
    COMPACT FORGOT PASSWORD CARD
@@ -5772,7 +5917,7 @@ body.dark-mode .publish-template-toggle small { color: #d1d5db; }
   color: #ffffff;
 }
 
-#my-submission-list td.action-cell > :last-child {
+#my-submission-list td.action-cell> :last-child {
   margin-right: 0;
 }
 
@@ -5816,7 +5961,7 @@ body.dark-mode #my-submission-list td.action-cell .delete-btn {
   border-radius: 8px;
 }
 
-#review-preview.word-layout-mode > :not(iframe):not(.snapshot-banner) {
+#review-preview.word-layout-mode> :not(iframe):not(.snapshot-banner) {
   max-width: 816px;
   margin-left: auto;
   margin-right: auto;
@@ -5831,3 +5976,16 @@ body.dark-mode #review-preview.word-layout-mode {
   background: #374151;
 }
 
+/* TAMIU logo in the header: white rounded box like Vanessa's pages */
+.brand-emblem {
+  background: #ffffff;
+  padding: 4px;
+}
+
+.brand-emblem .brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* keep the logo's shape inside the box */
+  border-radius: 8px;
+}
