@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs');
 const Submission = require('../models/Submission');
+const { sendSubmissionFile } = require('../utils/submissionFile');
 
 const router = express.Router();
 
@@ -33,18 +34,8 @@ router.get('/:id/download', async (req, res, next) => {
       return res.status(404).json({ error: 'Submission not found' });
     }
 
-    // Resolve path cleanly across both relative paths ('uploads/submissions/...') and absolute paths
-    const rawPath = submission.generatedFilePath || submission.filePath;
-    const fullPath = path.isAbsolute(rawPath)
-      ? rawPath
-      : path.join(__dirname, '..', rawPath);
-
-    if (!fs.existsSync(fullPath)) {
-      return res.status(404).json({ error: 'File is missing from the server' });
-    }
-
-    const downloadName = submission.generatedFileName || submission.originalName || 'submission.docx';
-    return res.download(fullPath, downloadName);
+    // Saved file, or rebuilt from the answers if it's missing (older submissions)
+    return sendSubmissionFile(res, submission);
   } catch (error) {
     next(error);
   }

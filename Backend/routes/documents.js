@@ -8,6 +8,7 @@ const PizZip = require('pizzip');
 const { generateDocument, extractDocxPlaceholders } = require('../services/docxService');
 const { docxToHtml } = require('../services/templateService');
 const registry = require('../services/dynamicTemplateRegistry');
+const { sendSubmissionFile } = require('../utils/submissionFile');
 const Submission = require('../models/Submission');
 const DynamicTemplate = require('../models/DynamicTemplate');
 const { buildOrspEmail } = require('../utils/mailer');
@@ -106,6 +107,40 @@ function parseDeadline(value) {
 function deadlineRank(submission) {
   if (!submission.sponsorDeadline || !ACTIVE_STATUSES.includes(submission.status)) return Infinity;
   return new Date(submission.sponsorDeadline).getTime();
+}
+
+// Where to save a submission's regenerated Word file. Older submissions may have no
+// path saved; give them a new one so saving doesn't crash.
+function submissionFilePath(submission) {
+  if (!submission.generatedFilePath) {
+    const filename = `${submission.templateType}_${Date.now()}.docx`;
+    submission.generatedFilePath = path.join('uploads', 'submissions', filename);
+    submission.generatedFileName = submission.generatedFileName || filename;
+  }
+  return path.isAbsolute(submission.generatedFilePath)
+    ? submission.generatedFilePath
+    : path.join(__dirname, '..', submission.generatedFilePath);
+}
+
+// Older submissions may have no Word file (or no path saved). Rebuild it from the answers,
+// so the record is complete again and saving it passes validation.
+function ensureSubmissionFile(submission) {
+  const hasFile = submission.generatedFilePath &&
+    fs.existsSync(path.isAbsolute(submission.generatedFilePath)
+      ? submission.generatedFilePath
+      : path.join(__dirname, '..', submission.generatedFilePath));
+  if (hasFile) return;
+  const config = getConfig(submission.templateType);
+  if (!config) return;
+  try {
+    const fullPath = submissionFilePath(submission);
+    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+    fs.writeFileSync(fullPath, generateDocument(config.file, buildMergedData(submission.templateType, submission.formData || {})));
+  } catch (error) {
+    // Keep going: opening or reviewing the submission matters more than this file
+    console.error('Could not rebuild the Word file for submission', String(submission._id), '-', error.message);
+  }
+  if (!submission.generatedFileName) submission.generatedFileName = `${submission.templateType}.docx`;
 }
 
 function safeFileName(text, fallback = 'file') {
@@ -499,6 +534,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const deadline = parseDeadline(req.body.sponsorDeadline);
       if (deadline.error) return res.status(400).json({ error: deadline.error });
 
+      ensureSubmissionFile(submission);
       await ensureBaseline(submission);
       const previousStatus = submission.status;
       const prevSnapshot = snapshot(submission.formData);
@@ -511,7 +547,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
       if (config) {
         const docBuffer = generateDocument(config.file, updatedFormData);
-        const fullPath = path.join(__dirname, '..', submission.generatedFilePath);
+        const fullPath = submissionFilePath(submission);
         fs.mkdirSync(path.dirname(fullPath), { recursive: true });
         fs.writeFileSync(fullPath, docBuffer);
       }
@@ -546,7 +582,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         note: previousStatus === 'DRAFT' ? 'Draft sent to ORSP' : 'Fixed and resubmitted after ORSP feedback'
       });
 
-      await submission.save();
+      await submission.save({ validateModifiedOnly: true });
 
       if (ORSP && GrantWriter) {
         const [writer, officers] = await Promise.all([
@@ -597,12 +633,8 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const submission = await Submission.findById(req.params.submissionId);
       if (!submission) return res.status(404).json({ error: 'Submission not found' });
 
-      const fullPath = path.join(__dirname, '..', submission.generatedFilePath);
-      if (!fs.existsSync(fullPath)) {
-        return res.status(404).json({ error: 'Generated file missing on server' });
-      }
-
-      return res.download(fullPath, submission.generatedFileName);
+      // Saved file, or rebuilt from the answers if it's missing (older submissions)
+      return sendSubmissionFile(res, submission);
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
@@ -660,6 +692,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const deadline = parseDeadline(req.body.sponsorDeadline);
       if (deadline.error) return res.status(400).json({ error: deadline.error });
 
+      ensureSubmissionFile(submission);
       await ensureBaseline(submission);
       const previousStatus = submission.status;
 
@@ -691,7 +724,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         });
 
         const docBuffer = generateDocument(config.file, updatedFormData);
-        const fullPath = path.join(__dirname, '..', submission.generatedFilePath);
+        const fullPath = submissionFilePath(submission);
         fs.mkdirSync(path.dirname(fullPath), { recursive: true });
         fs.writeFileSync(fullPath, docBuffer);
 
@@ -736,7 +769,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       }
 
       console.log('[PATCH orsp-edit] orspEditedFields:', submission.orspEditedFields);
-      await submission.save();
+      await submission.save({ validateModifiedOnly: true });
 
       const isFinalDecision = ['APPROVED', 'REVISION_REQUESTED'].includes(submission.status);
       const hasInlineEdits = changedKeys.length > 0;
@@ -811,6 +844,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         submission
       });
     } catch (error) {
+      console.error('ORSP Edit Error:', error.message);
       return res.status(500).json({ error: error.message });
     }
   });
@@ -910,7 +944,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
       // Regenerate the Word file from the old answers
       const docBuffer = generateDocument(config.file, restoredData);
-      const fullPath = path.join(__dirname, '..', submission.generatedFilePath);
+      const fullPath = submissionFilePath(submission);
       fs.mkdirSync(path.dirname(fullPath), { recursive: true });
       fs.writeFileSync(fullPath, docBuffer);
 
@@ -929,7 +963,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         changedFields,
         note: `Restored from version ${version}`
       });
-      await submission.save();
+      await submission.save({ validateModifiedOnly: true });
 
       return res.json({
         message: `Version ${version} restored. The Word document was regenerated.`,
