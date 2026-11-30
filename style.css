@@ -6075,3 +6075,40 @@ body.dark-mode .review-panel .action-btn.primary { background: #681327; color: #
 .forgot-password-card .back-btn {
   padding: 11px 16px;
 }
+
+/* ===================================================================
+   SHARED PORTAL FOOTER (FLUSH EDGE-TO-EDGE STICKY BOTTOM)
+   =================================================================== */
+body:has(.orsp-site-footer) {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.orsp-site-footer) > main,
+body:has(.orsp-site-footer) > .dashboard-main {
+  flex: 1 0 auto;
+}
+
+.orsp-site-footer {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+  padding: 16px 24px;
+  background-color: transparent;
+  color: #6b7280; 
+  border-top: 0.5px solid #e5e7eb;
+  text-align: center;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+
+.orsp-site-footer p {
+  margin: 0;
+}
+
+main.fill-page {
+  padding-top: 28px;
+}

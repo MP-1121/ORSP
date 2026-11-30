@@ -3731,6 +3731,44 @@ const sidebarLinks = [
   ["Settings", "settingsgw.html"]
 ];
 
+// ===== ROLE-AWARE SIDEBAR ON SHARED PROFILE / SETTINGS PAGES =====
+(function syncSharedSidebarRole() {
+  const pageName = window.location.pathname.split("/").pop().toLowerCase();
+  if (!["profilegw.html", "settingsgw.html"].includes(pageName)) return;
+  if (getUserRole() !== "ORSP Officer") return;
+
+  const sideMenu = document.getElementById("side-menu");
+  if (!sideMenu) return;
+
+  const topHeader = sideMenu.firstElementChild?.outerHTML || "";
+
+  sideMenu.innerHTML = `
+    ${topHeader}
+    <button type="button" class="side-btn">📄 Manage Boilerplates</button>
+    <button type="button" class="side-btn">👥 Review Accounts</button>
+    <button type="button" class="side-btn">📋 Review Submissions</button>
+    <button type="button" class="side-btn">👤 Profile</button>
+    <button type="button" class="side-btn">⚙️ Settings</button>
+    <button type="button" class="side-btn back-sidebar">Back</button>
+  `;
+
+  document.title = document.title.replace("Grant Writer", "ORSP Officer");
+
+  sideMenu.querySelector(".logo-placeholder")?.addEventListener("click", closeSideMenu);
+  sideMenu.querySelector(".back-sidebar")?.addEventListener("click", closeSideMenu);
+})();
+
+// ===== CONSISTENT PORTAL FOOTER ACROSS PAGES =====
+(function applySharedPortalFooter() {
+  if (document.querySelector("footer.orsp-site-footer")) return;
+  if (document.querySelector("footer")) return;
+
+  const footer = document.createElement("footer");
+  footer.className = "orsp-site-footer";
+  footer.innerHTML = `<p>&copy; 2026 TAMIU ORSP Grant Submission Portal</p>`;
+  document.body.appendChild(footer);
+})();
+
 document.querySelectorAll(".side-btn").forEach((button) => {
   if (button.id || button.classList.contains("back-sidebar") || button.classList.contains("boilerplate-toggle")) return;
 
