@@ -648,10 +648,10 @@ async function findAccountByRoleAndEmail(email, role) {
         const user = await GrantWriter.findOne({ email: normalizedEmail });
         return user ? { user, roleLabel: 'Grant Writer' } : null;
     }
-    let user = await GrantWriter.findOne({ email: normalizedEmail });
-    if (user) return { user, roleLabel: 'Grant Writer' };
-    user = await ORSP.findOne({ email: normalizedEmail });
+    let user = await ORSP.findOne({ email: normalizedEmail });
     if (user) return { user, roleLabel: 'ORSP Officer' };
+    user = await GrantWriter.findOne({ email: normalizedEmail });
+    if (user) return { user, roleLabel: 'Grant Writer' };
     return null;
 }
 
@@ -669,9 +669,11 @@ app.post('/api/auth/forgot-password', async (req, res, next) => {
         const rawToken = crypto.randomBytes(32).toString('hex');
         const hashedToken = crypto.createHash('sha256').update(rawToken).digest('hex');
 
-        user.resetPasswordToken = hashedToken;
-        user.resetPasswordExpires = new Date(Date.now() + 60 * 60 * 1000);
-        await user.save();
+       const Model = roleLabel === 'ORSP Officer' ? ORSP : GrantWriter;
+        await Model.findByIdAndUpdate(user._id, {
+            resetPasswordToken: hashedToken,
+            resetPasswordExpires: new Date(Date.now() + 60 * 60 * 1000)
+        });
 
         const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
         const resetLink = `${frontendUrl}/reset-password.html?token=${rawToken}&role=${encodeURIComponent(roleLabel)}`;
