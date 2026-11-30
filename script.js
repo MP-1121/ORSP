@@ -3731,11 +3731,6 @@ document.querySelector(".forgot")?.addEventListener("click", () => {
 });
 
 const forgotPasswordForm = document.getElementById("forgot-password-form");
-const forgotRole = document.getElementById("forgot-role");
-
-if (forgotRole && localStorage.getItem("selectedRole")) {
-  forgotRole.value = localStorage.getItem("selectedRole");
-}
 
 forgotPasswordForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -3745,8 +3740,7 @@ forgotPasswordForm?.addEventListener("submit", async (event) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        email: document.getElementById("forgot-email").value.trim(),
-        role: forgotRole.value
+        email: document.getElementById("forgot-email").value.trim()
       })
     });
 

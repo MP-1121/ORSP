@@ -6025,3 +6025,53 @@ body.dark-mode .publish-template-toggle small { color: #d1d5db; }
 
 body.dark-mode .review-panel .action-btn { background: #1f2937; color: #fca5a5; border-color: #fca5a5; }
 body.dark-mode .review-panel .action-btn.primary { background: #681327; color: #fff; }
+/* ===================================================================
+   FORGOT PASSWORD CARD BREATHING ROOM
+   =================================================================== */
+.forgot-password-card {
+  max-width: 480px;
+  padding: 44px 42px;
+}
+
+.forgot-password-card .registration-icon {
+  margin-bottom: 16px;
+}
+
+.forgot-password-card h2 {
+  margin-bottom: 12px;
+}
+
+.forgot-password-card .gold-divider {
+  margin: 14px auto 18px;
+}
+
+.forgot-password-card .registration-subtitle {
+  margin-bottom: 26px;
+  line-height: 1.55;
+}
+
+.forgot-password-card .create-form {
+  gap: 18px;
+}
+
+.forgot-password-card .form-field {
+  margin-bottom: 8px;
+}
+
+.forgot-password-card .form-field label {
+  margin-bottom: 8px;
+  display: block;
+}
+
+.forgot-password-card .form-field input {
+  padding: 12px 14px;
+}
+
+.forgot-password-card .btn-primary {
+  margin-top: 6px;
+  padding: 12px 16px;
+}
+
+.forgot-password-card .back-btn {
+  padding: 11px 16px;
+}
