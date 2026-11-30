@@ -1362,16 +1362,34 @@ const DUE_SOON_MS = 3 * 24 * 60 * 60 * 1000; // 72 hours
 const OPEN_STATUSES = ["SUBMITTED_TO_ORSP", "UNDER_REVIEW", "REVISION_REQUESTED", "DRAFT"];
 
 // level: "none" | "overdue" | "soon" | "upcoming" | "closed"
+function toStartOfDay(value) {
+  const d = new Date(value);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
 function deadlineInfo(deadline, status) {
   if (!deadline) return { level: "none", text: "—" };
   const date = new Date(deadline);
+  if (Number.isNaN(date.getTime())) return { level: "none", text: "—" };
+
   const text = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   if (!OPEN_STATUSES.includes(status)) return { level: "closed", text };
-  const left = date.getTime() - Date.now();
-  if (left < 0) return { level: "overdue", text: `Overdue · ${text}` };
-  if (left <= DUE_SOON_MS) {
-    const hours = Math.max(1, Math.round(left / 36e5));
-    return { level: "soon", text: `Due Soon · ${hours < 24 ? `${hours} hrs` : `${Math.ceil(hours / 24)} days`}` };
+
+  const startOfToday = toStartOfDay(new Date());
+  const startOfDue = toStartOfDay(date);
+  const diffDays = Math.round((startOfDue.getTime() - startOfToday.getTime()) / (24 * 60 * 60 * 1000));
+
+  if (diffDays < 0) {
+    return { level: "overdue", text: `Overdue · ${text}` };
+  }
+  if (diffDays === 0) {
+    return { level: "soon", text: "Due Soon · Today" };
+  }
+  if (diffDays === 1) {
+    return { level: "soon", text: "Due Soon · Tomorrow" };
+  }
+  if (diffDays <= 3) {
+    return { level: "soon", text: `Due Soon · ${diffDays} days` };
   }
   return { level: "upcoming", text };
 }
