@@ -171,6 +171,63 @@ function convertDiffMarkersToHtml(html) {
     .replace(/\[\[\/ORSP\]\]/g, '</mark>');
 }
 
+function decodeXmlText(str = '') {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+function encodeXmlText(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Turns non-empty paragraphs in an untagged .docx into {section_1}, {section_2}, ...
+function convertDocxParagraphsToEditableFields(docxBuffer) {
+  const zip = new PizZip(docxBuffer);
+  const docXmlFile = zip.file('word/document.xml');
+  if (!docXmlFile) throw new Error('Invalid .docx file: missing word/document.xml');
+
+  let xml = docXmlFile.asText();
+  const detectedFields = [];
+  let index = 0;
+
+  xml = xml.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (paragraphXml) => {
+    const textChunks = [...paragraphXml.matchAll(/<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g)].map((m) =>
+      decodeXmlText(m[1])
+    );
+    const fullText = textChunks.join('').trim();
+    if (!fullText) return paragraphXml;
+
+    index += 1;
+    const key = `section_${index}`;
+    detectedFields.push({
+      key,
+      label: `Section ${index}`,
+      fieldType: 'textarea',
+      defaultValue: fullText
+    });
+
+    const pPrMatch = paragraphXml.match(/<w:pPr\b[^>]*>[\s\S]*?<\/w:pPr>/);
+    const pPr = pPrMatch ? pPrMatch[0] : '';
+    return `<w:p>${pPr}<w:r><w:t xml:space="preserve">{${encodeXmlText(key)}}</w:t></w:r></w:p>`;
+  });
+
+  if (detectedFields.length === 0) return null;
+  zip.file('word/document.xml', xml);
+  return {
+    detectedFields,
+    updatedBuffer: zip.generate({ type: 'nodebuffer', compression: 'DEFLATE' })
+  };
+}
+
 module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUser, transporter, GrantWriter, ORSP }) => {
   const router = express.Router();
 
@@ -289,7 +346,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     return res.json(config.defaults);
   });
 
-  // 3. HTML review preview (exact field-level highlighting via Docxtemplater markers)
+  // 3. HTML review preview (exact field-level highlighting via Docxtemplater markers + inline PDF support)
   router.get('/review-preview/:submissionId', authenticateAnyUser, async (req, res) => {
     try {
       if (!mongoose.Types.ObjectId.isValid(req.params.submissionId)) {
@@ -364,6 +421,22 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
           html: null,
           highlighted: false,
           message: 'No preview available for this file. Use the Download button to inspect it.'
+        });
+      }
+
+      const ext = path.extname(fullPath).toLowerCase() || path.extname(submission.generatedFileName || '').toLowerCase();
+      if (ext === '.pdf') {
+        return res.json({
+          html: null,
+          highlighted: false,
+          pdfUrl: `/api/documents/download/${submission._id}`
+        });
+      }
+      if (ext !== '.docx') {
+        return res.json({
+          html: null,
+          highlighted: false,
+          message: `Preview is only rendered in-browser for .docx and .pdf files. Use Download to view "${submission.generatedFileName || path.basename(fullPath)}".`
         });
       }
 
@@ -456,7 +529,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         formData: mergedData,
         generatedFilePath: relativePath,
         generatedFileName: filename,
-        // Milestone 4: version 1 of the audit trail
         revisions: [{
           version: 1,
           action: isDraft ? 'DRAFT_SAVED' : 'CREATED',
@@ -752,7 +824,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         auditFields.push('sponsorDeadline');
       }
 
-      // Milestone 4: record what ORSP did (skip calls that changed nothing)
       const statusChanged = submission.status !== previousStatus;
       if (auditFields.length > 0 || statusChanged) {
         const statusNote = statusChanged ? `Status: ${previousStatus} → ${submission.status}` : '';
@@ -854,7 +925,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   // MILESTONE 4: REVISION HISTORY & AUDIT TRAIL
   // ==========================================================
 
-  // Load a submission the logged-in user may see (Grant Writer: own only; ORSP: any)
   async function loadAccessibleSubmission(req, res) {
     const { submissionId } = req.params;
     if (!mongoose.Types.ObjectId.isValid(submissionId)) {
@@ -879,7 +949,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
       const submission = await loadAccessibleSubmission(req, res);
       if (!submission) return;
 
-      // Older submissions: show their current state as version 1
       await ensureBaseline(submission);
       const revisions = submission.revisions
         .map((r) => (r.toObject ? r.toObject() : r))
@@ -943,7 +1012,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
         return res.status(400).json({ error: `The document already matches version ${version}.` });
       }
 
-      // Regenerate the Word file from the old answers
       const docBuffer = generateDocument(config.file, restoredData);
       const fullPath = submissionFilePath(submission);
       fs.mkdirSync(path.dirname(fullPath), { recursive: true });
@@ -951,7 +1019,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
       submission.formData = restoredData;
       submission.markModified('formData');
-      // The restored values are now an ORSP change, so they show in blue
       submission.orspEditedFields = [...new Set([...(submission.orspEditedFields || []), ...changedFields])];
       submission.markModified('orspEditedFields');
       submission.lastEditedBy = req.user.id;
@@ -1002,8 +1069,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     return slug;
   }
 
-  // 16. POST /api/documents/templates/upload (ORSP) -> save .docx, detect {tags}
-  // Form fields: file (.docx), label, category, description, publish ('true' to publish right away)
+  // 16. POST /api/documents/templates/upload (ORSP) -> save .docx, detect {tags} (or convert paragraphs if untagged)
   router.post('/templates/upload', authenticateORSP, (req, res) => {
     templateUpload.single('file')(req, res, async (uploadError) => {
       if (uploadError) return res.status(400).json({ error: uploadError.message });
@@ -1011,19 +1077,26 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
       const removeUpload = () => fs.unlink(req.file.path, () => {});
       try {
+        let fileBuffer = fs.readFileSync(req.file.path);
         let detectedFields;
         try {
-          detectedFields = extractDocxPlaceholders(fs.readFileSync(req.file.path));
+          detectedFields = extractDocxPlaceholders(fileBuffer);
         } catch (parseError) {
           removeUpload();
           return res.status(400).json({ error: parseError.message });
         }
 
         if (detectedFields.length === 0) {
-          removeUpload();
-          return res.status(400).json({
-            error: 'No {placeholder} tags were found. Add tags like {piName} to the Word file and upload it again.'
-          });
+          const converted = convertDocxParagraphsToEditableFields(fileBuffer);
+          if (!converted || converted.detectedFields.length === 0) {
+            removeUpload();
+            return res.status(400).json({
+              error: 'No editable text or {placeholder} tags were found in this Word file.'
+            });
+          }
+          detectedFields = converted.detectedFields;
+          fileBuffer = converted.updatedBuffer;
+          fs.writeFileSync(req.file.path, fileBuffer);
         }
 
         const label = (req.body.label || '').trim() ||
@@ -1066,7 +1139,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   });
 
   // 18. PATCH /api/documents/templates/custom/:id (ORSP) -> confirm labels, publish/unpublish
-  // Body: { label, category, description, isActive, fields: [{ key, label, fieldType }] }
   router.patch('/templates/custom/:id', authenticateORSP, async (req, res) => {
     try {
       if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid template ID' });
@@ -1085,7 +1157,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
           const update = updates.get(field.key);
           if (!update) return;
           if (update.label && String(update.label).trim()) field.label = String(update.label).trim();
-          // Only switch between a short and a long text box; tables/checkboxes come from the Word file
           if (['text', 'textarea'].includes(field.fieldType) && ['text', 'textarea'].includes(update.fieldType)) {
             field.fieldType = update.fieldType;
           }
@@ -1105,7 +1176,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   });
 
   // 19. DELETE /api/documents/templates/custom/:id (ORSP)
-  // If Grant Writers already used it, it is only unpublished so their submissions keep working.
   router.delete('/templates/custom/:id', authenticateORSP, async (req, res) => {
     try {
       if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid template ID' });
@@ -1137,8 +1207,6 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
   // MILESTONE 6: PROJECT PACKAGE (.zip) EXPORT
   // ==========================================================
 
-  // 20. GET /api/documents/export-project-zip?project=<name>&approvedOnly=<bool>
-  // Grant Writers get their own submissions; ORSP gets every submission in the project.
   router.get('/export-project-zip', authenticateAnyUser, async (req, res) => {
     try {
       const project = String(req.query.project || '').trim();
@@ -1263,6 +1331,126 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
     } catch (error) {
       return res.status(500).json({ error: error.message });
     }
+  });
+
+  // 20. GRANT WRITER DIRECT UPLOAD (for large / multi-page .docx, .doc, or .pdf files)
+  const directSubmissionDir = path.join(__dirname, '..', 'uploads', 'submissions');
+  fs.mkdirSync(directSubmissionDir, { recursive: true });
+
+  const directSubmissionUpload = multer({
+    storage: multer.diskStorage({
+      destination: (req, file, cb) => cb(null, directSubmissionDir),
+      filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname).toLowerCase() || '.docx';
+        const base = safeFileName(path.parse(file.originalname).name, 'Uploaded_Document');
+        cb(null, `Uploaded-Document_${Date.now()}_${base}${ext}`);
+      }
+    }),
+    limits: { fileSize: 25 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      if (['.docx', '.doc', '.pdf'].includes(ext)) cb(null, true);
+      else cb(new Error('Only Word (.docx, .doc) or PDF (.pdf) files are supported.'));
+    }
+  });
+
+  router.post('/upload-submission', authenticateGrantWriter, (req, res) => {
+    directSubmissionUpload.single('file')(req, res, async (uploadError) => {
+      if (uploadError) return res.status(400).json({ error: uploadError.message });
+      if (!req.file) return res.status(400).json({ error: 'Please select a .docx, .doc, or .pdf file to upload.' });
+
+      const removeUploadedFile = () => {
+        if (req.file?.path && fs.existsSync(req.file.path)) {
+          fs.unlink(req.file.path, () => {});
+        }
+      };
+
+      try {
+        const title = String(req.body.title || '').trim();
+        if (!title) {
+          removeUploadedFile();
+          return res.status(400).json({ error: 'Please provide a submission title.' });
+        }
+
+        const project = String(req.body.project || '').trim() || 'General';
+        const fundingAgency = String(req.body.fundingAgency || '').trim();
+        const description = String(req.body.description || '').trim();
+
+        const deadline = parseDeadline(req.body.sponsorDeadline);
+        if (deadline.error) {
+          removeUploadedFile();
+          return res.status(400).json({ error: deadline.error });
+        }
+
+        const relativePath = path.join('uploads', 'submissions', req.file.filename);
+        const editorName = await userName(req.user);
+
+        const submission = await Submission.create({
+          submittedBy: req.user.id,
+          templateType: 'Uploaded-Document',
+          project,
+          title,
+          fundingAgency,
+          description,
+          sponsorDeadline: deadline.skip ? null : deadline.value,
+          status: 'SUBMITTED_TO_ORSP',
+          formData: {},
+          generatedFilePath: relativePath,
+          generatedFileName: req.file.originalname,
+          revisions: [{
+            version: 1,
+            action: 'CREATED',
+            role: 'GrantWriter',
+            editedBy: req.user.id,
+            editedByName: editorName,
+            status: 'SUBMITTED_TO_ORSP',
+            changedFields: [],
+            formDataSnapshot: snapshot({}),
+            note: `Uploaded file: ${req.file.originalname}`
+          }]
+        });
+
+        if (ORSP && GrantWriter) {
+          const [writer, officers] = await Promise.all([
+            GrantWriter.findById(req.user.id).select('name email department'),
+            ORSP.find({ status: 'approved' }).select('email')
+          ]);
+          const officerEmails = officers.map((o) => o.email).filter(Boolean);
+          const frontendUrl = process.env.FRONTEND_URL || 'http://127.0.0.1:5500';
+          await sendWorkflowEmail({
+            to: officerEmails,
+            subject: `[TAMIU ORSP] New Document Uploaded for Review: ${submission.title}`,
+            emailOptions: {
+              recipientName: 'ORSP Review Team',
+              title: 'New Uploaded Document Ready for Review',
+              badgeText: 'Uploaded File',
+              badgeColor: '#1d4ed8',
+              intro: 'A Grant Writer has uploaded a completed document to the Office of Research and Sponsored Projects for review.',
+              details: [
+                { label: 'Project', value: submission.project },
+                { label: 'Submission Title', value: submission.title },
+                { label: 'File Name', value: req.file.originalname },
+                { label: 'Funding Agency', value: submission.fundingAgency },
+                { label: 'Submitted By', value: `${writer?.name || editorName || 'Grant Writer'} (${writer?.department || 'TAMIU'})` }
+              ],
+              ctaText: 'Review Submission in ORSP Dashboard',
+              ctaUrl: `${frontendUrl}/dashboardORSP.html`
+            }
+          });
+        }
+
+        return res.status(201).json({
+          message: `"${title}" uploaded and sent to ORSP for review.`,
+          submissionId: submission._id,
+          downloadUrl: `/api/documents/download/${submission._id}`,
+          submission
+        });
+      } catch (error) {
+        removeUploadedFile();
+        console.error('Direct upload submission error:', error.message);
+        return res.status(500).json({ error: error.message });
+      }
+    });
   });
 
   return router;

@@ -300,11 +300,8 @@ document.querySelectorAll('.back-btn:not([id])').forEach((button) => {
   lockup.className = "nav-brand-lockup";
   lockup.innerHTML = `
     <div class="brand-emblem" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-        <path d="M2 17l10 5 10-5"/>
-        <path d="M2 12l10 5 10-5"/>
-      </svg>
+      <img src="images/tamiu-logo.png" alt="Texas A&amp;M International University"
+      class="brand-logo">
     </div>
     <div class="brand-text">
       <span class="brand-eyebrow">TEXAS A&amp;M INTERNATIONAL UNIVERSITY</span>
@@ -889,6 +886,103 @@ async function loadFillableTemplates() {
   }
 }
 
+// ===== Grant Writer: Direct File Upload Dropzone (for large / multi-page .docx, .doc, .pdf) =====
+const gwUploadSection = document.getElementById("direct-upload-section");
+const gwDropzone = document.getElementById("gw-upload-dropzone");
+const gwUploadFile = document.getElementById("gw-upload-file");
+const gwDropzoneLabel = document.getElementById("gw-dropzone-label");
+const gwDirectUploadBtn = document.getElementById("gw-direct-upload-btn");
+
+if (gwUploadSection && getUserRole() === "ORSP Officer") {
+  gwUploadSection.hidden = true;
+}
+
+if (gwDropzone && gwUploadFile && gwDropzoneLabel) {
+  gwUploadFile.addEventListener("change", () => {
+    if (gwUploadFile.files[0]) {
+      gwDropzoneLabel.textContent = `Selected: ${gwUploadFile.files[0].name}`;
+    }
+  });
+  ["dragenter", "dragover"].forEach((evt) =>
+    gwDropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      gwDropzone.classList.add("drag-over");
+    })
+  );
+  ["dragleave", "drop"].forEach((evt) =>
+    gwDropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      gwDropzone.classList.remove("drag-over");
+    })
+  );
+  gwDropzone.addEventListener("drop", (e) => {
+    if (e.dataTransfer?.files?.length) {
+      gwUploadFile.files = e.dataTransfer.files;
+      gwDropzoneLabel.textContent = `Selected: ${e.dataTransfer.files[0].name}`;
+    }
+  });
+}
+
+gwDirectUploadBtn?.addEventListener("click", async () => {
+  const file = gwUploadFile?.files?.[0];
+  if (!file) {
+    showPortalAlert("Please select or drop a .docx, .doc, or .pdf file first.", "error");
+    return;
+  }
+
+  const project = document.getElementById("gw-upload-project")?.value.trim();
+  if (!project) {
+    showPortalAlert("Please enter a project name to group your submission.", "error");
+    document.getElementById("gw-upload-project")?.focus();
+    return;
+  }
+
+  const title = document.getElementById("gw-upload-title")?.value.trim();
+  if (!title) {
+    showPortalAlert("Please give your submission a title.", "error");
+    document.getElementById("gw-upload-title")?.focus();
+    return;
+  }
+
+  const origText = gwDirectUploadBtn.textContent;
+  gwDirectUploadBtn.disabled = true;
+  gwDirectUploadBtn.textContent = "Uploading...";
+
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("project", project);
+    formData.append("title", title);
+    formData.append("fundingAgency", document.getElementById("gw-upload-agency")?.value.trim() || "");
+    formData.append("sponsorDeadline", document.getElementById("gw-upload-deadline")?.value || "");
+    formData.append("description", document.getElementById("gw-upload-notes")?.value.trim() || "");
+
+    const response = await fetch(`${API_URL}/api/documents/upload-submission`, {
+      method: "POST",
+      headers: authHeaders(),
+      body: formData
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Unable to upload document.");
+
+    gwUploadFile.value = "";
+    gwDropzoneLabel.textContent = "Drag & drop your completed file here, or click to browse (.docx, .doc, .pdf)";
+    ["gw-upload-project", "gw-upload-title", "gw-upload-agency", "gw-upload-deadline", "gw-upload-notes"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+
+    showPortalAlert(`${data.message} You can follow its status in History.`, "success");
+  } catch (error) {
+    console.error("Direct upload error:", error);
+    showPortalAlert(error.message, "error");
+  } finally {
+    gwDirectUploadBtn.disabled = false;
+    gwDirectUploadBtn.textContent = origText;
+  }
+});
+
 // ===== Upload a file (ORSP) =====
 const uploadForm = document.getElementById("upload-form");
 const orspFileList = document.getElementById("orsp-file-list");
@@ -909,7 +1003,7 @@ uploadForm?.addEventListener("submit", async (event) => {
       if (fileLabel) fileLabel.textContent = "Drag & drop a boilerplate file here, or click to browse";
     } catch (error) {
       console.error("Fillable template upload error:", error);
-      alert(error.message);
+      showPortalAlert(error.message, "error");
     } finally {
       btn.disabled = false;
       btn.textContent = text;
@@ -1064,24 +1158,35 @@ async function savePendingTemplate(isActive) {
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "Unable to save the template.");
-  alert(data.message + (isActive ? "\nGrant Writers can now find it under Boilerplate Templates and Fill Out Template." : ""));
+  showPortalAlert(
+    data.message + (isActive ? " Grant Writers can now find it under Boilerplate Templates and Fill Out Template." : ""),
+    "success"
+  );
   pendingTemplate = null;
   publishPanel.hidden = true;
   loadCustomTemplates();
 }
 
 document.getElementById("publish-template-btn")?.addEventListener("click", () =>
-  savePendingTemplate(true).catch((e) => alert(e.message)));
+  savePendingTemplate(true).catch((e) => showPortalAlert(e.message, "error")));
 document.getElementById("save-template-draft-btn")?.addEventListener("click", () =>
-  savePendingTemplate(false).catch((e) => alert(e.message)));
+  savePendingTemplate(false).catch((e) => showPortalAlert(e.message, "error")));
 document.getElementById("discard-template-btn")?.addEventListener("click", async () => {
-  if (!pendingTemplate || !confirm("Discard this uploaded template?")) return;
+  if (!pendingTemplate) return;
+  const confirmed = await showPortalConfirm({
+    title: "Discard Template",
+    message: "Discard this uploaded template?",
+    confirmText: "Discard",
+    danger: true
+  });
+  if (!confirmed) return;
   try {
     await deleteCustomTemplate(pendingTemplate._id);
     pendingTemplate = null;
     publishPanel.hidden = true;
+    showPortalAlert("Uploaded template discarded.", "info");
   } catch (e) {
-    alert(e.message);
+    showPortalAlert(e.message, "error");
   }
 });
 
@@ -1143,8 +1248,12 @@ async function loadCustomTemplates() {
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "Unable to update.");
           loadCustomTemplates();
+          showPortalAlert(
+            data.message || (!t.isActive ? "Template published." : "Template unpublished."),
+            "success"
+          );
         } catch (e) {
-          alert(e.message);
+          showPortalAlert(e.message, "error");
         }
       });
 
@@ -1153,11 +1262,18 @@ async function loadCustomTemplates() {
       remove.classList.add("delete-btn");
       remove.textContent = "Delete";
       remove.addEventListener("click", async () => {
-        if (!confirm(`Delete "${t.label}"? If Grant Writers already used it, it will only be unpublished.`)) return;
+        const confirmed = await showPortalConfirm({
+          title: "Delete Fillable Template",
+          message: `Delete "${t.label}"? If Grant Writers already used it, it will only be unpublished.`,
+          confirmText: "Delete",
+          danger: true
+        });
+        if (!confirmed) return;
         try {
-          alert((await deleteCustomTemplate(t._id)).message);
+          const result = await deleteCustomTemplate(t._id);
+          showPortalAlert(result.message, "success");
         } catch (e) {
-          alert(e.message);
+          showPortalAlert(e.message, "error");
         }
       });
 
@@ -1205,6 +1321,38 @@ function authHeaders(extra = {}) {
 // Name of the template for tables (custom templates come with templateLabel from the server)
 function templateNameOf(submission) {
   return submission.templateLabel || TEMPLATE_NAMES[submission.templateType] || submission.templateType || "—";
+}
+
+// ===== Inline PDF Preview Helper =====
+let activePdfObjectUrl = null;
+
+function revokeActivePdfPreview() {
+  if (activePdfObjectUrl) {
+    URL.revokeObjectURL(activePdfObjectUrl);
+    activePdfObjectUrl = null;
+  }
+}
+
+async function renderPdfInPreview(pdfPath, previewEl) {
+  revokeActivePdfPreview();
+  const fullUrl = pdfPath.startsWith("http") ? pdfPath : `${API_URL}${pdfPath}`;
+  const response = await fetch(fullUrl, { headers: authHeaders() });
+  if (!response.ok) throw new Error("Unable to load PDF preview.");
+
+  const blob = await response.blob();
+  activePdfObjectUrl = URL.createObjectURL(blob);
+
+  const iframe = document.createElement("iframe");
+  iframe.src = `${activePdfObjectUrl}#toolbar=0&navpanes=0&view=Fit`;
+  iframe.title = "PDF Document Preview";
+  iframe.style.width = "100%";
+  iframe.style.height = "1000px";
+  iframe.style.border = "1px solid #d1d5db";
+  iframe.style.borderRadius = "8px";
+  iframe.style.background = "#ffffff";
+
+  previewEl.innerHTML = "";
+  previewEl.appendChild(iframe);
 }
 
 // ===================================================================
@@ -1280,7 +1428,7 @@ function setupProjectExport(prefix, submissions = []) {
   button.dataset.ready = "1";
   button.addEventListener("click", async () => {
     if (!select.value) {
-      alert("Choose a project to download.");
+      showPortalAlert("Choose a project to download.", "error");
       select.focus();
       return;
     }
@@ -1290,9 +1438,10 @@ function setupProjectExport(prefix, submissions = []) {
     try {
       const query = new URLSearchParams({ project: select.value, approvedOnly: approved?.checked ? "true" : "false" });
       await downloadWithAuth(`${API_URL}/api/documents/export-project-zip?${query}`, `${select.value}_Package.zip`);
+      showPortalAlert(`"${select.value}_Package.zip" downloaded.`, "success");
     } catch (error) {
       console.error("Project export error:", error);
-      alert(error.message);
+      showPortalAlert(error.message, "error");
     } finally {
       button.disabled = false;
       button.textContent = text;
@@ -1319,17 +1468,22 @@ async function loadCurrentPreview(submissionId, previewEl, legendEl) {
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "Unable to load preview.");
   if (data.html) {
+    revokeActivePdfPreview();
     previewEl.innerHTML = data.html;
     if (legendEl) legendEl.hidden = !data.highlighted;
+  } else if (data.pdfUrl) {
+    if (legendEl) legendEl.hidden = true;
+    await renderPdfInPreview(data.pdfUrl, previewEl);
   } else {
+    revokeActivePdfPreview();
     previewEl.innerHTML = `<p class="empty-note">${data.message}</p>`;
     if (legendEl) legendEl.hidden = true;
   }
 }
 
 /**
- * Draw the timeline inside a review panel.
- * options: { submissionId, prefix ("review" | "gw-review"), previewEl, legendEl, onRestored }
+- Draw the timeline inside a review panel.
+- options: { submissionId, prefix ("review" | "gw-review"), previewEl, legendEl, onRestored }
  */
 async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, onRestored }) {
   const listEl = document.getElementById(`${prefix}-history-list`);
@@ -1426,7 +1580,12 @@ async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, 
         restore.classList.add("download-btn", "restore-btn");
         restore.textContent = "Restore Version";
         restore.addEventListener("click", async () => {
-          if (!confirm(`Restore version ${rev.version}? The Word document will be regenerated with those answers. A new version is added, so nothing is lost.`)) return;
+          const confirmed = await showPortalConfirm({
+            title: "Restore Version",
+            message: `Restore version ${rev.version}? The Word document will be regenerated with those answers. A new version is added, so nothing is lost.`,
+            confirmText: "Restore Version"
+          });
+          if (!confirmed) return;
           restore.disabled = true;
           restore.textContent = "Restoring...";
           try {
@@ -1439,9 +1598,9 @@ async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, 
             await loadCurrentPreview(submissionId, previewEl, legendEl);
             await loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, onRestored });
             if (onRestored) onRestored();
-            alert(result.message);
+            showPortalAlert(result.message, "success");
           } catch (error) {
-            alert(error.message);
+            showPortalAlert(error.message, "error");
             restore.disabled = false;
             restore.textContent = "Restore Version";
           }
@@ -1460,6 +1619,7 @@ async function loadRevisionHistory({ submissionId, prefix, previewEl, legendEl, 
 
 // Show an older version in the preview box, with a way back to the current one
 async function showRevisionSnapshot(submissionId, version, previewEl, legendEl) {
+  revokeActivePdfPreview();
   previewEl.innerHTML = "<p>Loading snapshot...</p>";
   previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
   try {
@@ -1877,7 +2037,7 @@ orspStatusPills.forEach((pill) => {
   });
 });
 
-// ===== ORSP: review panel (preview with highlights + Accept / Reject) =====
+// ===== ORSP: review panel (preview with highlights + PDF + Accept / Reject) =====
 const reviewPanel = document.getElementById("review-panel");
 let reviewingId = null;
 
@@ -1949,6 +2109,7 @@ submissionList?.addEventListener("click", async (event) => {
   const button = event.target.closest(".review-submission");
   if (!button || !reviewPanel) return;
 
+  revokeActivePdfPreview();
   reviewingId = button.dataset.id;
   reviewingFileName = button.dataset.file || "";
   resetOrspInlineEditor();
@@ -1995,6 +2156,9 @@ submissionList?.addEventListener("click", async (event) => {
     if (data.html) {
       previewArea.innerHTML = data.html;
       legend.hidden = !data.highlighted;
+    } else if (data.pdfUrl) {
+      legend.hidden = true;
+      await renderPdfInPreview(data.pdfUrl, previewArea);
     } else {
       previewArea.innerHTML = `<p class="empty-note">${data.message}</p>`;
       legend.hidden = true;
@@ -2053,6 +2217,7 @@ async function saveReview(status) {
         : "Revisions requested. The Grant Writer will see your feedback and can resubmit.",
       status === "APPROVED" ? "success" : "warning"
     );
+    revokeActivePdfPreview();
     resetOrspInlineEditor();
     reviewPanel.hidden = true;
     loadSubmissions();
@@ -2065,6 +2230,7 @@ async function saveReview(status) {
 document.getElementById("accept-submission-btn")?.addEventListener("click", () => saveReview("APPROVED"));
 document.getElementById("reject-submission-btn")?.addEventListener("click", () => saveReview("REVISION_REQUESTED"));
 document.getElementById("close-review-btn")?.addEventListener("click", () => {
+  revokeActivePdfPreview();
   resetOrspInlineEditor();
   reviewPanel.hidden = true;
 });
@@ -2190,6 +2356,7 @@ submissionList?.addEventListener("click", async (event) => {
   try {
     if (await deleteSubmission(button.dataset.id, button.dataset.title)) {
       if (reviewingId === button.dataset.id) {
+        revokeActivePdfPreview();
         resetOrspInlineEditor();
         reviewPanel.hidden = true;
       }
@@ -2335,13 +2502,14 @@ async function loadMySubmissions() {
   }
 }
 
-// Grant Writer: open Review Panel to view edited/reviewed template preview
+// Grant Writer: open Review Panel to view edited/reviewed template preview + PDF
 const gwReviewPanel = document.getElementById("gw-review-panel");
 
 mySubmissionList?.addEventListener("click", async (event) => {
   const button = event.target.closest(".gw-review-submission");
   if (!button || !gwReviewPanel) return;
 
+  revokeActivePdfPreview();
   document.getElementById("gw-review-title").textContent = button.dataset.title;
   document.getElementById("gw-review-meta").textContent = `Template: ${button.dataset.template}`;
   document.getElementById("gw-review-notes").textContent =
@@ -2368,6 +2536,9 @@ mySubmissionList?.addEventListener("click", async (event) => {
     if (data.html) {
       previewArea.innerHTML = data.html;
       legend.hidden = !data.highlighted;
+    } else if (data.pdfUrl) {
+      legend.hidden = true;
+      await renderPdfInPreview(data.pdfUrl, previewArea);
     } else {
       previewArea.innerHTML = `<p class="empty-note">${data.message}</p>`;
       legend.hidden = true;
@@ -2388,6 +2559,7 @@ mySubmissionList?.addEventListener("click", async (event) => {
 });
 
 document.getElementById("gw-close-review-btn")?.addEventListener("click", () => {
+  revokeActivePdfPreview();
   if (gwReviewPanel) gwReviewPanel.hidden = true;
 });
 
@@ -2534,6 +2706,9 @@ function showTemplateFields() {
       input.id = `field-${key}`;
       input.name = key;
       input.placeholder = text || `Enter ${fieldLabel(key).toLowerCase()}`;
+      if (key.startsWith("section_") && text) {
+        input.value = text;
+      }
       input.dataset.kind = "text";
 
       field.append(label, input);
@@ -2648,7 +2823,10 @@ function collectTemplateAnswers() {
   const defaults = currentTemplate.defaults;
 
   templateFields.querySelectorAll('[data-kind="text"]').forEach((input) => {
-    if (input.value.trim() !== "") answers[input.name] = input.value.trim();
+    const val = input.value.trim();
+    if (!val) return;
+    if (input.name.startsWith("section_") && val === String(defaults[input.name] ?? "").trim()) return;
+    answers[input.name] = val;
   });
 
   templateFields.querySelectorAll('[data-kind="boolean"]').forEach((box) => {
@@ -2675,7 +2853,8 @@ function clearFilledTemplateForm() {
     const defaults = currentTemplate.defaults || {};
 
     templateFields.querySelectorAll('[data-kind="text"]').forEach((input) => {
-      input.value = "";
+      const defText = String(defaults[input.name] ?? "");
+      input.value = input.name.startsWith("section_") ? defText : "";
     });
 
     templateFields.querySelectorAll('[data-kind="boolean"]').forEach((box) => {
@@ -2796,7 +2975,8 @@ const resubmitId = new URLSearchParams(window.location.search).get("resubmit");
 
 if (sendSection && localStorage.getItem("userRole") === "ORSP Officer") {
   sendSection.hidden = true;
-  document.getElementById("preview-send-btn").hidden = true;
+  const previewSendBtn = document.getElementById("preview-send-btn");
+  if (previewSendBtn) previewSendBtn.hidden = true;
 }
 
 document.getElementById("preview-send-btn")?.addEventListener("click", () => {
@@ -2857,7 +3037,8 @@ async function loadResubmission() {
 
     document.querySelector("#send-section h2").textContent = "📤 Resubmit to ORSP";
     sendToOrspBtn.textContent = "Resubmit to ORSP";
-    document.getElementById("preview-send-btn").textContent = "📤 Resubmit to ORSP";
+    const previewSendBtn = document.getElementById("preview-send-btn");
+    if (previewSendBtn) previewSendBtn.textContent = "📤 Resubmit to ORSP";
   } catch (error) {
     console.error("Resubmit load error:", error);
     showPortalAlert(error.message, "error");
@@ -2996,15 +3177,15 @@ sendToOrspBtn?.addEventListener("click", async () => {
 
     const request = resubmitId
       ? {
-          url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
-          method: "PUT",
-          body: { title, project, fundingAgency, description, sponsorDeadline, formData: { ...currentTemplate.defaults, ...answers } }
-        }
+        url: `${API_URL}/api/documents/resubmit/${resubmitId}`,
+        method: "PUT",
+        body: { title, project, fundingAgency, description, sponsorDeadline, formData: { ...currentTemplate.defaults, ...answers } }
+      }
       : {
-          url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
-          method: "POST",
-          body: { ...answers, title, project, fundingAgency, description, sponsorDeadline }
-        };
+        url: `${API_URL}/api/documents/submit/${currentTemplate.type}`,
+        method: "POST",
+        body: { ...answers, title, project, fundingAgency, description, sponsorDeadline }
+      };
 
     const response = await fetch(request.url, {
       method: request.method,
@@ -3065,7 +3246,15 @@ if (welcomeName && (loggedInUser?.name || loggedInUser?.firstName)) {
   welcomeName.textContent = `Welcome, ${displayName}`;
 }
 
-function logout() {
+async function logout() {
+  const confirmed = await showPortalConfirm({
+    title: "Log Out",
+    message: "Are you sure you want to log out of the TAMIU ORSP Portal?",
+    confirmText: "Log Out"
+  });
+  if (!confirmed) return;
+
+  sessionStorage.removeItem(`toastedNotif_${getCurrentUser()?.id || "user"}`);
   localStorage.removeItem("authToken");
   localStorage.removeItem("currentUser");
   localStorage.removeItem("userRole");
@@ -3084,41 +3273,41 @@ function showHelp() {
 
   const sections = isOrsp
     ? [
-        {
-          title: "Upload & Manage Boilerplate Templates",
-          desc: "Upload official TAMIU .docx, .doc, or .pdf boilerplates by category, or download and remove outdated files."
-        },
-        {
-          title: "Review & Edit Submissions",
-          desc: "Filter submissions by status or search by Grant Writer or project. Open Review to inspect highlighted changes, edit template fields inline, or accept/request revisions."
-        },
-        {
-          title: "Document Diff Highlight Legend",
-          desc: "Yellow highlights indicate edits made by the Grant Writer; blue highlights indicate direct edits made by an ORSP Officer."
-        },
-        {
-          title: "Review User Accounts",
-          desc: "Approve or deny pending Grant Writer and ORSP Officer registration requests from the Review Accounts page."
-        }
-      ]
+      {
+        title: "Upload & Manage Boilerplate Templates",
+        desc: "Upload official TAMIU .docx, .doc, or .pdf boilerplates by category, or download and remove outdated files."
+      },
+      {
+        title: "Review & Edit Submissions",
+        desc: "Filter submissions by status or search by Grant Writer or project. Open Review to inspect highlighted changes, edit template fields inline, or accept/request revisions."
+      },
+      {
+        title: "Document Diff Highlight Legend",
+        desc: "Yellow highlights indicate edits made by the Grant Writer; blue highlights indicate direct edits made by an ORSP Officer."
+      },
+      {
+        title: "Review User Accounts",
+        desc: "Approve or deny pending Grant Writer and ORSP Officer registration requests from the Review Accounts page."
+      }
+    ]
     : [
-        {
-          title: "Boilerplate Templates",
-          desc: "Browse and download the latest ORSP-approved institutional documents grouped by category."
-        },
-        {
-          title: "Fill Out Template & Auto-Save",
-          desc: "Group templates under a Project Name, customize only the fields you need, preview the formatted Word document, or save a draft. Entries auto-backup locally every 10 seconds."
-        },
-        {
-          title: "Submission History & Revisions",
-          desc: "Track review statuses, read ORSP feedback, download approved .docx files, or use Fix & Resubmit when revisions are requested."
-        },
-        {
-          title: "Document Highlight Legend",
-          desc: "When previewing a reviewed submission, yellow highlights show your changes and blue highlights show edits made directly by ORSP."
-        }
-      ];
+      {
+        title: "Boilerplate Templates",
+        desc: "Browse and download the latest ORSP-approved institutional documents grouped by category."
+      },
+      {
+        title: "Fill Out Template & Auto-Save",
+        desc: "Group templates under a Project Name, customize only the fields you need, preview the formatted Word document, or save a draft. Entries auto-backup locally every 10 seconds."
+      },
+      {
+        title: "Submission History & Revisions",
+        desc: "Track review statuses, read ORSP feedback, download approved .docx files, or use Fix & Resubmit when revisions are requested."
+      },
+      {
+        title: "Document Highlight Legend",
+        desc: "When previewing a reviewed submission, yellow highlights show your changes and blue highlights show edits made directly by ORSP."
+      }
+    ];
 
   const cardsHtml = sections
     .map(
@@ -3184,8 +3373,8 @@ function getNotificationPanel() {
 
     document.addEventListener("click", (event) => {
       if (!notificationPanel.hidden &&
-          !notificationPanel.contains(event.target) &&
-          !event.target.closest(".nav-btn")) {
+        !notificationPanel.contains(event.target) &&
+        !event.target.closest(".nav-btn")) {
         notificationPanel.hidden = true;
       }
     });
@@ -3276,6 +3465,14 @@ function markReviewsSeen(submissions) {
   });
   localStorage.setItem(seenReviewsKey(), JSON.stringify(seen));
 }
+// Marks a list of notifications as seen, using each item's seenKey / seenValue
+function markNotificationItemsSeen(items) {
+  const seen = getSeenReviews();
+  items.forEach((item) => {
+    if (item.seenKey) seen[item.seenKey] = item.seenValue;
+  });
+  localStorage.setItem(seenReviewsKey(), JSON.stringify(seen));
+}
 
 // Milestone 6: overdue / due-soon notifications (one per submission)
 function deadlineNotificationItems(submissions, seen = null) {
@@ -3290,6 +3487,8 @@ function deadlineNotificationItems(submissions, seen = null) {
         ? `Deadline Overdue: "${s.title}" was due ${when}.`
         : `Deadline Soon: "${s.title}" is due ${when}.`,
       detail: `Project: ${s.project || "General"} • Status: ${STATUS_LABELS[s.status] || s.status}`,
+      seenKey: `deadline_${s._id}`,
+      seenValue: info.level,
       unread: seen ? seen[`deadline_${s._id}`] !== info.level : true
     });
   });
@@ -3339,28 +3538,36 @@ async function orspNotificationItems() {
   const allSubmissions = submissionsRes.ok ? await submissionsRes.json() : [];
   const waiting = allSubmissions.filter((s) => s.status === "SUBMITTED_TO_ORSP");
 
-  const pendingAccounts =
-    writers.filter((w) => w.status === "pending").length +
-    officers.filter((o) => o.status === "pending").length;
+  // What this officer has already seen (saved in this browser, per user)
+  const seen = getSeenReviews();
+
+  const pendingAccounts = [...writers, ...officers].filter((a) => a.status === "pending");
 
   const items = [];
-  if (pendingAccounts > 0) {
+  if (pendingAccounts.length > 0) {
+    // Changes whenever the set of pending accounts changes, so a NEW request shows as unread again
+    const pendingSignature = pendingAccounts.map((a) => a._id).sort().join(",");
     items.push({
       kind: "UNDER_REVIEW",
-      text: `Account Approval Pending: ${pendingAccounts} user request(s) awaiting review.`,
+      text: `Account Approval Pending: ${pendingAccounts.length} user request(s) awaiting review.`,
       detail: "Open Review Accounts from the menu to approve or deny access.",
-      unread: true
+      seenKey: "pendingAccounts",
+      seenValue: pendingSignature,
+      unread: seen.pendingAccounts !== pendingSignature
     });
   }
   // Milestone 6: overdue / due within 72 hrs (drafts are the Grant Writer's business)
-  items.push(...deadlineNotificationItems(allSubmissions.filter((s) => s.status !== "DRAFT")));
+  items.push(...deadlineNotificationItems(allSubmissions.filter((s) => s.status !== "DRAFT"), seen));
   waiting.forEach((s) => {
     const writerName = s.submittedBy?.name || `${s.submittedBy?.firstName || ""} ${s.submittedBy?.lastName || ""}`.trim() || "a Grant Writer";
     items.push({
       kind: "SUBMITTED_TO_ORSP",
       text: `New Submission: "${s.title}"`,
       detail: `Submitted by ${writerName}. Select Review in the submissions table to inspect.`,
-      unread: true
+      // updatedAt changes when a Grant Writer resubmits, so a resubmission counts as new again
+      seenKey: `newSubmission_${s._id}`,
+      seenValue: s.updatedAt,
+      unread: seen[`newSubmission_${s._id}`] !== s.updatedAt
     });
   });
   return items;
@@ -3375,7 +3582,10 @@ async function showNotifications() {
 
   try {
     if (getUserRole() === "ORSP Officer") {
-      renderNotificationPanel(await orspNotificationItems());
+      const orspItems = await orspNotificationItems();
+      renderNotificationPanel(orspItems);          // show them (unread ones highlighted)
+      markNotificationItemsSeen(orspItems);        // remember they were seen
+      setNotificationBadge(0);                     // clear the red number
     } else {
       const submissions = await fetchMySubmissions();
       renderNotificationPanel(writerNotificationItems(submissions));
@@ -3412,6 +3622,11 @@ function showNotificationToast(item, total) {
   const actions = document.createElement("div");
   actions.classList.add("toast-actions");
 
+  const dismissToast = () => {
+    toast.classList.add("portal-toast-out");
+    setTimeout(() => toast.remove(), 200);
+  };
+
   const view = document.createElement("button");
   view.type = "button";
   view.textContent = total > 1 ? `View all (${total})` : "View";
@@ -3426,11 +3641,16 @@ function showNotificationToast(item, total) {
   dismiss.type = "button";
   dismiss.textContent = "Dismiss";
   dismiss.classList.add("notification-close");
-  dismiss.addEventListener("click", () => toast.remove());
+  dismiss.addEventListener("click", dismissToast);
 
   actions.append(view, dismiss);
   toast.appendChild(actions);
   document.body.appendChild(toast);
+
+  // Automatically fade away after 5 seconds
+  setTimeout(() => {
+    if (document.body.contains(toast)) dismissToast();
+  }, 5000);
 }
 
 async function checkNewNotifications() {
@@ -3438,22 +3658,28 @@ async function checkNewNotifications() {
   if (!document.querySelector(".nav-btn")) return;
 
   try {
-    if (getUserRole() === "ORSP Officer") {
-      setNotificationBadge((await orspNotificationItems()).length);
-      return;
-    }
+    const isOrsp = getUserRole() === "ORSP Officer";
 
-    const submissions = await fetchMySubmissions();
-    const unread = writerNotificationItems(submissions).filter((item) => item.unread);
+    // Same idea for both roles: build the list, count what's unread
+    const items = isOrsp
+      ? await orspNotificationItems()
+      : writerNotificationItems(await fetchMySubmissions());
+    const unread = items.filter((item) => item.unread);
     setNotificationBadge(unread.length);
-    if (unread.length > 0) {
+
+    // Popup when you land on YOUR dashboard and something is unread
+    const isMyDashboard = currentPageName === (isOrsp ? "dashboardORSP.html" : "dashboardgw.html");
+    const toastKey = `toastedNotif_${getCurrentUser()?.id || "user"}`;
+    const currentSig = unread.map((u) => u.text).join("|");
+
+    if (isMyDashboard && unread.length > 0 && sessionStorage.getItem(toastKey) !== currentSig) {
+      sessionStorage.setItem(toastKey, currentSig);
       showNotificationToast(unread[0], unread.length);
     }
   } catch (error) {
     console.error("Notification check error:", error);
   }
 }
-
 checkNewNotifications();
 
 // Top bar buttons
@@ -3581,6 +3807,15 @@ document.getElementById("reset-go-login-btn")?.addEventListener("click", () => {
 // ===================================================================
 // ===== Profile and Settings =====
 // ===================================================================
+const COLLEGE_OPTIONS = [
+  "College of Arts and Sciences",
+  "A. R. Sanchez, Jr. School of Business",
+  "College of Education",
+  "College of Nursing and Health Sciences",
+  "Graduate School",
+  "Other"
+];
+
 function accountUrl() {
   const user = getCurrentUser();
   const base = getUserRole() === "ORSP Officer" ? "ORSP" : "GrantWriter";
@@ -3648,12 +3883,38 @@ function renderProfile() {
     row.appendChild(name);
 
     if (editingProfile && key !== "role") {
-      const input = document.createElement("input");
-      input.type = key === "email" ? "email" : "text";
-      input.dataset.key = key;
-      input.value = user[key] || "";
-      input.classList.add("profile-input");
-      row.appendChild(input);
+      if (key === "college") {
+        const select = document.createElement("select");
+        select.dataset.key = key;
+        select.classList.add("profile-input");
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select your college";
+        select.appendChild(placeholder);
+
+        const options = [...COLLEGE_OPTIONS];
+        if (user.college && !options.includes(user.college)) {
+          options.push(user.college);
+        }
+
+        options.forEach((collegeName) => {
+          const option = document.createElement("option");
+          option.value = collegeName;
+          option.textContent = collegeName;
+          select.appendChild(option);
+        });
+
+        select.value = user.college || "";
+        row.appendChild(select);
+      } else {
+        const input = document.createElement("input");
+        input.type = key === "email" ? "email" : "text";
+        input.dataset.key = key;
+        input.value = user[key] || "";
+        input.classList.add("profile-input");
+        row.appendChild(input);
+      }
     } else {
       const value = document.createElement("span");
       value.classList.add("profile-value");
@@ -3732,6 +3993,12 @@ changePasswordForm?.addEventListener("submit", async (event) => {
 
   if (newPassword !== confirmNewPassword) {
     showPortalAlert("The new passwords do not match.", "error");
+    return;
+  }
+
+  if (newPassword.length < 6) {
+    showPortalAlert("Password must be at least 6 characters long.", "error");
+    document.getElementById("new-password")?.focus();
     return;
   }
 
