@@ -360,7 +360,14 @@
                 <mark class="orsp-changed-field">ORSP edits</mark> = what ORSP modified &bull;
                 Everything else is the standard ORSP wording.
             </p>
+            <!-- Switch between the highlighted preview and the real Word layout -->
+            <div class="preview-view-toggle review-view-toggle">
+                <button type="button" class="action-btn primary" id="review-view-highlighted-btn">🖍 Highlighted changes</button>
+                <button type="button" class="action-btn" id="review-view-word-btn">📄 Word layout</button>
+            </div>
             <div class="template-preview" id="review-preview"></div>
+            <div id="review-word-preview" class="review-word-preview" hidden></div>
+            <p id="review-word-status" class="empty-note" hidden></p>
 
             <!-- Milestone 4: Revision History & Audit Trail -->
             <details class="revision-history" id="review-history">
@@ -406,7 +413,10 @@
         </section>
     </main>
 
-    <script src="script.js?v=9"></script>
+    <script src="vendor/jszip.min.js"></script>
+    <script src="vendor/docx-preview.min.js"></script>
+    <script src="script.js?v=10"></script>
+    <script src="word-preview.js?v=10"></script>
 </body>
 
 </html>

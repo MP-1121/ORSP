@@ -1957,6 +1957,7 @@ async function loadSubmissions() {
       review.dataset.notes = submission.orspNotes || "";
       review.dataset.agency = submission.fundingAgency || "";
       review.dataset.description = submission.description || "";
+      review.dataset.file = submission.generatedFileName || "";
 
       const download = document.createElement("button");
       download.type = "button";
@@ -2040,6 +2041,65 @@ orspStatusPills.forEach((pill) => {
 const reviewPanel = document.getElementById("review-panel");
 let reviewingId = null;
 
+// ----- Word layout view in the review panel (same idea as Victor's on Fill Out Template) -----
+const reviewHighlightedBtn = document.getElementById("review-view-highlighted-btn");
+const reviewWordBtn = document.getElementById("review-view-word-btn");
+const reviewWordBox = document.getElementById("review-word-preview");
+const reviewWordStatus = document.getElementById("review-word-status");
+let reviewingFileName = "";
+
+// Back to the highlighted preview (also used when opening another submission)
+function showReviewHighlightedView() {
+  if (!reviewWordBox) return;
+  document.getElementById("review-preview").hidden = false;
+  reviewWordBox.hidden = true;
+  reviewWordStatus.hidden = true;
+  reviewHighlightedBtn?.classList.add("primary");
+  reviewWordBtn?.classList.remove("primary");
+}
+
+// Download the submission's real Word file and draw it like Word would
+async function showReviewWordView() {
+  if (!reviewingId || !reviewWordBox) return;
+  const targetId = reviewingId;
+
+  document.getElementById("review-preview").hidden = true;
+  reviewWordBox.hidden = false;
+  reviewWordBox.innerHTML = "";
+  reviewWordBtn.classList.add("primary");
+  reviewHighlightedBtn.classList.remove("primary");
+  reviewWordStatus.hidden = false;
+
+  if (reviewingFileName && !/\.docx$/i.test(reviewingFileName)) {
+    reviewWordStatus.textContent = "Word layout is only available for Word (.docx) files. Use Download to open this file.";
+    return;
+  }
+  if (typeof renderWordLayout !== "function") {
+    reviewWordStatus.textContent = "The Word layout viewer didn't load. Refresh the page with Cmd + Shift + R.";
+    return;
+  }
+
+  reviewWordStatus.textContent = "Loading Word layout...";
+  try {
+    const response = await fetch(`${API_URL}/api/orsp/submissions/${targetId}/download`, { headers: authHeaders() });
+    if (!response.ok) {
+      let message = "Could not load the Word file.";
+      try { message = (await response.json()).error || message; } catch { /* not JSON */ }
+      throw new Error(message);
+    }
+    const wordFile = await response.blob();
+    if (targetId !== reviewingId) return;   // the officer opened another submission meanwhile
+    await renderWordLayout(wordFile, reviewWordBox);
+    reviewWordStatus.hidden = true;
+  } catch (error) {
+    console.error("Review Word layout error:", error);
+    if (targetId === reviewingId) reviewWordStatus.textContent = error.message;
+  }
+}
+
+reviewHighlightedBtn?.addEventListener("click", showReviewHighlightedView);
+reviewWordBtn?.addEventListener("click", showReviewWordView);
+
 function resetOrspInlineEditor() {
   if (orspInlineEditor) orspInlineEditor.hidden = true;
   if (orspInlineFields) orspInlineFields.innerHTML = "";
@@ -2051,7 +2111,9 @@ submissionList?.addEventListener("click", async (event) => {
 
   revokeActivePdfPreview();
   reviewingId = button.dataset.id;
+  reviewingFileName = button.dataset.file || "";
   resetOrspInlineEditor();
+  showReviewHighlightedView();
   document.getElementById("review-title").textContent = button.dataset.title;
   document.getElementById("review-meta").textContent =
     `Submitted by ${button.dataset.writer} • ${button.dataset.template}` +
@@ -2120,6 +2182,7 @@ function loadOrspHistory() {
     previewEl: document.getElementById("review-preview"),
     legendEl: document.getElementById("review-legend"),
     onRestored: () => {
+      showReviewHighlightedView();
       resetOrspInlineEditor();
       loadSubmissions();
     }
@@ -2255,6 +2318,7 @@ document.getElementById("save-orsp-edits-btn")?.addEventListener("click", async 
       document.getElementById("review-preview").innerHTML = prevData.html;
       document.getElementById("review-legend").hidden = false;
     }
+    showReviewHighlightedView();
     loadOrspHistory();
     loadSubmissions();
     showPortalAlert("ORSP edits saved and Word document regenerated!", "success");

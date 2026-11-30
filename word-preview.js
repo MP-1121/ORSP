@@ -67,6 +67,15 @@ function fixWideFloatingPictures(container) {
     });
 }
 
+// Draw a .docx file (Blob) into a box like Word would, with the picture fixes.
+// Used by Fill Out Template (above) and by the ORSP review panel (script.js).
+async function renderWordLayout(wordFile, box) {
+    box.innerHTML = "";
+    await docx.renderAsync(wordFile, box);
+    fixCroppedPictures(box);         // stop cropped pictures from covering the text
+    fixWideFloatingPictures(box);    // wide pictures: text goes under them, not beside
+}
+
 // Show Omar's highlighted preview, hide the Word layout
 function showHighlightedView() {
     highlightedBox.hidden = false;
@@ -100,9 +109,7 @@ async function showWordView() {
         }
 
         const wordFile = await response.blob();        // the filled .docx from the server
-        await docx.renderAsync(wordFile, wordBox);     // draw it like Word would
-        fixCroppedPictures(wordBox);                   // stop cropped pictures from covering the text
-        fixWideFloatingPictures(wordBox);              // wide pictures: text goes under them, not beside
+        await renderWordLayout(wordFile, wordBox);     // draw it like Word would
         wordStatus.hidden = true;
     } catch (error) {
         console.error("Word layout error:", error);

@@ -179,4 +179,4 @@ async function buildPreviewHtml(type, answers, orspEditedFields = []) {
     .split(ORSP_END).join('</mark>');
 }
 
-module.exports = { TEMPLATES, listTemplates, buildPreviewHtml, docxToHtml, slugFromTemplateType, ENUM_TO_SLUG };
+module.exports = { TEMPLATES, listTemplates, buildDocx, buildPreviewHtml, docxToHtml, slugFromTemplateType, ENUM_TO_SLUG };
