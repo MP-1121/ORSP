@@ -235,6 +235,7 @@ module.exports = ({ authenticateGrantWriter, authenticateORSP, authenticateAnyUs
 
   async function sendWorkflowEmail({ to, subject, emailOptions }) {
     if (!transporter || !to || (Array.isArray(to) && to.length === 0)) return;
+    if (process.env.DISABLE_EMAILS === 'true') return; // e.g. while running stress-test.js
     try {
       const mailContent = buildOrspEmail(emailOptions);
       await transporter.sendMail({
