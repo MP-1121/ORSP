@@ -13,7 +13,3 @@ Backend/uploads/
 combined.log
 error.log
 *.log
-
-.env
-.env*
-Backend/.env

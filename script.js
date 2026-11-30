@@ -2924,7 +2924,7 @@ previewTemplateBtn?.addEventListener("click", async () => {
     showPortalAlert(error.message, "error");
   } finally {
     previewTemplateBtn.disabled = false;
-    previewTemplateBtn.textContent = "👁 Preview";
+    previewTemplateBtn.textContent = "Preview";
   }
 });
 
