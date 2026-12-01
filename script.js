@@ -2004,10 +2004,22 @@ async function loadSubmissions() {
   }
 }
 
-// Search ORSP submissions by Grant Writer, project, or title + status filter pills
+// Search ORSP submissions by Grant Writer, project, title, or template + status filter pills
 const orspSubmissionSearch = document.getElementById("orsp-submission-search");
 const orspStatusPills = document.querySelectorAll("#orsp-status-pills .filter-pill");
 let activeOrspFilter = "ALL";
+
+function matchesPrefixQuery(fields, query) {
+  if (!query) return true;
+  const tokens = query.split(/\s+/).filter(Boolean);
+  const words = fields
+    .join(" ")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+  return tokens.every((token) => words.some((word) => word.startsWith(token)));
+}
 
 function filterOrspSubmissions() {
   if (!submissionList) return;
@@ -2019,10 +2031,11 @@ function filterOrspSubmissions() {
     const cells = row.querySelectorAll("td");
     if (cells.length < 6) return;
 
-    const rowText = row.textContent.toLowerCase();
+    // Cells 0..3 are Project, Title, Submitted By, and Template
+    const fields = [0, 1, 2, 3].map((i) => cells[i]?.textContent || "");
     const statusCode = (row.dataset.status || "").toUpperCase();
 
-    const matchesSearch = !query || rowText.includes(query);
+    const matchesSearch = matchesPrefixQuery(fields, query);
     let matchesStatus = true;
 
     if (activeOrspFilter === "PENDING") {
@@ -2044,6 +2057,7 @@ function filterOrspSubmissions() {
 
 if (orspSubmissionSearch) {
   orspSubmissionSearch.addEventListener("input", filterOrspSubmissions);
+  orspSubmissionSearch.addEventListener("search", filterOrspSubmissions);
 }
 
 orspStatusPills.forEach((pill) => {
@@ -2607,7 +2621,11 @@ function filterHistory() {
   let shown = 0;
 
   mySubmissionList.querySelectorAll("tr[data-status]").forEach((row) => {
-    const matchesText = !query || row.textContent.toLowerCase().includes(query);
+    const cells = row.querySelectorAll("td");
+    // Cells 0, 1, 2, 6 are Project, Title, Template, and ORSP Feedback
+    const fields = [0, 1, 2, 6].map((i) => cells[i]?.textContent || "");
+
+    const matchesText = matchesPrefixQuery(fields, query);
     const matchesStatus = !status || row.dataset.status === status;
     row.hidden = !(matchesText && matchesStatus);
     if (!row.hidden) shown++;
@@ -2619,6 +2637,7 @@ function filterHistory() {
 }
 
 historySearch?.addEventListener("input", filterHistory);
+historySearch?.addEventListener("search", filterHistory);
 historyFilter?.addEventListener("change", filterHistory);
 
 if (mySubmissionList) {
